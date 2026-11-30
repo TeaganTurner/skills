@@ -619,7 +619,9 @@ def main():
         grades = []
         for m in metas:
             p = prompts[m["prompt_id"]]
-            items, ran = automated(p, m["run_dir"], fixtures)
+            # Resolve relative to the round dir (rounds may be moved, e.g. round 1 -> sandbox).
+            run_dir = os.path.join(round_dir, m["prompt_id"], "%s-%d" % (m["variant"], m["rep"]))
+            items, ran = automated(p, run_dir, fixtures)
             grades.append({"prompt": p["id"], "variant": m["variant"], "rep": m["rep"],
                            "exit": m["exit"], "seconds": m["seconds"], "cost_usd": m.get("cost_usd", 0),
                            "triggered": m["triggered"], "trigger_expected": m["trigger_expected"],

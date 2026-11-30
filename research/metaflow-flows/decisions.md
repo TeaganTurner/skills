@@ -425,4 +425,42 @@ and who decided.
      for ordinary commands.
   3. **Leave as is.** Accept that the harness sometimes misleads agents.
 - **Recommendation:** option 2, then rerun `resume-failed` (both variants) before v2.
-- **Who:** pending (User).
+- **Resolution (2026-11-30):** the user chose the deny-list (option 2). Implemented in D33.
+- **Who:** User.
+
+### D33 · 2026-11-30 · Isolated eval sandbox + bash deny-list
+- **Decision:**
+  - **Sandbox.** All eval runs now live in `$TMPDIR/mf-skill-sandbox/` (`runs/` plus `venv/`).
+    The agents' Python env is a fresh venv with `metaflow==2.19.41` and `pytest` **from PyPI**,
+    not the repo's editable `sources/metaflow` clone. That means `metaflow.__file__` and
+    tracebacks no longer point into the repo. The sandbox name doesn't contain "ob-skills".
+  - **Environment.** Inherited variables that mention the repo (including `OLDPWD` and repo
+    `PATH` entries) are dropped.
+  - **Bash deny-list.** Bash is allowed by default, with denies for:
+    - package installs: pip, uv, conda, brew, npm
+    - network tools: curl, wget, git, ssh
+    - sudo and filesystem-wide `find`
+    - any command referencing `~/code`, `ob-skills`, Kilo or Claude config and credentials,
+      `.ssh`, or `.metaflowconfig`
+
+    The file tools stay limited by `external_directory: deny`.
+  - **Round-1 data.** The round-1 directory moved into the sandbox (`runs/2026-11-30-round1`)
+    so its rerun paths don't trip the `ob-skills` deny. The grader now resolves run dirs
+    relative to the round dir.
+- **Options considered:** keep the allow-list and add `sed` (option 1); give agents a fake
+  `HOME` (breaks Kilo auth); OS-level sandboxing (`sandbox-exec` is deprecated on macOS and
+  not set up here).
+- **Why:** the user asked for evals in a new, isolated directory with no access to base data,
+  and chose the deny-list.
+- **Evidence:**
+  - All 38 round-1 sessions re-graded under the PyPI sandbox venv: automated results are
+    identical (0 differences).
+  - `grade.py --validate --prompts prompts-v2.yaml` passes in the sandbox.
+  - A permission probe (one Haiku session, $0.004):
+    - allowed: `ls`, `echo`/`cat`, `sed -i`, python (metaflow resolves to the sandbox venv)
+    - denied: `cat <repo>/README.md`, `ls ~/code`, `cat ~/.local/share/kilo/auth.json`,
+      `pip install`, `curl`
+- **Residual risk:** the deny-list matches command strings, so it isn't a hard sandbox. A
+  determined agent could reach `~/code` indirectly, for example through Python file I/O.
+  Network access from Python (`urllib`) isn't blocked. Both variants have the same exposure.
+- **Who:** User (deny-list, isolated directory). Agent (implementation).

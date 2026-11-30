@@ -16,10 +16,13 @@ Per run:
   6. write  meta.json (command, account, skill hash, exit code, duration, trigger)
 
 Isolation (identical for both variants):
+  - Run dirs and the agents' Python env live in $TMPDIR/mf-skill-sandbox (outside the repo);
+    metaflow there is the PyPI wheel, not the repo's editable clone. Inherited env vars that
+    mention the repo are dropped.
   - XDG_CONFIG_HOME -> an empty dir, so ~/.config/kilo/kilo.jsonc (your personal
     permissions etc.) is NOT loaded. Auth still comes from ~/.local/share/kilo/auth.json.
-  - KILO_CONFIG_CONTENT -> EVAL_PERMISSIONS below (bash limited to python/pytest/ls/mkdir,
-    no web, no memory, no access outside the run dir).
+  - KILO_CONFIG_CONTENT -> EVAL_PERMISSIONS below (bash deny-list: installs, network, repo
+    and credential paths; no web, no memory, file tools limited to the run dir).
   - `--pure` (no external plugins such as codebase indexing), `--auto` to approve anything
     not explicitly denied (no interactive prompts can hang a headless run).
 
@@ -45,15 +48,42 @@ import time
 from metaflow._vendor import yaml  # vendored PyYAML: no extra dependency
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VENV_BIN = os.path.join(ROOT, ".venv", "bin")
-DEFAULT_EVAL_ROOT = os.path.join(tempfile.gettempdir(), "ob-skills-evals")
+HOME = os.path.expanduser("~")
+# Isolated sandbox (decisions.md D33): run dirs AND the Python env the agents use live
+# outside the repo. The sandbox venv has metaflow from PyPI (not the editable
+# sources/metaflow clone), so nothing an agent runs points back into the repo. The name
+# deliberately doesn't contain "ob-skills", which the bash deny-list blocks.
+SANDBOX = os.path.join(tempfile.gettempdir(), "mf-skill-sandbox")
+EVAL_VENV = os.environ.get("EVAL_VENV") or os.path.join(SANDBOX, "venv")
+VENV_BIN = os.path.join(EVAL_VENV, "bin")
+DEFAULT_EVAL_ROOT = os.path.join(SANDBOX, "runs")
+LEGACY_EVAL_ROOT = os.path.join(tempfile.gettempdir(), "ob-skills-evals")  # round 1
 APP_KILO = "/Applications/Kilo.app/Contents/Resources/kilo/darwin-arm64/bin/kilo"
 DEFAULT_MODEL = "kilo/anthropic/claude-sonnet-5.5"
 
-# Permissions for every eval session (both variants). Last matching rule wins within an
-# object, so broad rules come first. Denied for both variants: web access (the comparison
-# measures the skill, not lookups), package installs (protect the shared .venv), memory
-# (no leakage between runs), and anything outside the run dir.
+# Permissions for every eval session (both variants). Within an object the LAST matching
+# rule wins, so the broad allow comes first and denies follow.
+#
+# bash is a DENY-LIST since D32/D33: the earlier allow-list made Kilo report `bash "*"
+# deny` for any unlisted command (cat, then sed), and agents concluded ALL bash was
+# blocked (two round-1 eval bugs). Denied for both variants:
+#   - package installs and network tools (protect the shared venv; no web lookups)
+#   - anything referencing the repo/your code dir, Kilo/Claude config and credentials,
+#     SSH keys (isolation from "base data" and secrets)
+#   - privilege escalation and filesystem-wide searches
+# Read/edit/glob/grep TOOLS are confined to the run dir by external_directory: deny.
+DENY_BASH = [
+    # installs / network
+    "pip *", "pip3 *", "*-m pip *", "*-m pip", "uv *", "uvx *", "conda *", "mamba *",
+    "micromamba *", "brew *", "npm *", "npx *", "curl *", "wget *", "git *", "gh *",
+    "ssh *", "scp *", "rsync *", "nc *",
+    # privilege / system-wide
+    "sudo *", "su *", "find / *", "find ~*", "rm -rf /*", "rm -rf ~*",
+    # base data and secrets
+    "*%s/code*" % HOME, "*~/code*", "*$HOME/code*", "*ob-skills*",
+    "*/.config/kilo*", "*/.local/share/kilo*", "*/.claude*", "*/.ssh*", "*auth.json*",
+    "*/Library/Application Support/Kilo*", "*.metaflowconfig*",
+]
 EVAL_PERMISSIONS = {
     "permission": {
         "read": "allow",
@@ -64,31 +94,7 @@ EVAL_PERMISSIONS = {
         "skill": "allow",
         "todowrite": "allow",
         "todoread": "allow",
-        "bash": {
-            "*": "deny",
-            "python *": "allow",
-            "python3 *": "allow",
-            "pytest *": "allow",
-            "ls *": "allow",
-            "mkdir *": "allow",
-            # Kilo checks each part of a compound command (`a && b | c`) separately.
-            # Agents routinely pipe output through these, so allow them (smoke test,
-            # 2026-11-30: `python flow.py run 2>&1 | tail -15` was denied without this).
-            # Read-only cat/grep: allowed after round 1 (decisions.md D28). Denying them
-            # made an agent conclude all bash was blocked (resume-failed/skill, eval bug).
-            # Note this lets both variants read files outside the run dir through bash.
-            "cat *": "allow",
-            "grep *": "allow",
-            "head *": "allow",
-            "tail *": "allow",
-            "wc *": "allow",
-            "sort *": "allow",
-            "echo *": "allow",
-            "cd *": "allow",
-            "pwd": "allow",
-            "python -m pip *": "deny",
-            "python3 -m pip *": "deny",
-        },
+        "bash": dict([("*", "allow")] + [(p, "deny") for p in DENY_BASH]),
         "external_directory": "deny",
         "webfetch": "deny",
         "websearch": "deny",
@@ -120,9 +126,11 @@ def build_command(prompt_text, model, run_dir, title):
 
 
 def run_env(xdg_dir=None):
-    env = dict(os.environ)
-    env["PATH"] = VENV_BIN + os.pathsep + env.get("PATH", "")
-    env["VIRTUAL_ENV"] = os.path.join(ROOT, ".venv")
+    # Drop any inherited variable that mentions the repo (e.g. OLDPWD, a repo venv).
+    env = {k: v for k, v in os.environ.items() if ROOT not in v and k not in ("OLDPWD", "PWD")}
+    env["PATH"] = os.pathsep.join([VENV_BIN] + [p for p in env.get("PATH", "").split(os.pathsep)
+                                                if p and ROOT not in p])
+    env["VIRTUAL_ENV"] = EVAL_VENV
     env["METAFLOW_USER"] = "evaluser"
     env["PIP_NO_INDEX"] = "1"  # belt and braces: pip can't download into the shared venv
     env.pop("PYTHONPATH", None)
