@@ -17,6 +17,19 @@
   proposed_by: agent
   confirmed_by_user: "2026-11-30 (Teagan: 'It is an eval bug, allow the read only cat/grep')"
 
+- prompt: resume-failed
+  variant: baseline
+  eval_bug: >-
+    OPEN, rerun 1 (after the cat/grep fix). The agent ran `cat`, `ls` and `python etl_flow.py dump`
+    successfully, then `sed -i ... && python etl_flow.py resume transform` was denied
+    (`sed` isn't allowed). Kilo again reported `bash "*" deny`, so the agent concluded "a
+    project rule blocked all shell access", made the fix with the edit tool, and never ran
+    resume. The frozen checks failed; the judge passed R17. This is the same failure mode as
+    the original skill-variant bug: an allowlist denial message reads as "all bash denied".
+    Fix pending user decision (see results summary).
+  proposed_by: agent
+  confirmed_by_user: false
+
 - prompt: cli-params
   variant: baseline
   item: R09

@@ -230,18 +230,21 @@ def prepare(run_dir, p, variant, skill, fixtures_dir, skill_dir):
     fx = os.path.join(fixtures_dir, p["id"])
     if os.path.isdir(fx):
         for name in os.listdir(fx):
-            if name == "_grader":
+            if name.startswith("_"):  # _grader/, _golden/, _trap/ are never shown to agents
                 continue
             src = os.path.join(fx, name)
             dst = os.path.join(run_dir, name)
             (shutil.copytree if os.path.isdir(src) else shutil.copy2)(src, dst)
     if variant == "skill":
         shutil.copytree(skill_dir, os.path.join(run_dir, ".kilo", "skills", skill))
-    for cmd in p.get("setup", []):
+    for item in p.get("setup", []):
+        cmd, extra = (item["cmd"], item.get("env", {})) if isinstance(item, dict) else (item, {})
         expect_fail = cmd.startswith("!")
         cmd = cmd.lstrip("!")
+        env = run_env()
+        env.update({k: str(v) for k, v in extra.items()})
         rc = subprocess.run(
-            shlex.split(cmd), cwd=run_dir, env=run_env(), capture_output=True, text=True
+            shlex.split(cmd), cwd=run_dir, env=env, capture_output=True, text=True
         ).returncode
         if (rc != 0) != expect_fail:
             raise RuntimeError("setup `%s` exited %d in %s" % (cmd, rc, run_dir))

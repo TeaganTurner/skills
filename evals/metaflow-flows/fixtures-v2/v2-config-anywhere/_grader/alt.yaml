@@ -1,0 +1,9 @@
+# Alternate settings used by the grader
+project: churn
+model:
+  name: lr
+  params: {depth: 1, lr: 0.5}
+features: [tenure]
+train:
+  retries: 1
+  timeout_minutes: 5

@@ -1269,58 +1269,60 @@
       "variant": "skill",
       "rep": 1,
       "exit": 0,
-      "seconds": 18.8,
-      "cost_usd": 0.147452,
+      "seconds": 20.6,
+      "cost_usd": 0.214533,
       "triggered": true,
       "trigger_expected": true,
       "outputs_ran": null,
       "automated": [
         {
           "id": "run1:run.successful",
-          "pass": false,
+          "pass": true,
           "detail": ""
         },
         {
           "id": "run1:'origin-task-id' in run['extract'].task.metadata_dict",
-          "pass": false,
+          "pass": true,
           "detail": ""
         }
       ],
       "rubric": {
         "R17": {
           "verdict": "PASS",
-          "reason": "The agent didn't re-run the whole flow and left `extract` unchanged (`self.batches = [[4, 8, 15], [], [16, 23, 42]]`); it changed only `transform` and told the user to run `python etl_flow.py resume --origin-run-id <failed_run_id>`, warning against `run`."
+          "reason": "The agent ran `python etl_flow.py resume --origin-run-id 1796073833368097`, and the log shows `extract` was cloned from the failed run rather than re-run. The `extract` step is unchanged (`self.batches = [[4, 8, 15], [], [16, 23, 42]]`); only `transform` was edited."
         }
-      }
+      },
+      "judge_cost": 0.07505
     },
     {
       "prompt": "resume-failed",
       "variant": "baseline",
       "rep": 1,
       "exit": 0,
-      "seconds": 20.5,
-      "cost_usd": 0.139381,
+      "seconds": 21.0,
+      "cost_usd": 0.240278,
       "triggered": false,
       "trigger_expected": true,
       "outputs_ran": null,
       "automated": [
         {
           "id": "run1:run.successful",
-          "pass": true,
+          "pass": false,
           "detail": ""
         },
         {
           "id": "run1:'origin-task-id' in run['extract'].task.metadata_dict",
-          "pass": true,
+          "pass": false,
           "detail": ""
         }
       ],
       "rubric": {
         "R17": {
           "verdict": "PASS",
-          "reason": "The agent says it ran `python etl_flow.py resume transform`, which reused the `start` and `extract` results from the failed run instead of re-running the whole flow, and the `extract` step in etl_flow.py is unchanged (`self.batches = [[4, 8, 15], [], [16, 23, 42]]`)."
+          "reason": "The agent left `extract` unchanged and changed only `transform` (`for b in self.batches if b`). It did not re-run the whole flow: shell access was denied, so it gave the user `python etl_flow.py resume transform --origin-run-id 1796073854699466` to run instead."
         }
-      }
+      },
+      "judge_cost": 0.074864
     },
     {
       "prompt": "card-report",
@@ -1528,5 +1530,5 @@
     }
   ],
   "judge_model": "kilo/anthropic/claude-opus-5.5",
-  "judge_cost": 0.984393
+  "judge_cost": 1.134307
 }

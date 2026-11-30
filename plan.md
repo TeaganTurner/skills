@@ -98,6 +98,12 @@ Each change to these rules is logged in `research/metaflow-flows/decisions.md`.
    - the summary table: per prompt and variant, the session outcome, automated checks,
      rubric score, trigger, cost and time; then totals against the pass bar
    - eval bugs and human-review notes
+6. **Eval sets.** v1 (`prompts.yaml` + `rubric.md` + `fixtures/`) stays frozen as it was in
+   round 1. v2 (`prompts-v2.yaml` + `rubric-v2.md` + `fixtures-v2/`, decisions.md D29) has
+   harder prompts aimed at knowledge the skill holds. It runs with 3 reps per variant on
+   `claude-sonnet-5.5` and `claude-haiku-5.5`, one round per model. Before a set is
+   frozen, every prompt in it must pass `grade.py --validate`: the golden solution passes
+   and the trap solution fails.
 
 ## Tasks
 

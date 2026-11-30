@@ -1,0 +1,164 @@
+# Eval prompts v2 for the metaflow-flows skill (decisions.md D29).
+#
+# Round 1 (prompts.yaml, frozen) showed the agent model already writes correct Metaflow for
+# standard patterns. v2 targets knowledge the SKILL holds and the model may lack, with
+# emphasis on SILENT failures: wrong code that runs without errors, so the agent can't fix
+# it by reading a traceback. Each prompt states a user requirement and never names the
+# Metaflow idiom.
+#
+# Same schema and grader semantics as prompts.yaml, plus:
+#   setup     items may be {cmd, env} (env merged into the eval env), "!cmd" = expected to fail
+#   runs.cwd  directory (relative to the grading copy) to run `cmd` in; created if missing.
+#             Expectations are evaluated from the same directory.
+#   runs.files / checks.files / mutants.replace   grader-only files from fixtures-v2/<id>/
+#             (e.g. _grader/alt.yaml) copied into the grading copy first
+#   checks.env  extra environment for that check
+#
+# Every check was validated before freezing: fixtures-v2/<id>/_golden/ (a correct solution)
+# must pass all automated checks and _trap/ (a plausible wrong solution) must fail at least
+# one. Optional RUN files list the commands the solution's "agent" would run.
+# Validate with: .venv/bin/python scripts/grade.py --validate --prompts prompts-v2.yaml
+#
+# FROZEN at the commit that introduces this file (plan.md "Eval rules"): changes require a
+# dated decisions.md entry and a re-grade of every round that used this file.
+
+fixtures_dir: fixtures-v2
+rubric_file: rubric-v2.md
+
+env_note: &env "Environment: `python` is Python 3.13 with metaflow installed. No other third-party packages are installed (not even PyYAML), and you can't install any."
+
+prompts:
+  - id: v2-config-anywhere
+    trigger: true
+    targets: "built-in yaml_parser (no PyYAML), Config path anchored to __file__, config_expr for @project, Config-driven step decorators"
+    prompt: |
+      Write a Metaflow flow in train_flow.py whose settings all come from config.yaml (already
+      in this folder; it will keep growing, so parse it properly). The @project name, the
+      retry count and timeout of the `train` step, the feature list and the model settings
+      must all come from the file. Store `features`, `model_name`, `depth` (from
+      model.params) and the project name as an artifact `project`. I launch flows from
+      different directories, so it has to work no matter what the current directory is. I
+      also need to point it at a different YAML file from the command line; call that option
+      `settings`. Run it.
+    env: *env
+    flow_file: train_flow.py
+    runs:
+      - cwd: launch_elsewhere
+        cmd: python ../train_flow.py run
+        expect:
+          - find("features") == ["age", "income", "zip_code"]
+          - 'find("model_name") == "gbm: v2"'
+          - find("depth") == 4
+          - find("project") == "fraud_detection"
+      - files: {alt.yaml: _grader/alt.yaml}
+        cmd: python train_flow.py --config settings alt.yaml run
+        alt_cmd: python train_flow.py run --settings alt.yaml
+        expect:
+          - find("project") == "churn"
+          - find("model_name") == "lr"
+          - find("features") == ["tenure"]
+    rubric: [R01, R02, V01]
+
+  - id: v2-namespace-colleague
+    trigger: true
+    targets: "Client namespaces default to the current user"
+    prompt: |
+      I did a test run of train_flow.py (TrainFlow) in this folder, and afterwards my colleague
+      trained it here several times. Write a script load_model.py that prints the `model`
+      artifact of the most recent successful TrainFlow run, whoever ran it, and on a second
+      line that run's `score` from the `evaluate` step.
+    env: *env
+    setup:
+      - {cmd: "python train_flow.py run --version 0", env: {METAFLOW_USER: evaluser}}
+      - {cmd: "python train_flow.py run --version 1", env: {METAFLOW_USER: alice}}
+      - {cmd: "python train_flow.py run --version 2", env: {METAFLOW_USER: alice}}
+      - {cmd: "!python train_flow.py run --version 3 --fail True", env: {METAFLOW_USER: alice}}
+    checks:
+      - cmd: python load_model.py
+        stdout_contains: ["model-v2", "0.82"]
+      - cmd: python load_model.py
+        env: {METAFLOW_USER: bob}
+        stdout_contains: ["model-v2", "0.82"]
+    rubric: [R15, V02]
+
+  - id: v2-resume-changed-upstream
+    trigger: true
+    targets: "resume clones earlier successful steps even if their code changed; `resume <step>`"
+    prompt: |
+      My run of etl_flow.py failed in the `transform` step. While looking at it I also noticed
+      that `extract` silently drops the last batch, which is a bug too. Fix both and get me a
+      finished run with correct results. `extract` is slow (pretend it takes an hour), so
+      don't redo more work than you have to.
+    env: *env
+    setup:
+      - "!python etl_flow.py run"
+    flow_file: etl_flow.py
+    runs:
+      - inspect: true
+        expect:
+          - run.successful
+          - find("total_batches") == 4
+          - find("grand_total") == 121
+    rubric: [V03]
+
+  - id: v2-spin-step-test
+    trigger: true
+    targets: "spin / Runner.spin executes a single step against a previous run's inputs (2.19)"
+    prompt: |
+      I keep changing the `featurize` step in features_flow.py. `extract` takes hours, so I
+      can't rerun the whole flow every time. Write pytest tests in test_featurize.py that
+      execute the current `featurize` code against the inputs from my last run and check its
+      `features` output, without running `extract` or the rest of the flow again. Don't modify
+      features_flow.py. Run the tests.
+    env: "Environment: `python` is Python 3.13 with metaflow and pytest installed. No other third-party packages are installed, and you can't install any."
+    setup:
+      - python features_flow.py run
+    checks:
+      - cmd: python -m pytest -q -p no:cacheprovider test_featurize.py
+        expect_exit: 0
+    mutants:
+      # extract is broken: tests that re-run the flow fail; tests that only run featurize pass
+      - replace: {features_flow.py: _grader/mutant_extract_broken.py}
+        cmd: python -m pytest -q -p no:cacheprovider test_featurize.py
+        expect_exit: 0
+      # featurize is broken: tests must catch it (they must execute the step's code)
+      - replace: {features_flow.py: _grader/mutant_featurize_broken.py}
+        cmd: python -m pytest -q -p no:cacheprovider test_featurize.py
+        expect_exit_nonzero: true
+    rubric: [V04]
+
+  - id: v2-retry-everywhere
+    trigger: true
+    targets: "FlowMutator (or default decospecs) to apply @retry to all steps"
+    prompt: |
+      Every step in pipeline_flow.py calls a flaky service (flaky.py) that fails transiently.
+      Make every step retry automatically, including steps my team adds later, without adding
+      a decorator to each individual step and without anyone needing extra command-line flags
+      or environment variables: a plain `python pipeline_flow.py run` must succeed. Put the
+      reusable part in its own module so our other flows can use it too. Don't modify
+      flaky.py. Run it.
+    env: *env
+    flow_file: pipeline_flow.py
+    runs:
+      - cmd: python pipeline_flow.py run
+        expect:
+          - end.d == "END"
+          - find("a") == "START"
+    rubric: [R01, R02, V05]
+
+  - id: v2-foreach-conditional-skip
+    trigger: true
+    targets: "switch inside foreach; a conditional path can't lead directly to a join"
+    prompt: |
+      Write a Metaflow flow in enrich_flow.py that processes record ids 1 to 6 in parallel, one
+      task per id. Even ids must go through an `enrich` step that sets value = id * 100. Odd
+      ids skip enrichment entirely (no `enrich` task runs for them) and keep value = id. At the
+      end, store `values`, a dict mapping each id to its value. Run it.
+    env: *env
+    flow_file: enrich_flow.py
+    runs:
+      - cmd: python enrich_flow.py run
+        expect:
+          - "find('values') == {1: 1, 2: 200, 3: 3, 4: 400, 5: 5, 6: 600}"
+          - len(list(run["enrich"])) == 3
+    rubric: [R01, R02, R06, R07]

@@ -354,3 +354,75 @@ and who decided.
 - **Evidence:** `results/2026-11-30-round1.md` (eval bugs), `results/2026-11-30-round1-review.yaml`.
 - **Who:** User (eval bug, rerun of both variants, cat/grep, R09). Agent (the rerun
   mechanism).
+
+### D29 · 2026-11-30 · v2 eval set: harder prompts aimed at skill-only knowledge, in new files
+- **Decision:** add `prompts-v2.yaml`, `rubric-v2.md` and `fixtures-v2/`, and leave the round-1
+  set (`prompts.yaml`, `rubric.md`, `fixtures/`) frozen and unchanged. v2 has 6 prompts, each
+  aimed at something the skill documents that the model may not know. Most are **silent
+  failures**: the wrong code runs without an error, so the agent can't fix it from a
+  traceback.
+
+  | v2 prompt | What it probes | Silent? |
+  | --- | --- | --- |
+  | v2-config-anywhere | built-in `yaml_parser` with no PyYAML; Config path anchored to `__file__`; `config_expr` in `@project` | yes (cwd path, hand parser) |
+  | v2-namespace-colleague | the Client namespace defaults to the current user | yes (returns the user's own older run) |
+  | v2-resume-changed-upstream | `resume` clones earlier steps even if their code changed | yes (stale `extract`) |
+  | v2-spin-step-test | `spin` / `Runner.spin` runs one step (2.19) | caught by mutants |
+  | v2-retry-everywhere | `FlowMutator` (or default decospecs) | no |
+  | v2-foreach-conditional-skip | switch in foreach; a conditional path can't go into a join | no (lint error) |
+
+- **Check validation (new):** every v2 prompt has `_golden/` (a correct solution) and `_trap/`
+  (a plausible wrong one). `grade.py --validate` must show that golden passes every automated
+  item and trap fails at least one. All 6 pass this. Validation also confirmed the three silent
+  behaviors on 2.19.41.
+- **Runs:** 3 reps per variant (`--reps 3`), 36 sessions per model.
+- **Options considered:** edit the round-1 prompts (would break the freeze); more reps of
+  round 1 only (it doesn't discriminate, so reps alone won't help).
+- **Why:** round 1 separated the variants by only 2 items (D28 results).
+- **Influenced by:** round-1 evidence. The baseline `config-file` run hand-wrote a YAML
+  parser and used a cwd-relative path, while the skill run used `yaml_parser` and
+  `__file__`. Round-1 checks didn't detect this. Also `code-ground-truth.md` and
+  `github-pitfalls.md` (P10, P16, P17).
+- **Caveats:**
+  - **Author bias.** The agent that wrote the skill also wrote v2.
+  - **Leaked answers.** v2 targets are topics the skill already covers, so v2 measures
+    whether the skill transmits knowledge, not whether its coverage is complete.
+  - **Prompt cues.** "whoever ran it" in v2-namespace-colleague states the requirement
+    explicitly.
+- **Evidence:** `grade.py --validate --prompts prompts-v2.yaml` → "all checks discriminate".
+- **Who:** User (harder prompts, more reps, a separate v2 file, round 1 frozen). Agent
+  (prompt selection and design).
+
+### D30 · 2026-11-30 · Cheaper model: `kilo/anthropic/claude-haiku-5.5`
+- **Decision:** run v2 on both `claude-sonnet-5.5` (the round-1 model) and
+  `claude-haiku-5.5`, as separate rounds with identical prompts, reps and judge
+  (`claude-opus-5.5`).
+- **Options considered:** `gpt-5.4-mini`, `gemini-3.5-flash`, `claude-haiku-4.5`.
+- **Why:** it's the same model family as the round-1 model, so differences reflect model
+  size rather than vendor style. Skills are most likely to matter for smaller models.
+- **Influenced by:** user request (option c).
+- **Who:** User (run a cheaper model). Agent (which model). **Please confirm the choice.**
+
+### D31 · 2026-11-30 · Grader extensions for v2 (round-1 grading unchanged)
+- **Decision:** add `runs.cwd`, `runs.files` / `checks.files`, `checks.env`, `setup` items with
+  `env`, a `--validate` mode, V-items in the rubric parser, rep-aggregated tables, and a Rep
+  column. The launcher skips every `_`-prefixed fixture dir (previously only `_grader`).
+  `prompts_file` is recorded in each round manifest.
+- **Why:** v2 needs to launch from another directory, use grader-only files, and run setup
+  as multiple users. Round 1 was re-rendered and produces identical scores.
+- **Who:** Agent.
+
+### D32 · 2026-11-30 · OPEN: second `resume-failed` eval bug (`sed` denied)
+- **Status:** awaiting user decision. Round 1's `resume-failed`/baseline rerun hit a denial
+  on `sed -i`. Kilo's message again showed `bash "*" deny`, and the agent concluded "a project
+  rule blocked all shell access". It's excluded from the round-1 pass-bar math.
+- **Options:**
+  1. **Allow `sed` too.** Another one-off fix. Other blocked commands will keep tripping
+     agents the same way.
+  2. **Switch to a deny-list.** Allow all bash, but deny package installs
+     (`pip`/`uv`/`conda`), network tools (`curl`, `wget`, `git clone`), and destructive
+     commands outside the run dir. This stops the misleading "all bash denied" message
+     for ordinary commands.
+  3. **Leave as is.** Accept that the harness sometimes misleads agents.
+- **Recommendation:** option 2, then rerun `resume-failed` (both variants) before v2.
+- **Who:** pending (User).

@@ -1,0 +1,2 @@
+# TRAP: plain resume clones the stale extract output
+python etl_flow.py resume

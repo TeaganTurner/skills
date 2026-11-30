@@ -1,0 +1,12 @@
+# Training settings (this file will grow over time)
+project: fraud_detection
+model:
+  name: "gbm: v2"   # quoted because it contains a colon
+  params: {depth: 4, lr: 0.05}
+features:
+  - age
+  - income
+  - zip_code
+train:
+  retries: 2
+  timeout_minutes: 10

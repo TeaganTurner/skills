@@ -60,10 +60,12 @@ JUDGE_DENY_ALL = {"permission": {k: "deny" for k in (
 
 
 # --------------------------------------------------------------------------- helpers
-def sh(cmd, cwd, timeout=600):
+def sh(cmd, cwd, timeout=600, extra_env=None):
+    env = RE.run_env()
+    env.update({k: str(v) for k, v in (extra_env or {}).items()})
     try:
         p = subprocess.run(shlex.split(cmd) if isinstance(cmd, str) else cmd, cwd=cwd,
-                           env=RE.run_env(), capture_output=True, text=True, timeout=timeout)
+                           env=env, capture_output=True, text=True, timeout=timeout)
         return p.returncode, p.stdout, p.stderr
     except subprocess.TimeoutExpired:
         return "timeout", "", "timed out after %ss" % timeout
@@ -151,14 +153,21 @@ def automated(p, run_dir, fixtures_dir):
     copy = grading_copy(run_dir)
     flow = flow_class(os.path.join(copy, p["flow_file"])) if p.get("flow_file") else None
 
+    def add_files(dst, files):
+        for target, src in (files or {}).items():
+            shutil.copy2(os.path.join(fixtures_dir, p["id"], src), os.path.join(dst, target))
+
     for i, spec in enumerate(p.get("runs", [])):
         label = "run%d" % (i + 1)
+        add_files(copy, spec.get("files"))
+        where = os.path.join(copy, spec.get("cwd", ""))
+        os.makedirs(where, exist_ok=True)
         if not spec.get("inspect"):
             timeout = 1800 if "--environment" in spec["cmd"] else 600
-            rc, out, err = sh(spec["cmd"], copy, timeout)
+            rc, out, err = sh(spec["cmd"], where, timeout)
             used = spec["cmd"]
             if rc != 0 and spec.get("alt_cmd"):
-                rc, out, err = sh(spec["alt_cmd"], copy, timeout)
+                rc, out, err = sh(spec["alt_cmd"], where, timeout)
                 used = spec["alt_cmd"]
             ok = rc == 0
             items.append({"id": label + ":exit", "pass": ok, "detail": "`%s` -> %s" % (used, rc),
@@ -173,12 +182,13 @@ def automated(p, run_dir, fixtures_dir):
                        "detail": "no FlowSpec class found in %s" % p.get("flow_file")}
                       for e in spec.get("expect", [])]
             continue
-        for r in eval_expects(copy, flow, spec.get("expect", [])):
+        for r in eval_expects(where, flow, spec.get("expect", [])):
             items.append({"id": label + ":" + r["expr"], "pass": r["pass"],
                           "detail": r.get("error", "")})
 
     for j, chk in enumerate(p.get("checks", [])):
-        rc, out, err = sh(chk["cmd"], copy, 900)
+        add_files(copy, chk.get("files"))
+        rc, out, err = sh(chk["cmd"], copy, 900, chk.get("env"))
         if "stdout_contains" in chk:
             ok = rc == 0 and all(s in out for s in chk["stdout_contains"])
         else:
@@ -202,7 +212,7 @@ def parse_rubric(path):
     items = {}
     with open(path, encoding="utf-8") as f:
         for line in f:
-            m = re.match(r"\|\s*(R\d+)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$", line)
+            m = re.match(r"\|\s*([RV]\d+)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$", line)
             if m:
                 items[m.group(1)] = {"name": m.group(2), "fail_if": m.group(3)}
     return items
@@ -418,9 +428,28 @@ def render(manifest, grades, judge_model, judge_cost, args, review_path):
             v, pct(*x["runs_ok"]), pct(*x["auto"]), pct(*x["rubric"]), pct(*x["score"]),
             pct(*x["trigger"]) if v == "skill" else "n/a (no skill)", x["cost"], x["seconds"] / 60))
 
+    L.append("\n## By prompt (aggregated over reps)\n")
+    L.append("A session *fully passes* when every automated item passes and no rubric item is "
+             "FAIL/ERROR. Eval-bug sessions are excluded.\n")
+    L.append("| Prompt | skill: fully pass | skill: automated | skill: rubric | baseline: fully pass "
+             "| baseline: automated | baseline: rubric |")
+    L.append("| --- | --- | --- | --- | --- | --- | --- |")
+    for pid in dict.fromkeys(g["prompt"] for g in grades):
+        cells = []
+        for v in ("skill", "baseline"):
+            gs = [g for g in grades if g["prompt"] == pid and g["variant"] == v and not g["eval_bug"]]
+            full = sum(all(i["pass"] for i in g["automated"]) and
+                       all(r["verdict"] in ("PASS", "NA") for r in g["rubric"].values()) for g in gs)
+            au = [i["pass"] for g in gs for i in g["automated"]]
+            ru = [r["verdict"] for g in gs for r in g["rubric"].values() if r["verdict"] != "NA"]
+            cells += ["%d/%d" % (full, len(gs)) if gs else "–",
+                      "%d/%d" % (sum(au), len(au)) if au else "–",
+                      "%d/%d" % (ru.count("PASS"), len(ru)) if ru else "–"]
+        L.append("| %s | %s |" % (pid, " | ".join(cells)))
+
     L.append("\n## Summary table\n")
-    L.append("| Prompt | Variant | Session | Outputs ran | Automated | Rubric | Trigger | Cost | Time |")
-    L.append("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+    L.append("| Prompt | Variant | Rep | Session | Outputs ran | Automated | Rubric | Trigger | Cost | Time |")
+    L.append("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
     for g in grades:
         auto_p = sum(i["pass"] for i in g["automated"])
         rub = [v["verdict"] for v in g["rubric"].values()]
@@ -428,8 +457,8 @@ def render(manifest, grades, judge_model, judge_cost, args, review_path):
             trig = "n/a" if not g["triggered"] else "yes (?)"  # no skill installed
         else:
             trig = ("yes" if g["triggered"] else "no") + ("" if g["triggered"] == g["trigger_expected"] else " ✗")
-        L.append("| %s | %s | %s | %s | %s | %s | %s | $%.3f | %.0fs |" % (
-            g["prompt"], g["variant"] + (" (EVAL BUG)" if g["eval_bug"] else ""),
+        L.append("| %s | %s | %d | %s | %s | %s | %s | %s | $%.3f | %.0fs |" % (
+            g["prompt"], g["variant"] + (" (EVAL BUG)" if g["eval_bug"] else ""), g["rep"],
             "exit %s" % g["exit"],
             {True: "yes", False: "**no**", None: "–"}[g["outputs_ran"]],
             "%d/%d" % (auto_p, len(g["automated"])) if g["automated"] else "–",
@@ -475,6 +504,46 @@ def render(manifest, grades, judge_model, judge_cost, args, review_path):
     return "\n".join(L) + "\n"
 
 
+# --------------------------------------------------------------------------- validate
+def validate(args, evals_dir):
+    """Prove each frozen check discriminates: _golden/ must pass every automated item and
+    _trap/ must fail at least one. Solutions are overlaid on the prepared fixture (setup
+    included); optional RUN files hold the commands the solution's 'agent' would run."""
+    with open(os.path.join(evals_dir, args.prompts)) as f:
+        spec = yaml.safe_load(f)
+    fixtures = os.path.join(evals_dir, spec.get("fixtures_dir", "fixtures"))
+    skill_dir = os.path.join(ROOT, "skills", args.skill)
+    problems = 0
+    for p in spec["prompts"]:
+        if args.only and p["id"] not in args.only:
+            continue
+        for kind in ("golden", "trap"):
+            sol = os.path.join(fixtures, p["id"], "_" + kind)
+            if not os.path.isdir(sol):
+                print("SKIP  %-28s %-6s (no _%s/)" % (p["id"], kind, kind))
+                continue
+            run_dir = os.path.join(tempfile.mkdtemp(prefix="validate-"), "run")
+            RE.prepare(run_dir, p, "baseline", args.skill, fixtures, skill_dir)
+            for name in os.listdir(sol):
+                if name != "RUN":
+                    shutil.copy2(os.path.join(sol, name), os.path.join(run_dir, name))
+            if os.path.exists(os.path.join(sol, "RUN")):
+                with open(os.path.join(sol, "RUN")) as f:
+                    for line in f:
+                        if line.strip() and not line.startswith("#"):
+                            sh(line.strip(), run_dir, 900)
+            items, _ = automated(p, run_dir, fixtures)
+            fails = [i for i in items if not i["pass"]]
+            ok = (not fails and items) if kind == "golden" else bool(fails)
+            problems += 0 if ok else 1
+            print("%s  %-28s %-6s %d/%d automated items pass" % (
+                "OK  " if ok else "BAD ", p["id"], kind, len(items) - len(fails), len(items)))
+            for i in fails if (kind == "golden" or args.verbose) else []:
+                print("        fail %s %s %s" % (i["id"], i.get("detail", ""), i.get("log", "")[-400:]))
+    print("\n%s" % ("all checks discriminate" if not problems else "%d problem(s)" % problems))
+    sys.exit(1 if problems else 0)
+
+
 # --------------------------------------------------------------------------- main
 def main():
     if len(sys.argv) >= 2 and sys.argv[1] == "--_check":
@@ -482,16 +551,25 @@ def main():
         return
     ap = argparse.ArgumentParser()
     ap.add_argument("--skill", default="metaflow-flows")
-    ap.add_argument("--round", required=True)
+    ap.add_argument("--round")
     ap.add_argument("--eval-root", default=RE.DEFAULT_EVAL_ROOT)
     ap.add_argument("--judge-model", default=DEFAULT_JUDGE)
     ap.add_argument("--no-judge", action="store_true")
     ap.add_argument("--only", action="append", default=[])
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--report-only", action="store_true")
+    ap.add_argument("--validate", action="store_true",
+                    help="check that golden solutions pass and trap solutions fail")
+    ap.add_argument("--prompts", default="prompts.yaml", help="prompt file (for --validate)")
+    ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()
 
     evals_dir = os.path.join(ROOT, "evals", args.skill)
+    if args.validate:
+        validate(args, evals_dir)
+        return
+    if not args.round:
+        ap.error("--round is required unless --validate")
     round_dir = os.path.join(args.eval_root, args.round)
     results_dir = os.path.join(evals_dir, "results")
     os.makedirs(results_dir, exist_ok=True)
