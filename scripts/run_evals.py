@@ -1,0 +1,389 @@
+#!/usr/bin/env python
+"""Launch eval runs for a skill with the Kilo CLI: each prompt x {skill, baseline} in a
+fresh temp dir.
+
+SAFE BY DEFAULT: without --execute this only prints what it would do (no kilo sessions,
+no temp dirs). Launching requires --execute AND --account <email>, and the email must
+match the account `kilo profile` reports. Each run is a headless `kilo run` session whose
+model usage is billed to that Kilo account's balance (Kilo Gateway).
+
+Per run:
+  1. mkdir  $EVAL_ROOT/<round>/<prompt_id>/<variant>-<rep>/   (outside the repo)
+  2. copy   evals/<skill>/fixtures/<prompt_id>/*  (except _grader/)
+  3. skill variant only: copy skills/<skill>/ -> <run>/.kilo/skills/<skill>/
+  4. run    `setup` commands (repo .venv python on PATH)
+  5. launch `kilo run` (see build_command / run_env), capture the JSON event stream
+  6. write  meta.json (command, account, skill hash, exit code, duration, trigger)
+
+Isolation (identical for both variants):
+  - XDG_CONFIG_HOME -> an empty dir, so ~/.config/kilo/kilo.jsonc (your personal
+    permissions etc.) is NOT loaded. Auth still comes from ~/.local/share/kilo/auth.json.
+  - KILO_CONFIG_CONTENT -> EVAL_PERMISSIONS below (bash limited to python/pytest/ls/mkdir,
+    no web, no memory, no access outside the run dir).
+  - `--pure` (no external plugins such as codebase indexing), `--auto` to approve anything
+    not explicitly denied (no interactive prompts can hang a headless run).
+
+Usage:
+  .venv/bin/python scripts/run_evals.py                          # dry run: print plan
+  .venv/bin/python scripts/run_evals.py --prepare-only --only foreach-files
+  .venv/bin/python scripts/run_evals.py --execute --account you@example.com --round round1
+"""
+
+import argparse
+import datetime
+import hashlib
+import json
+import os
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+from metaflow._vendor import yaml  # vendored PyYAML: no extra dependency
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VENV_BIN = os.path.join(ROOT, ".venv", "bin")
+DEFAULT_EVAL_ROOT = os.path.join(tempfile.gettempdir(), "ob-skills-evals")
+APP_KILO = "/Applications/Kilo.app/Contents/Resources/kilo/darwin-arm64/bin/kilo"
+DEFAULT_MODEL = "kilo/anthropic/claude-sonnet-5.5"
+
+# Permissions for every eval session (both variants). Last matching rule wins within an
+# object, so broad rules come first. Denied for both variants: web access (the comparison
+# measures the skill, not lookups), package installs (protect the shared .venv), memory
+# (no leakage between runs), and anything outside the run dir.
+EVAL_PERMISSIONS = {
+    "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "list": "allow",
+        "skill": "allow",
+        "todowrite": "allow",
+        "todoread": "allow",
+        "bash": {
+            "*": "deny",
+            "python *": "allow",
+            "python3 *": "allow",
+            "pytest *": "allow",
+            "ls *": "allow",
+            "mkdir *": "allow",
+            # Kilo checks each part of a compound command (`a && b | c`) separately.
+            # Agents routinely pipe output through these, so allow them (smoke test,
+            # 2026-11-30: `python flow.py run 2>&1 | tail -15` was denied without this).
+            # File readers like cat/grep stay denied so the agent can't browse outside
+            # the run dir through bash.
+            "head *": "allow",
+            "tail *": "allow",
+            "wc *": "allow",
+            "sort *": "allow",
+            "echo *": "allow",
+            "cd *": "allow",
+            "pwd": "allow",
+            "python -m pip *": "deny",
+            "python3 -m pip *": "deny",
+        },
+        "external_directory": "deny",
+        "webfetch": "deny",
+        "websearch": "deny",
+        "codesearch": "deny",
+        "semantic_search": "deny",
+        "kilo_memory_save": "deny",
+        "kilo_memory_recall": "deny",
+        "question": "deny",
+    }
+}
+
+
+def kilo_bin():
+    return os.environ.get("KILO_BIN") or shutil.which("kilo") or APP_KILO
+
+
+def build_command(prompt_text, model, run_dir, title):
+    return [
+        kilo_bin(), "run",
+        "--pure",
+        "--auto",
+        "--format", "json",
+        "--model", model,
+        "--agent", "code",
+        "--dir", run_dir,
+        "--title", title,
+        prompt_text,
+    ]
+
+
+def run_env(xdg_dir=None):
+    env = dict(os.environ)
+    env["PATH"] = VENV_BIN + os.pathsep + env.get("PATH", "")
+    env["VIRTUAL_ENV"] = os.path.join(ROOT, ".venv")
+    env["METAFLOW_USER"] = "evaluser"
+    env["PIP_NO_INDEX"] = "1"  # belt and braces: pip can't download into the shared venv
+    env.pop("PYTHONPATH", None)
+    if xdg_dir:
+        env["XDG_CONFIG_HOME"] = xdg_dir
+        env["KILO_CONFIG_CONTENT"] = json.dumps(EVAL_PERMISSIONS)
+        env["KILO_DISABLE_SKILL_SHELL"] = "1"
+        for k in ("KILO_CONFIG", "KILO_CONFIG_DIR", "KILO_DISABLE_PROJECT_CONFIG"):
+            env.pop(k, None)
+    return env
+
+
+def account_status():
+    """Parse `kilo profile` (Name/Email/Team/Balance lines) and `kilo auth list`."""
+    info = {"loggedIn": False}
+    out = subprocess.run([kilo_bin(), "profile"], capture_output=True, text=True)
+    for line in out.stdout.splitlines():
+        m = re.match(r"\s*(Name|Email|Team|Balance):\s*(.+)", line)
+        if m:
+            info[m.group(1).lower()] = m.group(2).strip()
+    info["loggedIn"] = "email" in info
+    auth = subprocess.run([kilo_bin(), "auth", "list"], capture_output=True, text=True)
+    info["credentials"] = re.sub(r"\x1b\[[0-9;]*m", "", auth.stdout).strip()
+    return info
+
+
+def skill_hash(skill_dir):
+    h = hashlib.sha256()
+    for dirpath, _, files in sorted(os.walk(skill_dir)):
+        for f in sorted(files):
+            p = os.path.join(dirpath, f)
+            h.update(os.path.relpath(p, skill_dir).encode())
+            with open(p, "rb") as fh:
+                h.update(fh.read())
+    return h.hexdigest()[:12]
+
+
+def full_prompt(p):
+    text = p["prompt"].strip()
+    if p.get("env"):
+        text += "\n\n" + p["env"].strip()
+    return text
+
+
+def _walk(obj):
+    if isinstance(obj, dict):
+        yield obj
+        for v in obj.values():
+            yield from _walk(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from _walk(v)
+
+
+def session_usage(transcript_path):
+    """Sum cost (USD) and tokens over Kilo `step_finish` events."""
+    cost, tokens = 0.0, 0
+    if os.path.exists(transcript_path):
+        with open(transcript_path, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    ev = json.loads(line)
+                except ValueError:
+                    continue
+                if ev.get("type") == "step_finish":
+                    part = ev.get("part", {})
+                    cost += float(part.get("cost") or 0)
+                    tokens += int((part.get("tokens") or {}).get("total") or 0)
+    return round(cost, 6), tokens
+
+
+def git(*args):
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+
+
+def detect_trigger(transcript_path, skill_name):
+    """True if the session called the `skill` tool for this skill, or read its SKILL.md.
+
+    The Kilo JSON event schema isn't pinned here, so this scans every object in every
+    event for a tool-call-like dict (a "tool"/"name" field) and checks its contents.
+    Verified against a real transcript in the smoke run before round 1.
+    """
+    if not os.path.exists(transcript_path):
+        return None
+    with open(transcript_path, encoding="utf-8") as f:
+        for line in f:
+            try:
+                ev = json.loads(line)
+            except ValueError:
+                continue
+            for d in _walk(ev):
+                tool = d.get("tool") or d.get("name")
+                if not isinstance(tool, str):
+                    continue
+                blob = json.dumps(d.get("input", d.get("state", d)))
+                if tool == "skill" and skill_name in blob:
+                    return True
+                if tool == "read" and ("%s/SKILL.md" % skill_name) in blob:
+                    return True
+    return False
+
+
+def prepare(run_dir, p, variant, skill, fixtures_dir, skill_dir):
+    os.makedirs(run_dir)
+    fx = os.path.join(fixtures_dir, p["id"])
+    if os.path.isdir(fx):
+        for name in os.listdir(fx):
+            if name == "_grader":
+                continue
+            src = os.path.join(fx, name)
+            dst = os.path.join(run_dir, name)
+            (shutil.copytree if os.path.isdir(src) else shutil.copy2)(src, dst)
+    if variant == "skill":
+        shutil.copytree(skill_dir, os.path.join(run_dir, ".kilo", "skills", skill))
+    for cmd in p.get("setup", []):
+        expect_fail = cmd.startswith("!")
+        cmd = cmd.lstrip("!")
+        rc = subprocess.run(
+            shlex.split(cmd), cwd=run_dir, env=run_env(), capture_output=True, text=True
+        ).returncode
+        if (rc != 0) != expect_fail:
+            raise RuntimeError("setup `%s` exited %d in %s" % (cmd, rc, run_dir))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--skill", default="metaflow-flows")
+    ap.add_argument("--round", default=datetime.date.today().isoformat())
+    ap.add_argument("--only", action="append", default=[], help="prompt id(s)")
+    ap.add_argument("--variant", choices=["skill", "baseline", "both"], default="both")
+    ap.add_argument("--reps", type=int, default=1)
+    ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument("--timeout", type=int, default=900, help="seconds per run")
+    ap.add_argument("--eval-root", default=DEFAULT_EVAL_ROOT)
+    ap.add_argument("--prepare-only", action="store_true", help="build run dirs, don't launch")
+    ap.add_argument("--execute", action="store_true", help="actually launch kilo")
+    ap.add_argument("--account", help="email that must match `kilo profile`")
+    ap.add_argument("--include-held-out", action="store_true",
+                    help="FINAL CHECK ONLY: also run prompts marked held_out")
+    args = ap.parse_args()
+
+    evals_dir = os.path.join(ROOT, "evals", args.skill)
+    skill_dir = os.path.join(ROOT, "skills", args.skill)
+    with open(os.path.join(evals_dir, "prompts.yaml"), encoding="utf-8") as f:
+        all_prompts = yaml.safe_load(f)["prompts"]
+    held_out = [p["id"] for p in all_prompts if p.get("held_out")]
+    prompts = [p for p in all_prompts if args.include_held_out or not p.get("held_out")]
+    if args.only:
+        prompts = [p for p in prompts if p["id"] in args.only]
+    commit = git("rev-parse", "HEAD")
+    dirty = git("status", "--porcelain", "--", "skills/" + args.skill, "evals/" + args.skill)
+    variants = ["skill", "baseline"] if args.variant == "both" else [args.variant]
+    plan = [(p, v, r) for p in prompts for v in variants for r in range(1, args.reps + 1)]
+    round_dir = os.path.join(args.eval_root, args.round)
+    xdg_dir = os.path.join(args.eval_root, "_empty_xdg_config")
+
+    acct = account_status()
+    print("Kilo CLI: %s" % kilo_bin())
+    print("Account (kilo profile): %s, team %r, balance %s"
+          % (acct.get("email"), acct.get("team"), acct.get("balance")))
+    print("Credentials (kilo auth list): %s" % " ".join(acct.get("credentials", "").split()))
+    print("Skill: %s  hash %s" % (skill_dir, skill_hash(skill_dir)))
+    print("Repo commit: %s%s" % (commit, "  (UNCOMMITTED changes in skill/evals!)" if dirty else ""))
+    print("Held out (%s): %s" % ("INCLUDED" if args.include_held_out else "excluded",
+                                 ", ".join(held_out) or "none"))
+    print("Run dirs: %s/<prompt>/<variant>-<rep>" % round_dir)
+    print("Runs: %d  (%d prompts x %s x %d reps), model %s, timeout %ds\n"
+          % (len(plan), len(prompts), "/".join(variants), args.reps, args.model, args.timeout))
+
+    if not (args.execute or args.prepare_only):
+        for p, v, r in plan:
+            print("  %-22s %-8s rep%d  trigger_expected=%s" % (p["id"], v, r, p["trigger"]))
+        p, v, r = plan[0]
+        example_dir = os.path.join(round_dir, p["id"], "%s-%d" % (v, r))
+        print("\nExample command:")
+        print("  " + " ".join(shlex.quote(c) for c in build_command(
+            full_prompt(p), args.model, example_dir, "ob-eval %s %s-%d" % (p["id"], v, r))))
+        print("\nEnvironment overrides for every run:")
+        print("  PATH=%s:$PATH  VIRTUAL_ENV=%s/.venv" % (VENV_BIN, ROOT))
+        print("  METAFLOW_USER=evaluser  PIP_NO_INDEX=1  KILO_DISABLE_SKILL_SHELL=1")
+        print("  XDG_CONFIG_HOME=%s   (empty: global kilo config not loaded)" % xdg_dir)
+        print("  KILO_CONFIG_CONTENT=%s" % json.dumps(EVAL_PERMISSIONS))
+        print("\nDry run only. Add --execute --account <email> to launch.")
+        return
+
+    if args.execute:
+        if not acct.get("loggedIn"):
+            sys.exit("kilo is not logged in (`kilo profile` shows no email)")
+        if args.account != acct.get("email"):
+            sys.exit("--account %r doesn't match kilo profile %r" % (args.account, acct.get("email")))
+        if dirty:
+            sys.exit("skills/%s or evals/%s has uncommitted changes; commit first so results "
+                     "record an exact skill commit:\n%s" % (args.skill, args.skill, dirty))
+
+    os.makedirs(xdg_dir, exist_ok=True)
+    shash = skill_hash(skill_dir)
+    manifest_path = os.path.join(round_dir, "_eval", "round.json")
+    if args.execute:
+        os.makedirs(os.path.dirname(manifest_path), exist_ok=True)
+        manifest = {
+            "round": args.round, "harness": "kilo run", "kilo_bin": kilo_bin(),
+            "model": args.model, "account": acct.get("email"),
+            "balance_before": acct.get("balance"),
+            "commit": commit, "skill_hash": shash,
+            "invocation": [sys.executable] + sys.argv,
+            "command_template": build_command("<PROMPT>", args.model, "<RUN_DIR>", "<TITLE>"),
+            "env_overrides": {
+                "XDG_CONFIG_HOME": xdg_dir, "KILO_CONFIG_CONTENT": EVAL_PERMISSIONS,
+                "PATH_prefix": VENV_BIN, "METAFLOW_USER": "evaluser", "PIP_NO_INDEX": "1",
+                "KILO_DISABLE_SKILL_SHELL": "1",
+            },
+            "prompts_run": [p["id"] for p in prompts], "held_out": held_out,
+            "held_out_included": args.include_held_out,
+            "variants": variants, "reps": args.reps, "timeout_s": args.timeout,
+            "started_at": datetime.datetime.now().isoformat(timespec="seconds"),
+        }
+        with open(manifest_path, "w") as f:
+            json.dump(manifest, f, indent=2)
+    for p, v, r in plan:
+        run_dir = os.path.join(round_dir, p["id"], "%s-%d" % (v, r))
+        if os.path.exists(run_dir):
+            print("skip (exists): %s" % run_dir)
+            continue
+        prepare(run_dir, p, v, args.skill, os.path.join(evals_dir, "fixtures"), skill_dir)
+        if args.prepare_only:
+            print("prepared: %s" % run_dir)
+            continue
+        title = "ob-eval %s %s %s-%d" % (args.round, p["id"], v, r)
+        cmd = build_command(full_prompt(p), args.model, run_dir, title)
+        eval_dir = os.path.join(round_dir, "_eval", p["id"], "%s-%d" % (v, r))
+        os.makedirs(eval_dir)   # outside run_dir so the agent never sees it
+        transcript = os.path.join(eval_dir, "events.jsonl")
+        t0 = time.time()
+        with open(transcript, "w", encoding="utf-8") as out, \
+                open(os.path.join(eval_dir, "stderr.log"), "w") as err:
+            try:
+                rc = subprocess.run(cmd, cwd=run_dir, env=run_env(xdg_dir), stdout=out,
+                                    stderr=err, timeout=args.timeout).returncode
+            except subprocess.TimeoutExpired:
+                rc = "timeout"
+        meta = {
+            "prompt_id": p["id"], "variant": v, "rep": r, "round": args.round,
+            "harness": "kilo", "model": args.model, "account": acct.get("email"),
+            "skill_hash": shash, "run_dir": run_dir, "command": cmd, "exit": rc,
+            "seconds": round(time.time() - t0, 1),
+            "trigger_expected": p["trigger"],
+            "triggered": detect_trigger(transcript, args.skill),
+            "commit": commit,
+        }
+        meta["cost_usd"], meta["tokens"] = session_usage(transcript)
+        with open(os.path.join(eval_dir, "meta.json"), "w") as f:
+            json.dump(meta, f, indent=2)
+        print("%-22s %-8s rep%d exit=%s %5.0fs $%.3f triggered=%s"
+              % (p["id"], v, r, rc, meta["seconds"], meta["cost_usd"], meta["triggered"]))
+
+    if args.execute:
+        with open(manifest_path) as f:
+            manifest = json.load(f)
+        manifest["finished_at"] = datetime.datetime.now().isoformat(timespec="seconds")
+        manifest["balance_after"] = account_status().get("balance")
+        with open(manifest_path, "w") as f:
+            json.dump(manifest, f, indent=2)
+        print("\nManifest: %s" % manifest_path)
+
+
+if __name__ == "__main__":
+    main()

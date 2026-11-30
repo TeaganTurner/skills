@@ -1,0 +1,6 @@
+model:
+  name: ridge
+  alpha: 0.3
+train:
+  retries: 2
+  timeout_minutes: 15

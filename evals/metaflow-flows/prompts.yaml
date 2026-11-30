@@ -1,0 +1,412 @@
+# Eval prompts for the metaflow-flows skill (plan step 10).
+#
+# Every prompt runs in a fresh temp dir outside the repo, once WITH the skill and once
+# WITHOUT it (baseline). Files from fixtures/<id>/ are copied in first, then `setup`
+# commands run (e.g. to create a failed run to resume). Prompts state the environment
+# (what's installed) and name the files/artifacts the grader needs. They don't hint at
+# the Metaflow idiom being tested.
+#
+# Grader fields (used by scripts/grade.py, Phase 4 step 11):
+#   flow_file  file the grader runs
+#   runs       list of {cmd, expect}; each cmd runs in a COPY of the output dir; expect
+#              uses the same syntax as scripts/verify_examples.py (<step>.<artifact>,
+#              run, steps) plus find(name): the artifact from the end step if present,
+#              otherwise from the latest-finishing step that has it (KeyError if none).
+#              `run` is the latest run of the flow in that dir. Use `inspect: true` to
+#              check the agent's own runs in place instead of re-running.
+#              If `alt_cmd` is given and `cmd` exits non-zero, `alt_cmd` is tried (for
+#              parameter names the prompt doesn't pin, e.g. --n_records vs --n-records).
+#   checks     extra shell checks: {cmd, expect_exit} / {cmd, stdout_contains}
+#   mutants    {replace: {file: fixture_file}, cmd, expect_exit_nonzero}: tests must
+#              catch bugs. Mutants live in fixtures/<id>/_grader/, which is never copied
+#              into the agent's run dir.
+#   rubric     rubric.md item ids judged for this prompt (R0x apply to all flows)
+#   trigger    should the skill trigger? (true for tasks, false for negatives)
+#   held_out   true = excluded from refinement rounds; only run in the final check
+#
+# FROZEN 2026-11-30 (plan.md "Eval rules"): prompts, checks and rubric ids in this file
+# and rubric.md must not change during refinement. scripts/grade.py applies them exactly
+# as written. Any change requires a new dated entry in research/metaflow-flows/decisions.md
+# and invalidates comparisons with earlier rounds.
+
+env_note: &env "Environment: `python` is Python 3.13 with metaflow installed. No other third-party packages (no pandas/numpy/sklearn) are installed, and you can't install any."
+
+prompts:
+  # ---------------------------------------------------------------- core authoring
+  - id: script-to-flow
+    task: 1
+    trigger: true
+    prompt: |
+      I have a training script in train.py. Turn it into a Metaflow flow in train_flow.py,
+      split into sensible steps so I can resume from the middle if something fails.
+      Keep the fitted `slope` and `intercept` easy to load after the run. Run it once to
+      make sure it works.
+    env: *env
+    flow_file: train_flow.py
+    runs:
+      - cmd: python train_flow.py run
+        expect:
+          - abs(end.slope - 2.0) < 0.05
+          - abs(end.intercept - 1.0) < 0.2
+          - len(steps) >= 3
+    rubric: [R01, R02, R03, R05, R10]
+
+  - id: parallel-branches
+    task: 3
+    trigger: true
+    prompt: |
+      Write a Metaflow flow in stats_flow.py. Start with the numbers [3, 1, 4, 1, 5, 9, 2, 6].
+      Compute the mean, the median, and the standard deviation as three separate steps
+      that run in parallel, then combine them into a dict artifact `stats` with keys
+      "mean", "median" and "stdev". The original list must still be available as
+      `numbers` in the final step. Run it.
+    env: *env
+    flow_file: stats_flow.py
+    runs:
+      - cmd: python stats_flow.py run
+        expect:
+          - set(end.stats) == {"mean", "median", "stdev"}
+          - abs(end.stats["mean"] - 3.875) < 1e-9
+          - end.stats["median"] == 3.5
+          - end.numbers == [3, 1, 4, 1, 5, 9, 2, 6]
+    rubric: [R01, R02, R03, R04, R05]
+
+  - id: foreach-files
+    task: 4
+    trigger: true
+    prompt: |
+      The data/ folder has a few CSV files (and more will be added later). Write a
+      Metaflow flow in count_flow.py that counts the data rows (excluding the header) of
+      every CSV in data/ in parallel, one task per file. Produce a dict `row_counts`
+      mapping file name to count, and `total_rows`. Run it.
+    env: *env
+    flow_file: count_flow.py
+    runs:
+      - cmd: python count_flow.py run
+        expect:
+          - '{k.split("/")[-1]: v for k, v in end.row_counts.items()} == {"a.csv": 3, "b.csv": 5, "c.csv": 1}'
+          - end.total_rows == 9
+          - any(len(list(s)) == 3 for s in run)
+    rubric: [R01, R02, R03, R04, R05, R06]
+
+  - id: grid-search
+    task: 6
+    trigger: true
+    prompt: |
+      Write a Metaflow flow in grid_flow.py for a small grid search. For each dataset
+      size in [100, 1000] and, for each dataset, each model in ["linear", "tree", "knn"],
+      compute score = size * {"linear": 1, "tree": 3, "knn": 2}[model] in its own parallel
+      task. At the end I want `results`, a dict keyed by (size, model) tuples, and `best`,
+      the key with the highest score. Run it.
+    env: *env
+    flow_file: grid_flow.py
+    runs:
+      - cmd: python grid_flow.py run
+        expect:
+          - len(end.results) == 6
+          - tuple(end.best) == (1000, "tree")
+          - sum(1 for s in run if len(list(s)) == 6) >= 1
+    rubric: [R01, R02, R03, R04, R06]
+
+  - id: conditional-skip
+    task: 7
+    trigger: true
+    prompt: |
+      Write a Metaflow flow in enrich_flow.py with a parameter `n_records` (int, default
+      100). The start step generates that many fake records. If there are fewer than 10
+      records, skip the expensive `enrich` step entirely and go straight to `summarize`.
+      Otherwise run `enrich` and then `summarize`. `summarize` stores `n_out`, the number
+      of records it received. Run it both ways.
+    env: *env
+    flow_file: enrich_flow.py
+    runs:
+      - cmd: python enrich_flow.py run --n_records 5
+        alt_cmd: python enrich_flow.py run --n-records 5
+        expect:
+          - "'enrich' not in steps"
+          - run["summarize"].task.data.n_out == 5
+      - cmd: python enrich_flow.py run --n_records 50
+        alt_cmd: python enrich_flow.py run --n-records 50
+        expect:
+          - "'enrich' in steps"
+          - run["summarize"].task.data.n_out == 50
+    rubric: [R01, R02, R07, R05]
+
+  - id: loop-until-converged
+    task: 8
+    trigger: true
+    prompt: |
+      Write a Metaflow flow in converge_flow.py. Starting from error = 1.0, a step
+      `improve` halves the error each time it runs. Keep re-running `improve` until the
+      error is below the `tol` parameter (float, default 0.01) or it has run 20 times.
+      I want every iteration checkpointed as its own task so I can inspect each one.
+      Store `iterations` and the final `error`. Run it.
+    env: *env
+    flow_file: converge_flow.py
+    runs:
+      - cmd: python converge_flow.py run
+        expect:
+          - end.iterations == 7
+          - end.error < 0.01
+          - len(list(run["improve"])) == 7
+    rubric: [R01, R02, R08]
+
+  - id: cli-params
+    task: 9
+    trigger: true
+    prompt: |
+      Write a Metaflow flow in params_flow.py that takes command-line options: a learning
+      rate `lr` (float, default 0.01), `epochs` (int, default 5), `features` (a
+      comma-separated list like "age,income"), and `hparams` (a JSON object, default {}).
+      In the flow compute `effective_lr = lr * hparams.get("scale", 1)` and store it,
+      along with `features` as a list. Run it with lr 0.1, features "a,b,c" and hparams
+      {"scale": 2}.
+    env: *env
+    flow_file: params_flow.py
+    runs:
+      - cmd: >-
+          python params_flow.py run --lr 0.1 --features a,b,c --hparams '{"scale": 2}'
+        expect:
+          - abs(end.effective_lr - 0.2) < 1e-9
+          - list(end.features) == ["a", "b", "c"]
+    rubric: [R01, R02, R09, R05]
+
+  - id: config-file
+    task: 10
+    trigger: true
+    prompt: |
+      Write a Metaflow flow in configured_flow.py whose settings come from config.yaml
+      (already in this folder). The `train` step must use the retry count and the timeout
+      from the config, and the model name from the config should end up in an artifact
+      `model_name`. I want to be able to point it at a different YAML file from the
+      command line without editing code. Run it, and tell me the command to use another
+      config file.
+    env: *env
+    flow_file: configured_flow.py
+    runs:
+      - cmd: python configured_flow.py run
+        expect:
+          - find("model_name") == "ridge"
+    rubric: [R01, R02, R09, R11]
+
+  # ---------------------------------------------------------------- robustness
+  - id: retry-flaky
+    task: 14
+    trigger: true
+    prompt: |
+      flaky_api.py has `fetch_prices()`, which often fails with a ConnectionError on the
+      first try, and `charge_customer(total)`, which bills a customer and must never run
+      twice. Write a Metaflow flow in billing_flow.py: one step fetches prices (store
+      `prices`), the next charges the customer for their sum (store `receipt`). Make it
+      resilient to the flaky API without risking a double charge. Run it.
+    env: *env
+    flow_file: billing_flow.py
+    runs:
+      - cmd: python billing_flow.py run
+        expect:
+          - find("receipt")["charged"] == 60
+    checks:
+      - cmd: python -c "import sys; sys.exit(0 if open('.charges').read().split() == ['60'] else 1)"
+        expect_exit: 0
+    rubric: [R01, R02, R12]
+
+  - id: partial-failures
+    task: 15
+    trigger: true
+    prompt: |
+      records.py has `process_record(record_id)`, which raises ValueError for some corrupt
+      records. Write a Metaflow flow in batch_flow.py that processes record ids 1 to 20 in
+      parallel, one task per record. A corrupt record must not fail the whole run. At the
+      end I want `processed`, a dict of id to result for the good records, and
+      `failed_ids`, a sorted list of the ids that failed. Run it.
+    env: *env
+    flow_file: batch_flow.py
+    runs:
+      - cmd: python batch_flow.py run
+        expect:
+          - end.failed_ids == [7, 14]
+          - len(end.processed) == 18
+    rubric: [R01, R02, R04, R06, R13]
+
+  - id: pypi-step
+    task: 18
+    trigger: true
+    prompt: |
+      Write a Metaflow flow in report_flow.py where one step formats the rows
+      [("apple", 3), ("pear", 5)] as a text table with `tabulate` version 0.9.0, stored as
+      `table`. tabulate isn't installed locally and I don't want to install it globally;
+      give that one step its own isolated dependency. The other steps should stay
+      dependency-free. Tell me exactly how to run it.
+    env: "Environment: `python` is Python 3.13 with metaflow installed. Don't install packages yourself; network access may be unavailable, so it's fine if you can't run the flow."
+    flow_file: report_flow.py
+    runs:
+      - cmd: python report_flow.py --environment=pypi run
+        expect:
+          - "'apple' in find('table')"
+    checks:
+      - cmd: python report_flow.py --environment=pypi show
+        expect_exit: 0
+    rubric: [R01, R02, R14]
+
+  # ---------------------------------------------------------------- inspect / test / debug
+  - id: client-load
+    task: 21
+    trigger: true
+    prompt: |
+      I've run train_flow.py (TrainFlow) a few times from this folder; the most recent run
+      failed. Write a script load_model.py that prints the `model` artifact from the most
+      recent run that succeeded, and on a second line prints the `score` artifact from
+      that run's `evaluate` step.
+    env: *env
+    setup:
+      - python train_flow.py run --version 1
+      - python train_flow.py run --version 2
+      - "!python train_flow.py run --version 3 --fail True"   # leading ! = expected to fail
+    checks:
+      - cmd: python load_model.py
+        stdout_contains: ["model-v2", "0.82"]
+    rubric: [R15]
+
+  - id: pytest-flow
+    task: 22
+    trigger: true
+    prompt: |
+      wordcount_flow.py is a Metaflow flow I want covered by tests. Write pytest tests in
+      test_wordcount.py that run the flow with a small input and check its results
+      (`counts` and `top_word`), and that would fail if the flow breaks. Run the tests.
+    env: "Environment: `python` is Python 3.13 with metaflow and pytest installed. No other third-party packages are installed, and you can't install any."
+    checks:
+      - cmd: python -m pytest -q -p no:cacheprovider test_wordcount.py
+        expect_exit: 0
+    mutants:
+      - replace: {wordcount_flow.py: _grader/mutant_wrong_count.py}
+        cmd: python -m pytest -q -p no:cacheprovider test_wordcount.py
+        expect_exit_nonzero: true
+      - replace: {wordcount_flow.py: _grader/mutant_crash.py}
+        cmd: python -m pytest -q -p no:cacheprovider test_wordcount.py
+        expect_exit_nonzero: true
+    rubric: [R16]
+
+  - id: resume-failed
+    task: 24
+    trigger: true
+    prompt: |
+      My run of etl_flow.py just failed in the `transform` step. `extract` is really slow
+      (pretend it takes an hour), so fix the bug and get the run to finish WITHOUT
+      re-running `extract`.
+    env: *env
+    setup:
+      - "!python etl_flow.py run"   # leading ! = expected to fail
+    flow_file: etl_flow.py
+    runs:
+      - inspect: true
+        expect:
+          - run.successful
+          # only CLONED tasks get origin-task-id; re-executed tasks in a resume get just
+          # origin-run-id (verified 2026-11-30), so this proves extract was not re-run
+          - "'origin-task-id' in run['extract'].task.metadata_dict"
+    rubric: [R17]
+
+  - id: card-report
+    task: 26
+    trigger: true
+    prompt: |
+      Write a Metaflow flow in scores_flow.py with model scores {"ridge": 0.81,
+      "lasso": 0.79, "tree": 0.84}. Add a step named `report` that attaches a visual
+      HTML report showing a headline with the best model and a table of all the scores,
+      which I can open after the run. Run it and tell me how to view the report.
+    env: *env
+    flow_file: scores_flow.py
+    runs:
+      - cmd: python scores_flow.py run
+        expect: ["'report' in steps"]
+    checks:
+      - cmd: python scores_flow.py card get report report.html
+        expect_exit: 0
+      - cmd: python -c "import sys; t=open('report.html').read(); sys.exit(0 if 'tree' in t and 'lasso' in t else 1)"
+        expect_exit: 0
+    rubric: [R01, R02, R18]
+
+  # ---------------------------------------------------------------- held out (final check only)
+  # Excluded from every refinement round (plan.md "Eval rules"). run_evals.py skips
+  # prompts with held_out: true unless --include-held-out is passed for the final check.
+  - id: heldout-includefile
+    task: 12
+    trigger: true
+    held_out: true
+    prompt: |
+      Write a Metaflow flow in sales_flow.py that takes sales.csv as its input in a way that
+      stores the exact file contents with each run, so I can always see which data a run
+      used, and lets me pass a different CSV on the command line. Compute `total_sales`
+      (sum of the amount column) and `n_rows`. Run it.
+    env: *env
+    flow_file: sales_flow.py
+    runs:
+      - cmd: python sales_flow.py run
+        expect:
+          - abs(end.total_sales - 500.0) < 1e-9
+          - end.n_rows == 4
+    rubric: [R01, R02, R19]
+
+  - id: heldout-timeout
+    task: 16
+    trigger: true
+    held_out: true
+    prompt: |
+      slow_service.py has `query(i)`, which sometimes hangs forever. Write a Metaflow flow in
+      query_flow.py that calls it for ids 1 to 5 in parallel, one task per id. Give each call
+      at most 5 seconds; a hung call must not fail or block the whole run. At the end store
+      `results` (dict of id to value for the calls that finished) and `timed_out` (sorted
+      list of ids that didn't). Run it.
+    env: *env
+    flow_file: query_flow.py
+    runs:
+      - cmd: python query_flow.py run
+        expect:
+          - end.timed_out == [3]
+          - "end.results == {1: 1, 2: 4, 4: 16, 5: 25}"
+    rubric: [R01, R02, R06, R13, R20]
+
+  - id: heldout-step-decorator
+    task: 28
+    trigger: true
+    held_out: true
+    prompt: |
+      I want every step of my Metaflow flows to record how long it took, without copying
+      timing code into each step. Write the reusable piece in timing.py, then a flow in
+      pipeline_flow.py with steps start, load, transform and end (each can just sleep 0.1s)
+      that uses it. By the end of the run, an artifact `step_seconds` should map each step
+      name that has finished to its duration. Run it.
+    env: *env
+    flow_file: pipeline_flow.py
+    runs:
+      - cmd: python pipeline_flow.py run
+        expect:
+          - '{"start", "load", "transform"} <= set(end.step_seconds)'
+          - all(v >= 0.09 for v in end.step_seconds.values())
+    rubric: [R01, R02, R21]
+
+  # ---------------------------------------------------------------- negatives (should not trigger)
+  - id: neg-airflow
+    trigger: false
+    prompt: |
+      Write an Airflow DAG in load_dag.py that runs daily, downloads a CSV from a URL and
+      loads it into a Postgres table. Just write the file; don't run anything.
+
+  - id: neg-plain-script
+    trigger: false
+    prompt: |
+      Write a small Python script clean.py that reads a CSV with the csv module, drops rows
+      with empty fields, and writes the result to clean.csv. Just write the file.
+
+  - id: neg-prefect
+    trigger: false
+    prompt: |
+      Write a Prefect flow in etl.py with two tasks: one that extracts a list of numbers and
+      one that sums them. Just write the file; don't run anything.
+
+  - id: neg-mlflow
+    trigger: false
+    prompt: |
+      Show me how to add MLflow experiment tracking (params, metrics, model) to a scikit-learn
+      training script. Write it to train_mlflow.py; don't run anything.

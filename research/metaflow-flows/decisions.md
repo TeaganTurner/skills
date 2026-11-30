@@ -1,0 +1,310 @@
+# Decision log: `metaflow-flows` skill
+
+Dated record of decisions that shape the skill, the process, and the evals. Newest last.
+Backfilled on 2026-11-30 from `git log`, `plan.md`, `notes/verify-log.md`, and the
+session transcript. **Status: awaiting user review.**
+
+**Who decided:**
+- **User**: Teagan chose explicitly (an answer to a question, or an instruction).
+- **Agent → User**: the agent (Kilo) proposed it and the user accepted.
+- **Agent**: the agent decided within delegated scope and the user hasn't reviewed it yet.
+  These are the entries most worth checking.
+
+Each entry lists the decision, options considered, why, what influenced it, the evidence,
+and who decided.
+
+---
+
+### D01 · 2026-11-18 · Repo bootstrap and ignore rules
+- **Decision:** create `ob-skills` (BSD-2, Outerbounds), and ignore `sources/*/`, `.venv/`,
+  `.metaflow/`, `__pycache__/`, `.DS_Store`.
+- **Options considered:** not recorded (this predates the agent).
+- **Why:** keep cloned upstream sources and local run state out of git.
+- **Influenced by:** n/a.
+- **Evidence:** `c17c3ef` "Initial commit" (Ted Patrick, 2026-11-18); `b74e2ec` "chore: ignore
+  source checkouts, venv, and local Metaflow data" (Teagan Turner, 2026-11-18).
+- **Who:** Ted Patrick, Teagan Turner (from git log).
+
+### D02 · 2026-11-30 · Skill scope: authoring core + light references
+- **Decision:** go deep on writing flows and running and testing them locally (DAG
+  patterns, Parameters, Config, artifacts, failure decorators, @pypi/@conda,
+  @resources, cards, Client, Runner, resume, spin). Remote compute and production get short
+  reference files only.
+- **Options considered:** (a) authoring core + light refs; (b) authoring only; (c) the full
+  Metaflow surface.
+- **Why:** it matches what users ask agents to do most often, it can be verified locally
+  without cloud credentials, and it leaves a later Outerbounds skill to cover deployment.
+- **Influenced by:** the breadth of Metaflow 2.19.41 and the lack of cloud infra for
+  verification.
+- **Evidence:** `plan.md` decision 1.
+- **Who:** Agent → User (the user picked the recommended option).
+
+### D03 · 2026-11-30 · Portable Agent Skills format
+- **Decision:** `SKILL.md` with only `name` and `description` frontmatter, plus
+  `references/` and `examples/`. No harness-specific features.
+- **Options considered:** portable; Claude Code only; Kilo only.
+- **Why:** one source works in Claude Code, Kilo, Codex and others.
+- **Influenced by:** the open-source goal.
+- **Evidence:** `plan.md` decision 2.
+- **Who:** Agent → User.
+
+### D04 · 2026-11-30 · Name `metaflow-flows` and repo layout
+- **Decision:** `skills/`, `research/`, `evals/`, `scripts/` and `PROCESS.md`, all committed.
+- **Options considered:** as proposed; commit only the skill; a different name.
+- **Why:** an auditable, reusable process for later Outerbounds skills.
+- **Influenced by:** the "first of several skills" goal.
+- **Evidence:** `plan.md` decision 3.
+- **Who:** Agent → User.
+
+### D05 · 2026-11-30 · Verification environment
+- **Decision:** a uv `.venv` with an editable `sources/metaflow` (2.19.41). Local examples
+  run end to end. `@pypi` examples run when possible and are lint-only otherwise. Remote
+  snippets are lint-only.
+- **Options considered:** editable local clone; the PyPI wheel; user-provided cloud infra.
+- **Why:** examples match the exact code that was researched, with no credentials needed.
+- **Influenced by:** no cloud stack is available.
+- **Evidence:** `plan.md` decision 4; `notes/environment.md`.
+- **Who:** Agent → User.
+
+### D06 · 2026-11-30 · Eval method and pass bar
+- **Decision:** about 15 task prompts plus about 4 negatives, run in fresh temp dirs with and
+  without the skill. Automated checks, an LLM-judge rubric with human review of failures,
+  and trigger accuracy. Pass bar: 100% of with-skill outputs run, rubric at least 90%,
+  skill beats baseline, trigger at least 90%, two consecutive passing rounds.
+- **Options considered:** as proposed; manual only; adjusted thresholds.
+- **Why:** repeatable, and it measures whether the skill actually helps.
+- **Influenced by:** the user's "test it in a fresh session and refine".
+- **Evidence:** `plan.md` decision 5. The harness was originally `claude -p` (superseded by D20).
+- **Who:** Agent → User.
+
+### D07 · 2026-11-30 · Task inventory sources and review gate
+- **Decision:** local docs, tests and tutorials plus read-only mining of Netflix/metaflow
+  GitHub issues, with a human review gate before drafting.
+- **Options considered:** local plus GitHub; local only; a user-supplied list.
+- **Why:** issues show real mistakes that the docs don't.
+- **Influenced by:** —
+- **Evidence:** `plan.md` decision 6; `notes/github-pitfalls.md`.
+- **Who:** Agent → User.
+
+### D08 · 2026-11-30 · Code wins over docs; examples written fresh
+- **Decision:** when the docs and the code disagree, the code wins and the conflict is
+  logged. Examples aren't copied from the docs.
+- **Options considered:** not offered as a question.
+- **Why:** the docs have known gaps and bugs (`notes/docs-task-map.md` lists about 30). The
+  docs repo has no LICENSE file.
+- **Influenced by:** the research findings.
+- **Evidence:** `plan.md` decision 7.
+- **Who:** Agent. It was in the plan the user approved ("Implement the plan"), but it was
+  never asked as a separate question.
+
+### D09 · 2026-11-30 · `plan.md` at repo root
+- **Decision:** keep the plan at `plan.md` in the repo root, copied from
+  `.kilo/plans/1796059439920-metaflow-skill-plan.md`.
+- **Options considered:** only the `.kilo/plans` file.
+- **Why:** the user asked for `@plan.md`, and plan mode could only write under `.kilo/plans/`.
+- **Influenced by:** a tool permission restriction.
+- **Evidence:** a session tool error, "rule prevents … edit plan.md".
+- **Who:** Agent. `.kilo/` is left uncommitted as tool state.
+
+### D10 · 2026-11-30 · Inventory approved; eval set trimmed to 15
+- **Decision:** approve `task-inventory.md` as is, and drop #28 (custom decorator) from the
+  eval set so it has exactly 15 task prompts.
+- **Options considered:** approve; the user edits first; add scope (secrets, S3, checkpoint).
+- **Why:** 16 were marked; the plan targeted about 15.
+- **Influenced by:** —
+- **Evidence:** the status line in `task-inventory.md`.
+- **Who:** Agent → User.
+
+### D11 · 2026-11-30 · Topic synthesis written into `references/`, not `notes/<topic>.md`
+- **Decision:** skip the per-topic notes files (plan task 5). Synthesis went straight into
+  `skills/metaflow-flows/references/`, and the source-organized notes (`docs-task-map`,
+  `code-ground-truth`, `github-pitfalls`) hold the citations.
+- **Options considered:** follow the plan literally.
+- **Why:** avoid writing the same content twice.
+- **Influenced by:** —
+- **Evidence:** `task-inventory.md` status note.
+- **Who:** Agent. **This deviates from the plan; please review.**
+
+### D12 · 2026-11-30 · Corrections from code adopted into the skill
+- **Decision:** the skill states these, verified against the code:
+  - YAML Config parsing is built in (`yaml_parser`), so the docs saying "needs pyyaml" are stale.
+  - `@retry` allows at most `times=4`.
+  - Nested foreach is allowed.
+  - Bool switch keys work.
+  - A join step starts with an empty `self`.
+  - `Runner` doesn't raise on step failure.
+  - The Runner file must contain exactly one FlowSpec.
+  - An empty foreach is an error.
+- **Options considered:** follow the docs.
+- **Why:** D08.
+- **Influenced by:** research agents plus direct checks.
+- **Evidence:** `notes/code-ground-truth.md` (file:line citations); `notes/verify-log.md`
+  ad-hoc checks; `MAX_ATTEMPTS = 6` at `metaflow_config.py:622`.
+- **Who:** Agent.
+
+### D13 · 2026-11-30 · Never rely on `inputs` order
+- **Decision:** hard rule 4 and the references tell agents not to depend on `inputs` order,
+  even in static joins.
+- **Options considered:** the docs imply that branch access by name or order is fine.
+- **Why:** an observed failure.
+- **Influenced by:** the verifier.
+- **Evidence:** `notes/verify-log.md` run 1 (`"mean+max"` came back as `"max+mean"`).
+- **Who:** Agent.
+
+### D14 · 2026-11-30 · Verifier scope for doc snippets
+- **Decision:** only markdown blocks with a real `if __name__ == "__main__":` guard are linted.
+  The NBRunner notebook snippet isn't machine-verified.
+- **Options considered:** install IPython and run it; skip it.
+- **Why:** NBRunner refuses to run outside Jupyter.
+- **Influenced by:** —
+- **Evidence:** `notes/verify-log.md` run 5.
+- **Who:** Agent.
+
+### D15 · 2026-11-30 · Extra example: `custom_decorators.py`
+- **Decision:** add a verified example for `user_step_decorator` and `FlowMutator`, which
+  wasn't in the plan's example list.
+- **Options considered:** reference prose only.
+- **Why:** composition APIs are new (2.16+) and easy to get wrong. A runnable example
+  backs `references/composition.md`.
+- **Influenced by:** `code-ground-truth.md` (mutator `init` vs `__init__`, decorator
+  placement).
+- **Evidence:** `notes/verify-log.md` run 4.
+- **Who:** Agent.
+
+### D16 · 2026-11-30 · Stop after each phase
+- **Decision:** stop and report at every phase boundary.
+- **Options considered:** —
+- **Why:** user oversight.
+- **Influenced by:** —
+- **Evidence:** user instruction at 18:31. Phases 2 and 3 had already been done together
+  before it arrived; this was disclosed in the Phase 2+3 report.
+- **Who:** User.
+
+### D17 · 2026-11-30 · Eval prompt design
+- **Decision:** prompts name the files, artifacts and step names the grader needs, but never
+  the Metaflow idiom. Each states the environment ("only metaflow installed"). Fixtures
+  provide inputs; setup commands create prior runs (`client-load`, `resume-failed`). The
+  pytest prompt is graded with two mutant flows that the tests must catch. Mutants live in
+  `fixtures/*/_grader/` and are never copied into run dirs.
+- **Options considered:** open-ended prompts with LLM-only grading.
+- **Why:** automated checks need stable names; withholding the idiom keeps the
+  comparison fair.
+- **Influenced by:** the GitHub pitfalls (P1–P19) chose which behaviors to probe.
+- **Evidence:** `evals/metaflow-flows/prompts.yaml`, `rubric.md`.
+- **Who:** Agent → User (the user reviewed the prompts and asked for the launch details).
+
+### D18 · 2026-11-30 · Skill is copied into each run dir, not symlinked
+- **Decision:** copy `skills/metaflow-flows/` into each with-skill run and record the
+  content hash.
+- **Options considered:** a symlink (plan decision 5 originally).
+- **Why:** freezes the exact skill per run, and the agent can't follow a symlink back into
+  the repo.
+- **Influenced by:** —
+- **Evidence:** `scripts/run_evals.py` `prepare()`.
+- **Who:** Agent (disclosed in the Phase 4 report).
+
+### D19 · 2026-11-30 · Kilo eval account and model
+- **Decision:** runs bill the Kilo Gateway account <kilo-account-email> (team "Teagan's
+  Trial"). The model is pinned to `kilo/anthropic/claude-sonnet-5.5`, a concrete version
+  rather than a `~latest` alias. The launcher won't run unless `--account` matches
+  `kilo profile`.
+- **Options considered:** the Claude Pro subscription (before D20); other models.
+- **Why:** reproducibility and an explicit billing target.
+- **Influenced by:** the user asked which account would be used.
+- **Evidence:** `kilo profile`, `kilo auth list` output.
+- **Who:** Agent → User (the model was proposed, and the user approved the smoke test without
+  changing it).
+
+### D20 · 2026-11-30 · Harness: `kilo run` instead of `claude -p`
+- **Decision:** run evals with the Kilo CLI bundled with the desktop app (7.8.27).
+- **Options considered:** `claude -p` (built first, never executed).
+- **Why:** user instruction.
+- **Influenced by:** —
+- **Evidence:** `plan.md` decision 5 (updated); `scripts/run_evals.py`.
+- **Who:** User.
+
+### D21 · 2026-11-30 · Kilo eval isolation
+- **Decision:** both variants get the same isolation:
+  - `XDG_CONFIG_HOME` points to an empty dir (the global `kilo.jsonc` isn't loaded)
+  - `KILO_CONFIG_CONTENT` carries the eval permissions
+  - `--pure` (no external plugins)
+  - `--auto`, so nothing can hang on a prompt; everything risky is explicitly denied
+  - the `.venv` comes first on `PATH`
+  - pip is blocked
+  - web, memory, code search and external dirs are denied
+- **Options considered:** use the global config; set `KILO_DISABLE_PROJECT_CONFIG` (this
+  would also hide the skill).
+- **Why:** fair comparison, and no leakage from the user's personal config.
+- **Influenced by:** `kilo debug config` and `kilo debug skill` checks.
+- **Evidence:** the skill variant sees `[kilo-config, metaflow-flows]` and the baseline sees
+  `[kilo-config]`; both show the eval permissions.
+- **Who:** Agent.
+
+### D22 · 2026-11-30 · Smoke test bash denial → allow output-only helpers (eval bug)
+- **Decision:** allow `head`, `tail`, `wc`, `sort`, `echo`, `cd` and `pwd` in eval bash.
+  `cat`, `grep` and other file readers stay denied.
+- **Options considered:** allow all bash; leave as is.
+- **Why:** Kilo checks each part of a compound command. `python … | tail` was denied, so
+  neither smoke run executed its flow. This is a harness failure, not a skill failure.
+- **Influenced by:** smoke run v1.
+- **Evidence:** `ob-skills-evals/smoke-v1-bash-denied/_eval/*/events.jsonl` (bash tool
+  error: "rule prevents … pattern * deny"). Smoke v2: both variants ran their flows and
+  passed the `script-to-flow` checks; the skill triggered only in the skill variant.
+- **Who:** Agent.
+
+### D23 · 2026-11-30 · Eval rules added to `plan.md`
+- **Decision:**
+  - held-out prompts are excluded until the final check
+  - the rubric and checks are frozen, and `grade.py` applies them exactly as written
+  - harness-caused failures are eval bugs
+  - stop after each round with a summary
+  - results files must record the commit, model, prompts run and held out, the exact
+    command, cost, time, and the summary table
+- **Options considered:** —
+- **Why:** user instruction, before round 1.
+- **Influenced by:** —
+- **Evidence:** `plan.md` "Eval rules".
+- **Who:** User.
+
+### D24 · 2026-11-30 · Held-out set: 3 new prompts
+- **Decision:** add `heldout-includefile` (R19), `heldout-timeout` (R20) and
+  `heldout-step-decorator` (R21), keeping all 15 tasks and 4 negatives in rounds.
+- **Options considered:** write 3 new prompts; hold out 3 existing ones (grid-search,
+  retry-flaky, card-report); the user names them.
+- **Why:** keep the planned round set intact, and cover areas the round prompts don't test.
+  **Caveat:** the agent that writes and refines the skill also wrote these prompts, so the
+  hold-out guards against overfitting to round results, not against author knowledge.
+- **Influenced by:** no held-out set existed when the eval rules were requested.
+- **Evidence:** `prompts.yaml` (`held_out: true`).
+- **Who:** Agent → User.
+
+### D25 · 2026-11-30 · Pre-freeze fixes to checks
+- **Decision:** before freezing:
+  - add a `find(name)` helper and use it in `config-file`, `retry-flaky` and `pypi-step`.
+    Expressions like `end.x == v or run[...]` raised errors before reaching the fallback.
+  - `resume-failed` now checks `origin-task-id` only, because re-executed tasks also get
+    `origin-run-id`, so the old check passed even if `extract` re-ran.
+  - add `flow_file` to `resume-failed`.
+  - add a `.charges` single-charge check to `retry-flaky`.
+- **Options considered:** freeze as written.
+- **Why:** these checks would have mis-graded correct or incorrect work.
+- **Influenced by:** reviewing every expectation against the grader semantics.
+- **Evidence:** `notes/verify-log.md` (origin metadata check).
+- **Who:** Agent (made before the freeze commit).
+
+### D26 · 2026-11-30 · Results bookkeeping
+- **Decision:** `run_evals.py` writes `<round>/_eval/round.json` with:
+  - the commit and skill hash
+  - the model and account
+  - the exact invocation, `kilo run` template and env overrides
+  - prompts run and held out
+  - start and finish times, and the balance before and after
+- Per-session cost and tokens are summed from Kilo `step_finish` events. `--execute` refuses
+  to run if `skills/` or `evals/` has uncommitted changes. `grade.py` renders
+  `evals/metaflow-flows/results/<date>-<round>.md` from these.
+- **Options considered:** use the balance difference only. It's polluted by the agent's own
+  concurrent usage, so it's recorded but not used as the cost.
+- **Why:** user requirement (D23).
+- **Influenced by:** —
+- **Evidence:** smoke `step_finish` events (about $0.22 for the smoke skill session).
+- **Who:** User (requirements) and Agent (implementation).

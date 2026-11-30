@@ -1,0 +1,170 @@
+# Plan: `metaflow-flows` Agent Skill (Outerbounds skill #1)
+
+## Goal
+
+Ship an open-source Agent Skill that makes coding agents reliably write correct,
+idiomatic Metaflow flows. Build it with a repeatable process (gather, draft, verify,
+eval in a fresh session, refine), documented so later Outerbounds skills can reuse it.
+
+## Context (verified)
+
+- Repo `ob-skills` contains only LICENSE (BSD-2, Outerbounds), `.gitignore` and `.kilo/`.
+  `sources/*/`, `.venv/` and `.metaflow/` are gitignored.
+- `sources/metaflow` is Metaflow `2.19.41` (Apache-2.0). Knowledge sources:
+  `metaflow/tutorials/00-08`, `test/core/graphs` + `test/core/tests` (supported DAG shapes),
+  `test/unit` (configs, mutators, spin, serializers, conditionals), `flowspec.py`,
+  `parameters.py`, `user_configs/`, `user_decorators/`, `runner/`, `client/`.
+- `sources/metaflow-docs/docs` covers `metaflow/` (basics incl. conditionals and recursion,
+  spin, composing-flows, configuring-flows), `scaling/`, `production/`, and `api/`
+  (decorator, Client, Runner and Deployer reference). The docs repo has no LICENSE file.
+- `sources/metaflow/AGENTS.md` is contributor PR policy. It doesn't apply because we
+  only read the sources.
+- Tooling: `uv`, `conda`, python3 3.13, and `claude` CLI at `~/.local/bin`. The `kilo` CLI
+  isn't on PATH.
+
+## Decisions
+
+1. **Scope**: deep coverage of authoring and of running/testing locally: linear, branch/join,
+   foreach, nested foreach, conditional (`condition=`), recursion, Parameters, Config,
+   IncludeFile, artifacts and `merge_artifacts`, `current`, @card, @retry/@catch/@timeout,
+   @resources, @pypi/@conda, Client API, Runner API, `resume`, spin. Short reference
+   files only for @kubernetes/@batch, deploy (Argo/Step Functions), @schedule, @trigger,
+   @trigger_on_finish, @project. A later skill will go deep on those.
+2. **Format**: portable Agent Skills format. `SKILL.md` frontmatter has only `name` and
+   `description`, plus progressive-disclosure `references/` and `examples/`. No
+   harness-specific features. Keep SKILL.md under about 500 lines and push detail into
+   references.
+3. **Layout** (all committed):
+   ```
+   skills/metaflow-flows/{SKILL.md, references/*.md, examples/*.py}
+   research/metaflow-flows/{task-inventory.md, notes/*.md}
+   evals/metaflow-flows/{prompts.yaml, rubric.md, results/<date>-round<N>.md}
+   scripts/{verify_examples.*, run_evals.*, grade.*}
+   PROCESS.md  README.md
+   ```
+4. **Verification env**: gitignored `.venv` via `uv venv` + `uv pip install -e sources/metaflow`.
+   Local examples run end to end, with artifacts asserted via the Client API on the local
+   metadata/datastore. @pypi/@conda examples run with `--environment=pypi` if micromamba
+   is available, and are lint-only (`show`/`check`) otherwise. Remote and deploy snippets
+   are checked with `show` only. No cloud credentials.
+5. **Evals**: about 15 task prompts plus about 4 negative prompts (e.g. an Airflow DAG,
+   a plain pandas script). Each runs in a fresh temp dir outside the repo via headless
+   `kilo run` (changed from `claude -p` at the user's request, 2026-11-30), once with the
+   skill copied into `<tmp>/.kilo/skills/metaflow-flows` and once without as a baseline.
+   Global Kilo config is isolated via an empty `XDG_CONFIG_HOME`, and eval permissions come
+   from `KILO_CONFIG_CONTENT` (see `scripts/run_evals.py`). Grading has three parts:
+   (a) automated: the flow runs in `.venv`, and the expected artifacts and graph shape show
+   up via the Client API; (b) an idiom rubric scored by an LLM judge, with a human
+   reviewing every failure; (c) trigger accuracy from the transcript.
+   **Pass bar**: 100% of with-skill outputs run, rubric at least 90%, with-skill beats
+   baseline, trigger accuracy at least 90%. Stop after two consecutive passing rounds.
+6. **Task inventory**: built from the docs ToC and tutorials, the test graphs,
+   `metaflow/tutorials`, and Netflix/metaflow GitHub issues and discussions (`gh search`,
+   read-only). Ranked, 20-30 tasks. **Human review gate** before drafting.
+7. **Source precedence and licensing**: where the docs and the code disagree, the code
+   wins, and the conflict gets logged in the notes. Examples are written fresh, not copied
+   from the docs. Any adapted Apache-2.0 code from metaflow is attributed. Every claim in
+   the research notes cites a source path.
+
+## Eval rules
+
+Added 2026-11-30 at the user's request, before round 1. These apply to every eval round.
+Each change to these rules is logged in `research/metaflow-flows/decisions.md`.
+
+1. **Held-out prompts.** The 3 prompts marked `held_out: true` in
+   `evals/metaflow-flows/prompts.yaml` (`heldout-includefile`, `heldout-timeout`,
+   `heldout-step-decorator`) are excluded from every refinement round. They run only in the
+   final check (`run_evals.py --include-held-out`), after the pass bar is met. Their outputs
+   aren't inspected before then, and the skill isn't edited based on them.
+2. **Frozen grading.** The prompts, automated checks and rubric ids in `prompts.yaml`, and
+   the rubric items in `rubric.md`, were frozen at the commit that introduced this
+   section. `scripts/grade.py` applies them exactly as written: no re-interpretation, no
+   partial credit, no per-round edits. If a check turns out to be wrong, the fix is a new
+   dated entry in `decisions.md`, and every earlier round gets re-graded with the corrected
+   check so rounds stay comparable.
+3. **Harness failures are eval bugs.** A failure caused by the harness is logged as an
+   **eval bug**, not a skill failure. That covers denied permissions, sandbox or tool
+   restrictions, timeouts caused by the harness, a missing package in `.venv`, or a grader
+   defect. It's excluded from the pass-bar math, fixed in the harness, and the affected runs
+   are re-run. Each eval bug is listed in the round's results file.
+4. **Stop after each round.** After every round: grade it, write the results file, show
+   the summary to the user, and wait for approval before refining the skill or starting the
+   next round.
+5. **Results files.** `evals/metaflow-flows/results/<date>-<round>.md` records:
+   - the skill commit (and skill content hash) and the model
+   - prompts run, prompts held out, and variants and reps
+   - the exact launch command (invocation, `kilo run` template, environment overrides)
+   - cost (per session from Kilo `step_finish` events, plus the round total) and wall time
+   - the summary table: per prompt and variant, the session outcome, automated checks,
+     rubric score, trigger, cost and time; then totals against the pass bar
+   - eval bugs and human-review notes
+
+## Tasks
+
+### Phase 0: Setup
+1. Create the layout dirs and a `README.md` stub covering purpose, install (copy or
+   symlink `skills/metaflow-flows` into `~/.claude/skills/` or `.kilo/skills/`), and
+   license.
+2. Build `.venv` (uv, editable `sources/metaflow`). Run `python sources/metaflow/metaflow/tutorials/00-helloworld/helloworld.py run`
+   to smoke-test it. Record whether micromamba is available.
+
+### Phase 1: Gather
+3. Write `research/metaflow-flows/task-inventory.md` with 20-30 tasks phrased as user
+   requests ("fan out over a list of files and aggregate", "make the learning rate a CLI
+   param", "rerun from a failed step", ...). Each task gets a priority, the relevant
+   sources and known pitfalls (from GitHub issues).
+4. **STOP for the user review gate** on the inventory.
+5. For each task, write `notes/<topic>.md` covering the canonical API, minimal correct
+   pattern, pitfalls/error messages, version notes, and source paths. Mine the test
+   graphs for edge cases (e.g. join semantics, foreach inputs, conditional joins,
+   `merge_artifacts` exclude rules, Config vs Parameter timing).
+
+### Phase 2: Draft
+6. Write `SKILL.md`:
+   - `description`: covers what plus when, and names trigger terms (Metaflow, FlowSpec,
+     @step, flow, foreach, Runner...). Explicitly exclude other orchestrators.
+   - Body: core mental model (steps, artifacts, `self.next`), a decision table for
+     DAG patterns, a hard-rules/pitfalls list, run/test commands, and an index of
+     references and examples with when-to-read guidance.
+7. Write `references/` (e.g. `dag-patterns.md`, `parameters-and-configs.md`,
+   `artifacts-and-data.md`, `failure-handling.md`, `dependencies.md`,
+   `client-and-runner.md`, `cards.md`, `testing-and-debugging.md`, and the short
+   `remote-compute.md`, `production.md`).
+8. Write `examples/`: one small runnable flow per core pattern (linear, branch, foreach,
+   nested foreach, conditional, recursion, params+config, retry/catch, card, pypi, and a
+   Runner-based test). Each example declares the artifacts it expects, for the verifier.
+
+### Phase 3: Verify
+9. Implement `scripts/verify_examples` according to decision 4. Make every example pass.
+   Code snippets in SKILL.md and references also get extracted and lint-checked
+   (`show`) where they're complete flows.
+
+### Phase 4: Eval
+10. Write `evals/metaflow-flows/prompts.yaml` (task prompts with the expected artifacts
+    and graph shape, plus negative prompts) and `rubric.md`.
+11. Implement `scripts/run_evals` (temp dir per run, with-skill and baseline variants,
+    capture transcript and files) and `scripts/grade` (run the produced flow, check
+    via Client, LLM-judge rubric, detect triggers).
+12. Run round 1 and write `results/<date>-round1.md`. Manual Kilo spot-check.
+
+### Phase 5: Refine
+13. Triage each failure into one of: description/trigger, missing knowledge, misleading
+    guidance, or eval bug. Fix it, re-verify the examples, re-run evals. Repeat until two
+    consecutive rounds meet the pass bar.
+14. Write `PROCESS.md` as the generalized, reusable checklist for the next Outerbounds
+    skill (inputs, review gates, scripts, pass bar), including lessons learned.
+
+## Risks
+- Docs/code drift (e.g. spin with conditionals is documented as limited): code wins, and
+  the skill states the limitation.
+- LLM-judge bias: a human reviews all failures, and the rubric items are kept concrete.
+- Eval variance: run each prompt at least 2 times per variant if results flip between rounds.
+- Local runs leave `.metaflow/` state. Eval temp dirs isolate it, and the verifier uses
+  its own `METAFLOW_DATASTORE_SYSROOT_LOCAL`.
+- Remote and production guidance is never executed, so keep it minimal and quote API
+  signatures from the code.
+
+## Out of scope
+- Deep remote compute and production deployment (a future skill).
+- Changes to `sources/` or upstream contributions.
+- Outerbounds-platform-specific features.

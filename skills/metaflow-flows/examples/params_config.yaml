@@ -1,0 +1,8 @@
+# Config for params_config_flow.py
+model:
+  name: ridge
+  alpha: 0.5
+training:
+  retries: 2
+  timeout_minutes: 10
+default_epochs: 3
