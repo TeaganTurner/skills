@@ -308,3 +308,49 @@ and who decided.
 - **Influenced by:** —
 - **Evidence:** smoke `step_finish` events (about $0.22 for the smoke skill session).
 - **Who:** User (requirements) and Agent (implementation).
+
+### D27 · 2026-11-30 · Grader design (`scripts/grade.py`)
+- **Decision:**
+  - **Grading copy.** Automated checks run in a fresh copy of each run dir with `.kilo/`,
+    `__pycache__/` and every dotfile except `.metaflow/` removed, so agent side effects
+    like `.flaky_state` and `.charges` don't leak into the grader's re-run.
+    `inspect: true` checks read the agent's own latest run.
+  - **Judge.** `kilo/anthropic/claude-opus-5.5` is a different model from the agent
+    (sonnet-5.5) to reduce self-preference. It runs with all tools denied and gets the
+    rubric items verbatim, the prompt, the files the agent created or changed, and the
+    agent's messages. It isn't told the variant, though the agent's messages may mention
+    loading a skill.
+  - **"With-skill beats baseline"** is measured as the combined (automated checks + rubric)
+    pass rate, which must be strictly higher with the skill. The plan didn't define this.
+  - **Human review.** Judge FAILs are counted but flagged "pending review" until a
+    `<round>-review.yaml` entry confirms or overrides them. Eval bugs are recorded there
+    and excluded from the pass-bar math.
+- **Options considered:** grade in place (side effects leak); the same model as judge;
+  "beats" as winning on every metric (too strict for one rep per prompt).
+- **Why:** apply the frozen checks literally, with as little grader bias as possible.
+- **Influenced by:** plan.md Eval rules 2 and 3.
+- **Evidence:** the judge's first verdicts on `parallel-branches` (both variants 5/5 PASS,
+  reasons cite specific code); about $0.08 per judgment.
+- **Who:** Agent. **Please review the "beats baseline" definition.**
+
+### D28 · 2026-11-30 · Round 1 eval bug: allow read-only `cat`/`grep`, rerun `resume-failed` for both variants
+- **Decision:** add `cat *` and `grep *` to the eval bash allowlist. Re-run `resume-failed`
+  for **both** variants inside round 1 with the new `run_evals.py --rerun` mode. That mode
+  keeps the old dirs as `*.superseded-N`, appends a `reruns` entry to the round manifest
+  rather than overwriting it, and counts superseded spend in the results. Confirm the
+  judge's R09 FAIL on `cli-params`/baseline.
+- **Options considered:** rerun only the skill variant; leave the harness unchanged and
+  only document the bug.
+- **Why:** plan.md Eval rule 3 says a harness-caused failure is an eval bug, fixed in the
+  harness, with the affected runs re-run. Re-running both variants keeps the comparison
+  under identical permissions.
+- **Influenced by:** the round-1 triage. 19 of 38 transcripts hit at least one bash
+  denial, mostly `cat`, and one of them caused a failed result.
+- **Trade-off:** both variants can now `cat` or `grep` files outside the run dir, such as the
+  installed Metaflow source. Two round-1 baseline sessions tried this (`card-report`,
+  `loop-until-converged`). The `read`/`glob` tools stay limited by
+  `external_directory: deny`, so the harness enforces this inconsistently, but it's the same
+  for both variants.
+- **Evidence:** `results/2026-11-30-round1.md` (eval bugs), `results/2026-11-30-round1-review.yaml`.
+- **Who:** User (eval bug, rerun of both variants, cat/grep, R09). Agent (the rerun
+  mechanism).

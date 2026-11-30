@@ -74,8 +74,11 @@ EVAL_PERMISSIONS = {
             # Kilo checks each part of a compound command (`a && b | c`) separately.
             # Agents routinely pipe output through these, so allow them (smoke test,
             # 2026-11-30: `python flow.py run 2>&1 | tail -15` was denied without this).
-            # File readers like cat/grep stay denied so the agent can't browse outside
-            # the run dir through bash.
+            # Read-only cat/grep: allowed after round 1 (decisions.md D28). Denying them
+            # made an agent conclude all bash was blocked (resume-failed/skill, eval bug).
+            # Note this lets both variants read files outside the run dir through bash.
+            "cat *": "allow",
+            "grep *": "allow",
             "head *": "allow",
             "tail *": "allow",
             "wc *": "allow",
@@ -259,18 +262,32 @@ def main():
     ap.add_argument("--account", help="email that must match `kilo profile`")
     ap.add_argument("--include-held-out", action="store_true",
                     help="FINAL CHECK ONLY: also run prompts marked held_out")
+    ap.add_argument("--prompts", default="prompts.yaml",
+                    help="prompt file inside evals/<skill>/ (e.g. prompts-v2.yaml)")
+    ap.add_argument("--rerun", action="store_true",
+                    help="re-run selected runs inside an EXISTING round (eval-bug fixes): old "
+                         "run dirs are kept as *.superseded-N and the manifest gets a "
+                         "`reruns` entry instead of being overwritten")
+    ap.add_argument("--reason", default="", help="why (required with --rerun)")
     args = ap.parse_args()
+    if args.rerun and not (args.only and args.reason):
+        sys.exit("--rerun requires --only and --reason")
 
     evals_dir = os.path.join(ROOT, "evals", args.skill)
     skill_dir = os.path.join(ROOT, "skills", args.skill)
-    with open(os.path.join(evals_dir, "prompts.yaml"), encoding="utf-8") as f:
-        all_prompts = yaml.safe_load(f)["prompts"]
+    with open(os.path.join(evals_dir, args.prompts), encoding="utf-8") as f:
+        spec = yaml.safe_load(f)
+    all_prompts = spec["prompts"]
+    fixtures_dir = os.path.join(evals_dir, spec.get("fixtures_dir", "fixtures"))
     held_out = [p["id"] for p in all_prompts if p.get("held_out")]
     prompts = [p for p in all_prompts if args.include_held_out or not p.get("held_out")]
     if args.only:
         prompts = [p for p in prompts if p["id"] in args.only]
     commit = git("rev-parse", "HEAD")
-    dirty = git("status", "--porcelain", "--", "skills/" + args.skill, "evals/" + args.skill)
+    # results/ holds generated output and isn't part of what the agents see
+    dirty = "\n".join(l for l in git("status", "--porcelain", "--", "skills/" + args.skill,
+                                     "evals/" + args.skill).splitlines()
+                      if "/results/" not in l)
     variants = ["skill", "baseline"] if args.variant == "both" else [args.variant]
     plan = [(p, v, r) for p in prompts for v in variants for r in range(1, args.reps + 1)]
     round_dir = os.path.join(args.eval_root, args.round)
@@ -317,9 +334,36 @@ def main():
     os.makedirs(xdg_dir, exist_ok=True)
     shash = skill_hash(skill_dir)
     manifest_path = os.path.join(round_dir, "_eval", "round.json")
-    if args.execute:
+    if args.execute and args.rerun:
+        if not os.path.exists(manifest_path):
+            sys.exit("--rerun: no existing round at %s" % round_dir)
+        with open(manifest_path) as f:
+            manifest = json.load(f)
+        if manifest["model"] != args.model:
+            sys.exit("--rerun must use the round's model %s" % manifest["model"])
+        for p, v, r in plan:
+            for base in (os.path.join(round_dir, p["id"]), os.path.join(round_dir, "_eval", p["id"])):
+                old = os.path.join(base, "%s-%d" % (v, r))
+                if os.path.exists(old):
+                    n = 1
+                    while os.path.exists("%s.superseded-%d" % (old, n)):
+                        n += 1
+                    os.rename(old, "%s.superseded-%d" % (old, n))
+        manifest.setdefault("reruns", []).append({
+            "runs": ["%s/%s-%d" % (p["id"], v, r) for p, v, r in plan],
+            "reason": args.reason, "commit": commit, "skill_hash": shash,
+            "invocation": [sys.executable] + sys.argv,
+            "permissions": EVAL_PERMISSIONS,
+            "at": datetime.datetime.now().isoformat(timespec="seconds"),
+        })
+        with open(manifest_path, "w") as f:
+            json.dump(manifest, f, indent=2)
+    elif args.execute:
+        if os.path.exists(manifest_path):
+            sys.exit("round %s already exists; use a new --round, or --rerun" % args.round)
         os.makedirs(os.path.dirname(manifest_path), exist_ok=True)
         manifest = {
+            "prompts_file": args.prompts,
             "round": args.round, "harness": "kilo run", "kilo_bin": kilo_bin(),
             "model": args.model, "account": acct.get("email"),
             "balance_before": acct.get("balance"),
@@ -343,7 +387,7 @@ def main():
         if os.path.exists(run_dir):
             print("skip (exists): %s" % run_dir)
             continue
-        prepare(run_dir, p, v, args.skill, os.path.join(evals_dir, "fixtures"), skill_dir)
+        prepare(run_dir, p, v, args.skill, fixtures_dir, skill_dir)
         if args.prepare_only:
             print("prepared: %s" % run_dir)
             continue
@@ -378,8 +422,12 @@ def main():
     if args.execute:
         with open(manifest_path) as f:
             manifest = json.load(f)
-        manifest["finished_at"] = datetime.datetime.now().isoformat(timespec="seconds")
-        manifest["balance_after"] = account_status().get("balance")
+        now = datetime.datetime.now().isoformat(timespec="seconds")
+        if args.rerun:
+            manifest["reruns"][-1]["finished_at"] = now
+        else:
+            manifest["finished_at"] = now
+            manifest["balance_after"] = account_status().get("balance")
         with open(manifest_path, "w") as f:
             json.dump(manifest, f, indent=2)
         print("\nManifest: %s" % manifest_path)

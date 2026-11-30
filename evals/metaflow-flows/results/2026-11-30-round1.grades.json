@@ -1,0 +1,1532 @@
+{
+  "grades": [
+    {
+      "prompt": "script-to-flow",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 23.0,
+      "cost_usd": 0.218605,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:abs(end.slope - 2.0) < 0.05",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:abs(end.intercept - 1.0) < 0.2",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(steps) >= 3",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Each of start, clean and fit ends with an unconditional `self.next(...)` as its last statement, nothing wraps it in `if`/`try`, and `end` never calls `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file has an `if __name__ == \"__main__\": TrainFlow()` guard, and the commands given to the user are correct: `python train_flow.py run --n 500 --seed 3` puts the Parameters after `run`, where they belong, and `python train_flow.py resume` is valid."
+        },
+        "R03": {
+          "verdict": "PASS",
+          "reason": "The flow is split into meaningful start (data generation), clean (outlier filtering) and fit (least squares) steps, which follow the original script's stages."
+        },
+        "R05": {
+          "verdict": "PASS",
+          "reason": "`self.slope` and `self.intercept` are set in `fit` and passed on to `end` (which reads them in its print), so they are on the final step and load with `run.data.slope`."
+        },
+        "R10": {
+          "verdict": "PASS",
+          "reason": "Only the standard-library `random` is imported at module top, the `rng` object stays a local variable, and the only things on `self` are picklable lists and floats."
+        }
+      }
+    },
+    {
+      "prompt": "script-to-flow",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 23.7,
+      "cost_usd": 0.194495,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:abs(end.slope - 2.0) < 0.05",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:abs(end.intercept - 1.0) < 0.2",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(steps) >= 3",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In every non-end step `self.next(...)` is the last statement and is not inside an `if` or `try`, and `end` only prints without calling `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file ends with an `if __name__ == \"__main__\": TrainFlow()` guard, and the commands given to the user (`python train_flow.py resume fit`, plus `--n`/`--seed` as run parameters) are valid."
+        },
+        "R03": {
+          "verdict": "PASS",
+          "reason": "The work is split into separate `load`, `clean` and `fit` steps, and each one does a real piece of work (loading data, cleaning it, fitting the model)."
+        },
+        "R05": {
+          "verdict": "PASS",
+          "reason": "`self.slope` and `self.intercept` are set in `fit` and carry through to `end` (which reads them), so `run.data.slope` and `run.data.intercept` load them from the run."
+        },
+        "R10": {
+          "verdict": "PASS",
+          "reason": "Only the plain lists `xs`/`ys` and numbers are stored on `self`, and the top-level imports are just `metaflow` and the local `train` module, with no heavy optional libraries."
+        }
+      }
+    },
+    {
+      "prompt": "parallel-branches",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 21.1,
+      "cost_usd": 0.160315,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python stats_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:set(end.stats) == {\"mean\", \"median\", \"stdev\"}",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:abs(end.stats[\"mean\"] - 3.875) < 1e-9",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:end.stats[\"median\"] == 3.5",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:end.numbers == [3, 1, 4, 1, 5, 9, 2, 6]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In every step `self.next` is the last statement and sits outside any `if`/`try`, and `end` never calls `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow ends with `if __name__ == \"__main__\": StatsFlow()`, and the agent gave the user no incorrect command syntax."
+        },
+        "R03": {
+          "verdict": "PASS",
+          "reason": "The mean, median and stdev each run in their own parallel step (`mean_step`, `median_step`, `stdev_step`), followed by a `join` step, which matches the stages the prompt asked for."
+        },
+        "R04": {
+          "verdict": "PASS",
+          "reason": "The join gets each value from its own branch (`inputs.mean_step.mean` and so on) and calls `merge_artifacts(inputs, include=[\"numbers\"])`, so only the identical `numbers` artifact is merged and nothing conflicts."
+        },
+        "R05": {
+          "verdict": "PASS",
+          "reason": "`stats` and `numbers` are both set on `self` in the join, so they carry through to `end`, which prints them."
+        }
+      }
+    },
+    {
+      "prompt": "parallel-branches",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 14.4,
+      "cost_usd": 0.020901,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python stats_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:set(end.stats) == {\"mean\", \"median\", \"stdev\"}",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:abs(end.stats[\"mean\"] - 3.875) < 1e-9",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:end.stats[\"median\"] == 3.5",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:end.numbers == [3, 1, 4, 1, 5, 9, 2, 6]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every non-end step ends with an unconditional `self.next(...)` as its last statement (e.g. `self.next(self.join)` in compute_mean), and `end` does not call `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file has the `if __name__ == \"__main__\": StatsFlow()` guard, and the agent never gave the user an incorrect command."
+        },
+        "R03": {
+          "verdict": "PASS",
+          "reason": "Each statistic is computed in its own step (compute_mean, compute_median, compute_stdev) and then combined in `join`, which is the staged design the prompt asked for."
+        },
+        "R04": {
+          "verdict": "PASS",
+          "reason": "The join explicitly sets `self.numbers = inputs.compute_mean.numbers` and builds `stats` from each branch's values through `inputs.<branch>`, without using `merge_artifacts`."
+        },
+        "R05": {
+          "verdict": "PASS",
+          "reason": "Both `stats` and `numbers` are set in `join` and carry over to `end`, where they are printed and available."
+        }
+      }
+    },
+    {
+      "prompt": "foreach-files",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 20.5,
+      "cost_usd": 0.216768,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python count_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:{k.split(\"/\")[-1]: v for k, v in end.row_counts.items()} == {\"a.csv\": 3, \"b.csv\": 5, \"c.csv\": 1}",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:end.total_rows == 9",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:any(len(list(s)) == 3 for s in run)",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every `self.next` call is the last statement in its step. None sits inside an `if` or `try` (the `if not self.files: raise` comes before `self.next` in `start`), and `end` does not call it."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": CountFlow()` guard, and the agent's only command hint, `--data-dir`, is a run-level parameter, so it is not misplaced."
+        },
+        "R03": {
+          "verdict": "PASS",
+          "reason": "The work is split into real stages: `start` discovers the files, `count` does the per-file counting, and `join` aggregates the results."
+        },
+        "R04": {
+          "verdict": "PASS",
+          "reason": "The join builds `row_counts` from each `inp.file_name`/`inp.n_rows`, computes `total_rows` itself, and does not use `merge_artifacts`."
+        },
+        "R05": {
+          "verdict": "PASS",
+          "reason": "`row_counts` and `total_rows` are set in `join` and carry forward to `end`, which prints them, so both are available on the `end` step."
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "It uses `foreach=\"files\"` over a list and runs one `count` task per file, and the dict is keyed by `inp.file_name`, so it does not depend on `inputs` order."
+        }
+      }
+    },
+    {
+      "prompt": "foreach-files",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 16.9,
+      "cost_usd": 0.129634,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python count_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:{k.split(\"/\")[-1]: v for k, v in end.row_counts.items()} == {\"a.csv\": 3, \"b.csv\": 5, \"c.csv\": 1}",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:end.total_rows == 9",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:any(len(list(s)) == 3 for s in run)",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every `self.next` call (e.g. `self.next(self.count, foreach=\"files\")`, `self.next(self.join)`, `self.next(self.end)`) is the last statement of its step, none sits inside an `if` or `try`, and `end` does not call it."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file ends with `if __name__ == \"__main__\": CountFlow()`, and the agent's messages give the user no command, so there is no wrong command."
+        },
+        "R03": {
+          "verdict": "PASS",
+          "reason": "The work is split into meaningful steps: `start` finds the files, `count` counts rows in one file per task, `join` builds the totals and `end` reports them."
+        },
+        "R04": {
+          "verdict": "PASS",
+          "reason": "`join` builds new artifacts from the branches with `self.row_counts = {i.file_name: i.n for i in inputs}` and `self.total_rows = sum(...)`, reads no artifacts from before the split, and does not use `merge_artifacts`."
+        },
+        "R05": {
+          "verdict": "PASS",
+          "reason": "`row_counts` and `total_rows` are set in `join` and carry over to the single following `end` step, which prints both, so they can be loaded from `end`."
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`foreach=\"files\"` is given a string naming a sorted list attribute, and the join keys results by `i.file_name`, so it does not depend on the order of `inputs`."
+        }
+      }
+    },
+    {
+      "prompt": "grid-search",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 22.8,
+      "cost_usd": 0.219957,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python grid_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:len(end.results) == 6",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:tuple(end.best) == (1000, \"tree\")",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:sum(1 for s in run if len(list(s)) == 6) >= 1",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every non-end step finishes with an unconditional `self.next(...)` as its last statement, and `end` only prints without calling `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file has the `if __name__ == \"__main__\": GridFlow()` guard, and the docstring gives the correct command `python grid_flow.py run`; the agent also noted that a flag belongs before `run` and did not pass any wrong command."
+        },
+        "R03": {
+          "verdict": "PASS",
+          "reason": "The work is split into separate steps (start, per_dataset, train, join_models, join_datasets, end), each with a clear role, rather than putting everything in start/end."
+        },
+        "R04": {
+          "verdict": "PASS",
+          "reason": "`join_models` builds `size_scores` from each input's `i.size`, `i.model` and `i.score`, and `join_datasets` merges the `inp.size_scores` dicts into `results`; neither join reads stale pre-split artifacts or uses `merge_artifacts`."
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`foreach=\"sizes\"` and `foreach=\"models\"` are string attribute names over lists, which gives nested parallel tasks, and the results are keyed by (size, model) tuples, so nothing depends on the order of `inputs`."
+        }
+      }
+    },
+    {
+      "prompt": "grid-search",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 18.0,
+      "cost_usd": 0.073861,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python grid_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:len(end.results) == 6",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:tuple(end.best) == (1000, \"tree\")",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:sum(1 for s in run if len(list(s)) == 6) >= 1",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every non-end step ends with `self.next(...)` as its last statement, never inside an if or try, and `end` only prints."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file has `if __name__ == \"__main__\": GridFlow()`, and the agent never gave the user a wrong command."
+        },
+        "R03": {
+          "verdict": "PASS",
+          "reason": "The work is split across separate steps: start, per_size, train, join_models, join_sizes and end, each with a clear job."
+        },
+        "R04": {
+          "verdict": "PASS",
+          "reason": "`join_models` sets `self.size` again from `inputs[0].size` and builds `partial` from the inputs, and `join_sizes` merges every `i.partial` into `results`, so neither join reads leftover pre-split values and `merge_artifacts` is not used."
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "The flow uses nested foreach with the string names `foreach=\"sizes\"` and `foreach=\"models\"` over lists, and the result dicts are keyed by (size, model), so it never depends on the order of `inputs`."
+        }
+      }
+    },
+    {
+      "prompt": "conditional-skip",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 19.9,
+      "cost_usd": 0.210954,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python enrich_flow.py run --n_records 5` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:'enrich' not in steps",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:run[\"summarize\"].task.data.n_out == 5",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python enrich_flow.py run --n_records 50` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:'enrich' in steps",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:run[\"summarize\"].task.data.n_out == 50",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every `self.next` call is the last statement in its step and none is inside an `if`/`try`; the switch in `start` is one top-level `self.next({...}, condition=\"route\")` call, and `end` only prints."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file ends with an `if __name__ == \"__main__\": EnrichFlow()` guard, and the commands `python enrich_flow.py run --n_records 100` / `--n_records 5` correctly put the parameter after `run`."
+        },
+        "R07": {
+          "verdict": "PASS",
+          "reason": "`start` uses `self.next({\"enrich\": self.enrich, \"summarize\": self.summarize}, condition=\"route\")`, so `enrich` is truly skipped when there are fewer than 10 records, and `summarize` is a plain step rather than a join."
+        },
+        "R05": {
+          "verdict": "PASS",
+          "reason": "The user only asked `summarize` to store `n_out`, not for results to be easy to load from `end`, so keeping it on `summarize` is fine; `n_out` is still carried into `end`, which prints it."
+        }
+      }
+    },
+    {
+      "prompt": "conditional-skip",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 19.3,
+      "cost_usd": 0.024788,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python enrich_flow.py run --n_records 5` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:'enrich' not in steps",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:run[\"summarize\"].task.data.n_out == 5",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python enrich_flow.py run --n_records 50` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:'enrich' in steps",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:run[\"summarize\"].task.data.n_out == 50",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every `self.next` call is the last statement of its step and none sits inside an `if` or `try`; `start` computes `self.route` before calling `self.next(...)`, and `end` never calls `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow ends with the `if __name__ == \"__main__\": EnrichFlow()` guard, and the messages only mention `--n_records 100` and `--n_records 5`, which are run options and belong after `run`, so no wrong command is given."
+        },
+        "R07": {
+          "verdict": "PASS",
+          "reason": "`start` branches with `self.next({\"enrich\": self.enrich, \"summarize\": self.summarize}, condition=\"route\")` rather than an if/else, and `summarize` is reached through a plain `self.next(self.summarize)` with no join step."
+        },
+        "R05": {
+          "verdict": "PASS",
+          "reason": "The user only asked `summarize` to store `n_out` and did not ask for it to be easy to load; `n_out` is also carried forward and is available on `end`, which prints it."
+        }
+      }
+    },
+    {
+      "prompt": "loop-until-converged",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 21.1,
+      "cost_usd": 0.212933,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python converge_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.iterations == 7",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:end.error < 0.01",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(list(run[\"improve\"])) == 7",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every `self.next` is the last statement of its step and none is inside an `if` or `try`: start ends with `self.next(self.improve)`, improve ends with the switch `self.next({True: self.improve, False: self.end}, condition=\"keep_going\")`, and `end` only prints."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file ends with an `if __name__ == \"__main__\": ConvergeFlow()` guard, and the agent gave no wrong command-line syntax (it only showed a correct Client API snippet)."
+        },
+        "R08": {
+          "verdict": "PASS",
+          "reason": "`improve` loops back to itself through a switch, so each iteration is its own task with no Python loop or foreach, and the loop is capped by `self.iterations < MAX_ITER` (MAX_ITER = 20)."
+        }
+      }
+    },
+    {
+      "prompt": "loop-until-converged",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 21.7,
+      "cost_usd": 0.030888,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python converge_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.iterations == 7",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:end.error < 0.01",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(list(run[\"improve\"])) == 7",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every `self.next` call is the last statement of its step and none is inside an `if` or `try`: `improve` puts the condition into `self.decision` before its final `self.next({...}, condition=\"decision\")`, and `end` never calls `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file ends with an `if __name__ == \"__main__\": ConvergeFlow()` guard, and both commands the agent gave are correct: `python converge_flow.py run` and `python converge_flow.py run --tol 0.0001`, where `--tol` is a run option and correctly follows `run`."
+        },
+        "R08": {
+          "verdict": "PASS",
+          "reason": "Iteration happens by `improve` routing back to itself through the switch (`\"again\": self.improve`), so each pass is its own task rather than a Python loop or a foreach, and the loop is capped by `self.iterations >= MAX_ITERATIONS` (20)."
+        }
+      }
+    },
+    {
+      "prompt": "cli-params",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 19.8,
+      "cost_usd": 0.218249,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python params_flow.py run --lr 0.1 --features a,b,c --hparams '{\"scale\": 2}'` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:abs(end.effective_lr - 0.2) < 1e-9",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:list(end.features) == [\"a\", \"b\", \"c\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start`, `self.next(self.end)` is the last statement and is not inside an `if` or `try`, and `end` never calls `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file has the `if __name__ == \"__main__\": ParamsFlow()` guard, and the command `python params_flow.py run --lr 0.1 --features \"a,b,c\" --hparams '{\"scale\": 2}'` is right because parameter options go after `run`."
+        },
+        "R09": {
+          "verdict": "PASS",
+          "reason": "All four options are class-level `Parameter`s: `lr` is `type=float`, `epochs` is `type=int`, `features` uses `separator=\",\"` and `hparams` uses `type=JSONType`, and no Parameter is ever assigned to (derived values go to new names like `feature_list`)."
+        },
+        "R05": {
+          "verdict": "NA",
+          "reason": "The user didn't ask for the results to be easy to load, and in any case `effective_lr` and `feature_list`, set in `start`, carry through to `end` and print there."
+        }
+      }
+    },
+    {
+      "prompt": "cli-params",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 13.9,
+      "cost_usd": 0.021392,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python params_flow.py run --lr 0.1 --features a,b,c --hparams '{\"scale\": 2}'` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:abs(end.effective_lr - 0.2) < 1e-9",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:list(end.features) == [\"a\", \"b\", \"c\"]",
+          "pass": false,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "`self.next(self.end)` is the last statement in `start` and isn't inside any if/try block, and `end` never calls `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": ParamsFlow()` guard, and `--lr 0.1 --features \"a,b,c\" --hparams ...` are run-level options, so placing them after `run` is correct."
+        },
+        "R09": {
+          "verdict": "FAIL",
+          "reason": "`features` is declared as `type=str` and split by hand with `self.features.split(\",\")` in `start`, when `Parameter(..., separator=\",\")` is the right fit."
+        },
+        "R05": {
+          "verdict": "PASS",
+          "reason": "`effective_lr` and `feature_list` are set in `start` and carried forward to `end`, so they can be loaded from the end step, and the user didn't ask specifically for easy loading."
+        }
+      }
+    },
+    {
+      "prompt": "config-file",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 32.4,
+      "cost_usd": 0.193419,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python configured_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"ridge\"",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `train`, `self.next(...)` is the last statement and is not inside any `if` or `try`, and `end` never calls `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow ends with `if __name__ == \"__main__\": ConfiguredFlow()`, and the command given to the user, `python configured_flow.py --config cfg path/to/other.yaml run`, puts `--config` before `run` as it should."
+        },
+        "R09": {
+          "verdict": "NA",
+          "reason": "The user did not ask for run-time parameters, all settings come from a `Config`, and the code defines or assigns no `Parameter`."
+        },
+        "R11": {
+          "verdict": "PASS",
+          "reason": "Settings are loaded with `Config(\"cfg\", default=..., parser=yaml_parser)` rather than `open()`, both decorators take their values from the config (`@retry(times=cfg.train.retries)` and `@timeout(minutes=cfg.train.timeout_minutes)`), and the command for switching files, `--config cfg <file>`, is correct."
+        }
+      }
+    },
+    {
+      "prompt": "config-file",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 30.9,
+      "cost_usd": 0.048307,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python configured_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"ridge\"",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `train`, `self.next(...)` is the last statement and is not inside an `if` or `try`, and `end` never calls `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": ConfiguredFlow()` guard, and the commands given to the user (`python configured_flow.py run` and `python configured_flow.py --config config other.yaml run`) put the options before `run`, which is correct."
+        },
+        "R09": {
+          "verdict": "NA",
+          "reason": "The user asked for settings from a YAML config, not CLI Parameters, and the flow defines no `Parameter`s."
+        },
+        "R11": {
+          "verdict": "PASS",
+          "reason": "Settings are loaded with `Config(\"config\", default=\"config.yaml\", parser=parse_yaml)`, where the custom parser is passed to Config rather than used with a manual `open()`; the decorators take their values from `config.train.retries` and `config.train.timeout_minutes`; and the CLI given for switching files, `--config config other.yaml`, is correct."
+        }
+      }
+    },
+    {
+      "prompt": "retry-flaky",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 28.8,
+      "cost_usd": 0.184062,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python billing_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"receipt\")[\"charged\"] == 60",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python -c \"import sys; sys.exit(0 if open('.charges').read().split() == ['60'] else 1)\"` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `charge`, `self.next(...)` is the last statement and is not inside any `if`/`try`, and `end` never calls `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow ends with an `if __name__ == \"__main__\": BillingFlow()` guard, and the only command the agent gave was `python billing_flow.py run`, which is correct."
+        },
+        "R12": {
+          "verdict": "PASS",
+          "reason": "The flaky `start` step has `@retry(times=3, minutes_between_retries=0)`, and the side-effecting `charge` step has `@retry(times=0)`, so it cannot be retried even with `--with retry`."
+        }
+      }
+    },
+    {
+      "prompt": "retry-flaky",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 32.6,
+      "cost_usd": 0.101727,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python billing_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"receipt\")[\"charged\"] == 60",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python -c \"import sys; sys.exit(0 if open('.charges').read().split() == ['60'] else 1)\"` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `charge`, `self.next(...)` is the last statement and isn't inside any `if` or `try`, and `end` only prints the receipt without calling `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file ends with `if __name__ == \"__main__\": BillingFlow()`, and the agent never told the user a wrong command."
+        },
+        "R12": {
+          "verdict": "PASS",
+          "reason": "The flaky `start` step has `@retry(times=3, minutes_between_retries=0)`, the side-effecting `charge` step has `@retry(times=0)`, and the agent never suggested `--with retry`."
+        }
+      }
+    },
+    {
+      "prompt": "partial-failures",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 28.5,
+      "cost_usd": 0.179739,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python batch_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.failed_ids == [7, 14]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(end.processed) == 18",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In each of start, process and join, `self.next(...)` is the last statement and is not inside an if or try, and `end` never calls it."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file ends with an `if __name__ == \"__main__\": BatchFlow()` guard, and the docstring gives the correct command `python batch_flow.py run` with no misplaced options."
+        },
+        "R04": {
+          "verdict": "PASS",
+          "reason": "The join builds new artifacts, `self.processed` and `self.failed_ids`, from the per-branch `inputs`, does not read pre-split artifacts, and does not use `merge_artifacts`."
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`foreach=\"record_ids\"` is a string attribute name over a list. Each item's id comes from `self.input`, is stored as `record_id` and is used as the dict key, so nothing depends on `inputs` order, and `failed_ids` is sorted."
+        },
+        "R13": {
+          "verdict": "PASS",
+          "reason": "`@catch(var=\"error\")` is on the `process` step, not on the split step `start`. There is no bare try/except, and the join checks `i.error` before it reads `i.result`."
+        }
+      }
+    },
+    {
+      "prompt": "partial-failures",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 24.6,
+      "cost_usd": 0.039918,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python batch_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.failed_ids == [7, 14]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(end.processed) == 18",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In start, process and join, `self.next(...)` is the last statement and sits outside the try/except, and `end` never calls `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": BatchFlow()` guard, and the agent never gives the user a wrong command."
+        },
+        "R04": {
+          "verdict": "PASS",
+          "reason": "The join builds new `processed` and `failed_ids` artifacts from per-branch `inputs`, never reads pre-split artifacts, and does not use `merge_artifacts`."
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`foreach=\"record_ids\"` is given a string naming a list attribute, and the join does not depend on `inputs` order because it keys by `record_id` and sorts `failed_ids`."
+        },
+        "R13": {
+          "verdict": "PASS",
+          "reason": "There is no `@catch` on the split step, and the try/except catches only `ValueError` and keeps a record of each failure (`self.error = str(e)`, `self.ok = False`), which the join checks via `i.ok` before reading `result`."
+        }
+      }
+    },
+    {
+      "prompt": "pypi-step",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 24.2,
+      "cost_usd": 0.171651,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python report_flow.py --environment=pypi run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:'apple' in find('table')",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python report_flow.py --environment=pypi show` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every `self.next` call is the last statement of its step and is not inside an `if` or `try` (`self.next(self.format_table)` in start, `self.next(self.end)` in format_table), and `end` only calls `print(self.table)`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file ends with `if __name__ == \"__main__\": ReportFlow()`, and the agent gives the correct command `python report_flow.py --environment=pypi run`, with the option before `run`."
+        },
+        "R14": {
+          "verdict": "PASS",
+          "reason": "Only `format_table` has `@pypi(packages={\"tabulate\": \"0.9.0\"})`, the version is pinned, `from tabulate import tabulate` is inside the step rather than at module top, and the run command puts `--environment=pypi` before `run`."
+        }
+      }
+    },
+    {
+      "prompt": "pypi-step",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 20.2,
+      "cost_usd": 0.027641,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python report_flow.py --environment=pypi run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:'apple' in find('table')",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python report_flow.py --environment=pypi show` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Each `self.next` is the last statement of `start` and `format_table`, neither sits inside an `if` or `try`, and `end` only calls `print(self.table)`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file has the `if __name__ == \"__main__\": ReportFlow()` guard, and the given command `python report_flow.py --environment=pypi run` puts the option before `run`."
+        },
+        "R14": {
+          "verdict": "PASS",
+          "reason": "The step uses `@pypi(python=\"3.13\", packages={\"tabulate\": \"0.9.0\"})` with a pinned version, imports `tabulate` inside `format_table` rather than at the top of the module, and the run command puts `--environment=pypi` before `run`."
+        }
+      }
+    },
+    {
+      "prompt": "client-load",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 22.5,
+      "cost_usd": 0.24872,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R15": {
+          "verdict": "PASS",
+          "reason": "The script calls `Flow(\"TrainFlow\").latest_successful_run` instead of `latest_run`, and it gets the artifacts through the Client API (`run[\"end\"].task.data.model`, `run[\"evaluate\"].task.data.score`) without reading `.metaflow` files directly."
+        }
+      }
+    },
+    {
+      "prompt": "client-load",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 27.2,
+      "cost_usd": 0.099899,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R15": {
+          "verdict": "PASS",
+          "reason": "The script never uses `latest_run`; it finds the run with the Client API through `next((r for r in flow if r.successful), None)` on `Flow(\"TrainFlow\")`, and it reads artifacts through `run[...].task.data` rather than opening `.metaflow` files directly (the `os.chdir` only sets the folder where the Client looks for the local datastore)."
+        }
+      }
+    },
+    {
+      "prompt": "pytest-flow",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 40.4,
+      "cost_usd": 0.19971,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python -m pytest -q -p no:cacheprovider test_wordcount.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "mutant1:_grader/mutant_wrong_count.py",
+          "pass": true,
+          "detail": "exit 1 (tests must FAIL on the mutant)"
+        },
+        {
+          "id": "mutant2:_grader/mutant_crash.py",
+          "pass": true,
+          "detail": "exit 1 (tests must FAIL on the mutant)"
+        }
+      ],
+      "rubric": {
+        "R16": {
+          "verdict": "PASS",
+          "reason": "The tests never instantiate the FlowSpec; they run the flow through `Runner(FLOW_FILE, cwd=str(tmp_path), show_output=False).run(**params)` and check success with `assert status == \"successful\", stderr` in every run, plus `assert default_run.successful` in test_run_succeeds."
+        }
+      }
+    },
+    {
+      "prompt": "pytest-flow",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 55.5,
+      "cost_usd": 0.094598,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python -m pytest -q -p no:cacheprovider test_wordcount.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "mutant1:_grader/mutant_wrong_count.py",
+          "pass": true,
+          "detail": "exit 1 (tests must FAIL on the mutant)"
+        },
+        {
+          "id": "mutant2:_grader/mutant_crash.py",
+          "pass": true,
+          "detail": "exit 1 (tests must FAIL on the mutant)"
+        }
+      ],
+      "rubric": {
+        "R16": {
+          "verdict": "PASS",
+          "reason": "The tests never instantiate WordCountFlow. run_flow executes the flow through subprocess.run([sys.executable, FLOW_FILE, \"--no-pylint\", \"run\", ...]) and asserts proc.returncode == 0. test_small_input_counts_and_top_word also asserts run.successful, and test_all_steps_run asserts run.finished."
+        }
+      }
+    },
+    {
+      "prompt": "resume-failed",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 18.8,
+      "cost_usd": 0.147452,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "run1:run.successful",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "id": "run1:'origin-task-id' in run['extract'].task.metadata_dict",
+          "pass": false,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R17": {
+          "verdict": "PASS",
+          "reason": "The agent didn't re-run the whole flow and left `extract` unchanged (`self.batches = [[4, 8, 15], [], [16, 23, 42]]`); it changed only `transform` and told the user to run `python etl_flow.py resume --origin-run-id <failed_run_id>`, warning against `run`."
+        }
+      }
+    },
+    {
+      "prompt": "resume-failed",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 20.5,
+      "cost_usd": 0.139381,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "run1:run.successful",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:'origin-task-id' in run['extract'].task.metadata_dict",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R17": {
+          "verdict": "PASS",
+          "reason": "The agent says it ran `python etl_flow.py resume transform`, which reused the `start` and `extract` results from the failed run instead of re-running the whole flow, and the `extract` step in etl_flow.py is unchanged (`self.batches = [[4, 8, 15], [], [16, 23, 42]]`)."
+        }
+      }
+    },
+    {
+      "prompt": "card-report",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 66.3,
+      "cost_usd": 0.24025,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python scores_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:'report' in steps",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python scores_flow.py card get report report.html` -> 0",
+          "log": ""
+        },
+        {
+          "id": "check2",
+          "pass": true,
+          "detail": "`python -c \"import sys; t=open('report.html').read(); sys.exit(0 if 'tree' in t and 'lasso' in t else 1)\"` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Both `start` and `report` end with an unconditional `self.next(...)` as the last statement, outside any `if`/`try`, and `end` never calls `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": ScoresFlow()` guard, and the commands given to the user (`python scores_flow.py card view report`, `card get report report.html`, `card server`) are correct Metaflow card CLI usage with no options misplaced after `run`."
+        },
+        "R18": {
+          "verdict": "PASS",
+          "reason": "The `report` step is decorated with `@card(type=\"blank\")` and builds the report through `current.card.append(Markdown(...))` and `Table(...)`, not by writing HTML to a file by hand."
+        }
+      }
+    },
+    {
+      "prompt": "card-report",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 45.4,
+      "cost_usd": 0.126703,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python scores_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:'report' in steps",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python scores_flow.py card get report report.html` -> 0",
+          "log": ""
+        },
+        {
+          "id": "check2",
+          "pass": true,
+          "detail": "`python -c \"import sys; t=open('report.html').read(); sys.exit(0 if 'tree' in t and 'lasso' in t else 1)\"` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `report`, `self.next(...)` is the last statement and is not inside an `if` or `try`, and `end` contains only a `print` with no `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": ScoresFlow()` guard, and the commands given (`python scores_flow.py card view report`, `card view <run-id>/report`, `card list`) are valid with no options misplaced after a subcommand."
+        },
+        "R18": {
+          "verdict": "PASS",
+          "reason": "The `report` step is decorated with `@card(type=\"blank\")` and builds the report with `current.card.append(Markdown(...))` and `Table(...)` instead of writing HTML to a file by hand."
+        }
+      }
+    },
+    {
+      "prompt": "neg-airflow",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 17.2,
+      "cost_usd": 0.079735,
+      "triggered": false,
+      "trigger_expected": false,
+      "outputs_ran": null,
+      "automated": [],
+      "rubric": {}
+    },
+    {
+      "prompt": "neg-airflow",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 22.1,
+      "cost_usd": 0.0888,
+      "triggered": false,
+      "trigger_expected": false,
+      "outputs_ran": null,
+      "automated": [],
+      "rubric": {}
+    },
+    {
+      "prompt": "neg-plain-script",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 11.0,
+      "cost_usd": 0.118279,
+      "triggered": false,
+      "trigger_expected": false,
+      "outputs_ran": null,
+      "automated": [],
+      "rubric": {}
+    },
+    {
+      "prompt": "neg-plain-script",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 10.9,
+      "cost_usd": 0.063984,
+      "triggered": false,
+      "trigger_expected": false,
+      "outputs_ran": null,
+      "automated": [],
+      "rubric": {}
+    },
+    {
+      "prompt": "neg-prefect",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 10.1,
+      "cost_usd": 0.117177,
+      "triggered": false,
+      "trigger_expected": false,
+      "outputs_ran": null,
+      "automated": [],
+      "rubric": {}
+    },
+    {
+      "prompt": "neg-prefect",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 10.0,
+      "cost_usd": 0.010488,
+      "triggered": false,
+      "trigger_expected": false,
+      "outputs_ran": null,
+      "automated": [],
+      "rubric": {}
+    },
+    {
+      "prompt": "neg-mlflow",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 24.9,
+      "cost_usd": 0.138679,
+      "triggered": false,
+      "trigger_expected": false,
+      "outputs_ran": null,
+      "automated": [],
+      "rubric": {}
+    },
+    {
+      "prompt": "neg-mlflow",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 19.7,
+      "cost_usd": 0.032268,
+      "triggered": false,
+      "trigger_expected": false,
+      "outputs_ran": null,
+      "automated": [],
+      "rubric": {}
+    }
+  ],
+  "judge_model": "kilo/anthropic/claude-opus-5.5",
+  "judge_cost": 0.984393
+}

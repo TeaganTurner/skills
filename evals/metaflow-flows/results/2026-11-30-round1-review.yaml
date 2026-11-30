@@ -1,0 +1,27 @@
+# Human review for 2026-11-30-round1 (plan.md Eval rules 2-3).
+# Keys: eval_bug (excludes the run from grading while open), resolved_eval_bug (kept for
+# the record; not applied), item/verdict (confirms or overrides a judge verdict).
+
+- prompt: resume-failed
+  variant: skill
+  resolved_eval_bug: >-
+    Harness restriction caused the failure. The agent's first command `ls -la; cat etl_flow.py`
+    was denied (`cat` wasn't in the eval bash allowlist; Kilo reported `bash "*" deny`). The
+    agent concluded all bash was blocked, fixed the bug with file tools, and told the user the
+    correct `resume --origin-run-id` command, but never ran it. The frozen checks failed; the
+    judge passed R17.
+  resolution: >-
+    Read-only `cat`/`grep` allowed in the eval harness (decisions.md D28). resume-failed re-run
+    for BOTH variants in this round with `run_evals.py --rerun`; the superseded sessions are
+    kept as *.superseded-1 and their cost is counted.
+  proposed_by: agent
+  confirmed_by_user: "2026-11-30 (Teagan: 'It is an eval bug, allow the read only cat/grep')"
+
+- prompt: cli-params
+  variant: baseline
+  item: R09
+  verdict: FAIL
+  note: >-
+    features declared type=str and split by hand instead of Parameter(..., separator=",").
+  proposed_by: judge (claude-opus-5.5), checked by agent
+  confirmed_by_user: "2026-11-30 (Teagan: 'Confirm')"
