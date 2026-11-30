@@ -122,7 +122,26 @@ def check_expectations(flow, expects):
                 continue
         raise KeyError("no step has artifact %r" % name)
 
-    scope = {"run": run, "steps": {s.id for s in steps}, "find": find}
+    def field(name):
+        """Lenient lookup (decisions.md D34): artifact `name`, unwrapped if it's a dict that
+        itself contains `name`; otherwise key `name` inside any dict artifact (end first)."""
+        try:
+            v = find(name)
+            return v[name] if isinstance(v, dict) and name in v else v
+        except KeyError:
+            pass
+        ordered = sorted(steps, key=lambda s: s.id != "end")
+        for s in ordered:
+            for art in s.task:
+                try:
+                    v = art.data
+                except Exception:  # noqa: BLE001
+                    continue
+                if isinstance(v, dict) and name in v:
+                    return v[name]
+        raise KeyError("no artifact or dict key %r" % name)
+
+    scope = {"run": run, "steps": {s.id for s in steps}, "find": find, "field": field}
     for s in steps:
         scope[s.id] = StepData(s)
     results = []
@@ -657,6 +676,18 @@ def main():
         with open(grades_path, "w") as f:
             json.dump({"grades": grades, "judge_model": judge_model, "judge_cost": judge_cost}, f, indent=2)
 
+    # Recompute triggers from transcripts with the current detector (D35); the launcher's
+    # meta.json value is kept as triggered_launcher for the record.
+    for g in grades:
+        ev = os.path.join(round_dir, "_eval", g["prompt"], "%s-%d" % (g["variant"], g["rep"]),
+                          "events.jsonl")
+        g.setdefault("triggered_launcher", g["triggered"])
+        g["triggered"] = RE.detect_trigger(ev, args.skill)
+    with open(grades_path) as f:
+        saved = json.load(f)
+    saved["grades"] = grades
+    with open(grades_path, "w") as f:
+        json.dump(saved, f, indent=2)
     apply_review(grades, load_review(review_path))
     report = render(manifest, grades, judge_model, judge_cost, args, review_path)
     out = os.path.join(results_dir, "%s.md" % args.round)

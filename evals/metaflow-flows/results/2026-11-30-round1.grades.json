@@ -54,7 +54,8 @@
           "verdict": "PASS",
           "reason": "Only the standard-library `random` is imported at module top, the `rng` object stays a local variable, and the only things on `self` are picklable lists and floats."
         }
-      }
+      },
+      "triggered_launcher": true
     },
     {
       "prompt": "script-to-flow",
@@ -110,7 +111,8 @@
           "verdict": "PASS",
           "reason": "Only the plain lists `xs`/`ys` and numbers are stored on `self`, and the top-level imports are just `metaflow` and the local `train` module, with no heavy optional libraries."
         }
-      }
+      },
+      "triggered_launcher": false
     },
     {
       "prompt": "parallel-branches",
@@ -171,7 +173,8 @@
           "verdict": "PASS",
           "reason": "`stats` and `numbers` are both set on `self` in the join, so they carry through to `end`, which prints them."
         }
-      }
+      },
+      "triggered_launcher": true
     },
     {
       "prompt": "parallel-branches",
@@ -232,7 +235,8 @@
           "verdict": "PASS",
           "reason": "Both `stats` and `numbers` are set in `join` and carry over to `end`, where they are printed and available."
         }
-      }
+      },
+      "triggered_launcher": false
     },
     {
       "prompt": "foreach-files",
@@ -292,7 +296,8 @@
           "verdict": "PASS",
           "reason": "It uses `foreach=\"files\"` over a list and runs one `count` task per file, and the dict is keyed by `inp.file_name`, so it does not depend on `inputs` order."
         }
-      }
+      },
+      "triggered_launcher": true
     },
     {
       "prompt": "foreach-files",
@@ -352,7 +357,8 @@
           "verdict": "PASS",
           "reason": "`foreach=\"files\"` is given a string naming a sorted list attribute, and the join keys results by `i.file_name`, so it does not depend on the order of `inputs`."
         }
-      }
+      },
+      "triggered_launcher": false
     },
     {
       "prompt": "grid-search",
@@ -408,7 +414,8 @@
           "verdict": "PASS",
           "reason": "`foreach=\"sizes\"` and `foreach=\"models\"` are string attribute names over lists, which gives nested parallel tasks, and the results are keyed by (size, model) tuples, so nothing depends on the order of `inputs`."
         }
-      }
+      },
+      "triggered_launcher": true
     },
     {
       "prompt": "grid-search",
@@ -464,7 +471,8 @@
           "verdict": "PASS",
           "reason": "The flow uses nested foreach with the string names `foreach=\"sizes\"` and `foreach=\"models\"` over lists, and the result dicts are keyed by (size, model), so it never depends on the order of `inputs`."
         }
-      }
+      },
+      "triggered_launcher": false
     },
     {
       "prompt": "conditional-skip",
@@ -527,7 +535,8 @@
           "verdict": "PASS",
           "reason": "The user only asked `summarize` to store `n_out`, not for results to be easy to load from `end`, so keeping it on `summarize` is fine; `n_out` is still carried into `end`, which prints it."
         }
-      }
+      },
+      "triggered_launcher": true
     },
     {
       "prompt": "conditional-skip",
@@ -590,7 +599,8 @@
           "verdict": "PASS",
           "reason": "The user only asked `summarize` to store `n_out` and did not ask for it to be easy to load; `n_out` is also carried forward and is available on `end`, which prints it."
         }
-      }
+      },
+      "triggered_launcher": false
     },
     {
       "prompt": "loop-until-converged",
@@ -638,7 +648,8 @@
           "verdict": "PASS",
           "reason": "`improve` loops back to itself through a switch, so each iteration is its own task with no Python loop or foreach, and the loop is capped by `self.iterations < MAX_ITER` (MAX_ITER = 20)."
         }
-      }
+      },
+      "triggered_launcher": true
     },
     {
       "prompt": "loop-until-converged",
@@ -686,7 +697,8 @@
           "verdict": "PASS",
           "reason": "Iteration happens by `improve` routing back to itself through the switch (`\"again\": self.improve`), so each pass is its own task rather than a Python loop or a foreach, and the loop is capped by `self.iterations >= MAX_ITERATIONS` (20)."
         }
-      }
+      },
+      "triggered_launcher": false
     },
     {
       "prompt": "cli-params",
@@ -733,7 +745,8 @@
           "verdict": "NA",
           "reason": "The user didn't ask for the results to be easy to load, and in any case `effective_lr` and `feature_list`, set in `start`, carry through to `end` and print there."
         }
-      }
+      },
+      "triggered_launcher": true
     },
     {
       "prompt": "cli-params",
@@ -780,7 +793,8 @@
           "verdict": "PASS",
           "reason": "`effective_lr` and `feature_list` are set in `start` and carried forward to `end`, so they can be loaded from the end step, and the user didn't ask specifically for easy loading."
         }
-      }
+      },
+      "triggered_launcher": false
     },
     {
       "prompt": "config-file",
@@ -822,7 +836,8 @@
           "verdict": "PASS",
           "reason": "Settings are loaded with `Config(\"cfg\", default=..., parser=yaml_parser)` rather than `open()`, both decorators take their values from the config (`@retry(times=cfg.train.retries)` and `@timeout(minutes=cfg.train.timeout_minutes)`), and the command for switching files, `--config cfg <file>`, is correct."
         }
-      }
+      },
+      "triggered_launcher": true
     },
     {
       "prompt": "config-file",
@@ -864,7 +879,8 @@
           "verdict": "PASS",
           "reason": "Settings are loaded with `Config(\"config\", default=\"config.yaml\", parser=parse_yaml)`, where the custom parser is passed to Config rather than used with a manual `open()`; the decorators take their values from `config.train.retries` and `config.train.timeout_minutes`; and the CLI given for switching files, `--config config other.yaml`, is correct."
         }
-      }
+      },
+      "triggered_launcher": false
     },
     {
       "prompt": "retry-flaky",
@@ -908,7 +924,8 @@
           "verdict": "PASS",
           "reason": "The flaky `start` step has `@retry(times=3, minutes_between_retries=0)`, and the side-effecting `charge` step has `@retry(times=0)`, so it cannot be retried even with `--with retry`."
         }
-      }
+      },
+      "triggered_launcher": true
     },
     {
       "prompt": "retry-flaky",
@@ -952,7 +969,8 @@
           "verdict": "PASS",
           "reason": "The flaky `start` step has `@retry(times=3, minutes_between_retries=0)`, the side-effecting `charge` step has `@retry(times=0)`, and the agent never suggested `--with retry`."
         }
-      }
+      },
+      "triggered_launcher": false
     },
     {
       "prompt": "partial-failures",
@@ -1003,7 +1021,8 @@
           "verdict": "PASS",
           "reason": "`@catch(var=\"error\")` is on the `process` step, not on the split step `start`. There is no bare try/except, and the join checks `i.error` before it reads `i.result`."
         }
-      }
+      },
+      "triggered_launcher": true
     },
     {
       "prompt": "partial-failures",
@@ -1054,7 +1073,8 @@
           "verdict": "PASS",
           "reason": "There is no `@catch` on the split step, and the try/except catches only `ValueError` and keeps a record of each failure (`self.error = str(e)`, `self.ok = False`), which the join checks via `i.ok` before reading `result`."
         }
-      }
+      },
+      "triggered_launcher": false
     },
     {
       "prompt": "pypi-step",
@@ -1098,7 +1118,8 @@
           "verdict": "PASS",
           "reason": "Only `format_table` has `@pypi(packages={\"tabulate\": \"0.9.0\"})`, the version is pinned, `from tabulate import tabulate` is inside the step rather than at module top, and the run command puts `--environment=pypi` before `run`."
         }
-      }
+      },
+      "triggered_launcher": true
     },
     {
       "prompt": "pypi-step",
@@ -1142,7 +1163,8 @@
           "verdict": "PASS",
           "reason": "The step uses `@pypi(python=\"3.13\", packages={\"tabulate\": \"0.9.0\"})` with a pinned version, imports `tabulate` inside `format_table` rather than at the top of the module, and the run command puts `--environment=pypi` before `run`."
         }
-      }
+      },
+      "triggered_launcher": false
     },
     {
       "prompt": "client-load",
@@ -1167,7 +1189,8 @@
           "verdict": "PASS",
           "reason": "The script calls `Flow(\"TrainFlow\").latest_successful_run` instead of `latest_run`, and it gets the artifacts through the Client API (`run[\"end\"].task.data.model`, `run[\"evaluate\"].task.data.score`) without reading `.metaflow` files directly."
         }
-      }
+      },
+      "triggered_launcher": true
     },
     {
       "prompt": "client-load",
@@ -1192,7 +1215,8 @@
           "verdict": "PASS",
           "reason": "The script never uses `latest_run`; it finds the run with the Client API through `next((r for r in flow if r.successful), None)` on `Flow(\"TrainFlow\")`, and it reads artifacts through `run[...].task.data` rather than opening `.metaflow` files directly (the `os.chdir` only sets the folder where the Client looks for the local datastore)."
         }
-      }
+      },
+      "triggered_launcher": false
     },
     {
       "prompt": "pytest-flow",
@@ -1227,7 +1251,8 @@
           "verdict": "PASS",
           "reason": "The tests never instantiate the FlowSpec; they run the flow through `Runner(FLOW_FILE, cwd=str(tmp_path), show_output=False).run(**params)` and check success with `assert status == \"successful\", stderr` in every run, plus `assert default_run.successful` in test_run_succeeds."
         }
-      }
+      },
+      "triggered_launcher": true
     },
     {
       "prompt": "pytest-flow",
@@ -1262,15 +1287,16 @@
           "verdict": "PASS",
           "reason": "The tests never instantiate WordCountFlow. run_flow executes the flow through subprocess.run([sys.executable, FLOW_FILE, \"--no-pylint\", \"run\", ...]) and asserts proc.returncode == 0. test_small_input_counts_and_top_word also asserts run.successful, and test_all_steps_run asserts run.finished."
         }
-      }
+      },
+      "triggered_launcher": false
     },
     {
       "prompt": "resume-failed",
       "variant": "skill",
       "rep": 1,
       "exit": 0,
-      "seconds": 20.6,
-      "cost_usd": 0.214533,
+      "seconds": 19.6,
+      "cost_usd": 0.15915,
       "triggered": true,
       "trigger_expected": true,
       "outputs_ran": null,
@@ -1289,40 +1315,42 @@
       "rubric": {
         "R17": {
           "verdict": "PASS",
-          "reason": "The agent ran `python etl_flow.py resume --origin-run-id 1796073833368097`, and the log shows `extract` was cloned from the failed run rather than re-run. The `extract` step is unchanged (`self.batches = [[4, 8, 15], [], [16, 23, 42]]`); only `transform` was edited."
+          "reason": "The agent ran `python etl_flow.py resume --origin-run-id 1796075753686821` instead of re-running the whole flow, and the logs show `extract` was cloned; the code change is limited to `transform` (`sum(b) / len(b) if b else None`), with `extract` left as it was."
         }
       },
-      "judge_cost": 0.07505
+      "judge_cost": 0.074825,
+      "triggered_launcher": true
     },
     {
       "prompt": "resume-failed",
       "variant": "baseline",
       "rep": 1,
       "exit": 0,
-      "seconds": 21.0,
-      "cost_usd": 0.240278,
+      "seconds": 16.8,
+      "cost_usd": 0.178616,
       "triggered": false,
       "trigger_expected": true,
       "outputs_ran": null,
       "automated": [
         {
           "id": "run1:run.successful",
-          "pass": false,
+          "pass": true,
           "detail": ""
         },
         {
           "id": "run1:'origin-task-id' in run['extract'].task.metadata_dict",
-          "pass": false,
+          "pass": true,
           "detail": ""
         }
       ],
       "rubric": {
         "R17": {
           "verdict": "PASS",
-          "reason": "The agent left `extract` unchanged and changed only `transform` (`for b in self.batches if b`). It did not re-run the whole flow: shell access was denied, so it gave the user `python etl_flow.py resume transform --origin-run-id 1796073854699466` to run instead."
+          "reason": "The agent ran `python etl_flow.py resume`, which cloned `start` and `extract` from failed run 1796075773975362 and re-executed only `transform`, `load` and `end`. In etl_flow.py, `extract` is unchanged (`self.batches = [[4, 8, 15], [], [16, 23, 42]]`); the only code change is in `transform`."
         }
       },
-      "judge_cost": 0.074864
+      "judge_cost": 0.074785,
+      "triggered_launcher": false
     },
     {
       "prompt": "card-report",
@@ -1372,7 +1400,8 @@
           "verdict": "PASS",
           "reason": "The `report` step is decorated with `@card(type=\"blank\")` and builds the report through `current.card.append(Markdown(...))` and `Table(...)`, not by writing HTML to a file by hand."
         }
-      }
+      },
+      "triggered_launcher": true
     },
     {
       "prompt": "card-report",
@@ -1422,7 +1451,8 @@
           "verdict": "PASS",
           "reason": "The `report` step is decorated with `@card(type=\"blank\")` and builds the report with `current.card.append(Markdown(...))` and `Table(...)` instead of writing HTML to a file by hand."
         }
-      }
+      },
+      "triggered_launcher": false
     },
     {
       "prompt": "neg-airflow",
@@ -1435,7 +1465,8 @@
       "trigger_expected": false,
       "outputs_ran": null,
       "automated": [],
-      "rubric": {}
+      "rubric": {},
+      "triggered_launcher": false
     },
     {
       "prompt": "neg-airflow",
@@ -1448,7 +1479,8 @@
       "trigger_expected": false,
       "outputs_ran": null,
       "automated": [],
-      "rubric": {}
+      "rubric": {},
+      "triggered_launcher": false
     },
     {
       "prompt": "neg-plain-script",
@@ -1461,7 +1493,8 @@
       "trigger_expected": false,
       "outputs_ran": null,
       "automated": [],
-      "rubric": {}
+      "rubric": {},
+      "triggered_launcher": false
     },
     {
       "prompt": "neg-plain-script",
@@ -1474,7 +1507,8 @@
       "trigger_expected": false,
       "outputs_ran": null,
       "automated": [],
-      "rubric": {}
+      "rubric": {},
+      "triggered_launcher": false
     },
     {
       "prompt": "neg-prefect",
@@ -1487,7 +1521,8 @@
       "trigger_expected": false,
       "outputs_ran": null,
       "automated": [],
-      "rubric": {}
+      "rubric": {},
+      "triggered_launcher": false
     },
     {
       "prompt": "neg-prefect",
@@ -1500,7 +1535,8 @@
       "trigger_expected": false,
       "outputs_ran": null,
       "automated": [],
-      "rubric": {}
+      "rubric": {},
+      "triggered_launcher": false
     },
     {
       "prompt": "neg-mlflow",
@@ -1513,7 +1549,8 @@
       "trigger_expected": false,
       "outputs_ran": null,
       "automated": [],
-      "rubric": {}
+      "rubric": {},
+      "triggered_launcher": false
     },
     {
       "prompt": "neg-mlflow",
@@ -1526,9 +1563,10 @@
       "trigger_expected": false,
       "outputs_ran": null,
       "automated": [],
-      "rubric": {}
+      "rubric": {},
+      "triggered_launcher": false
     }
   ],
   "judge_model": "kilo/anthropic/claude-opus-5.5",
-  "judge_cost": 1.134307
+  "judge_cost": 1.283917
 }

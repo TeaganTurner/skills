@@ -228,7 +228,10 @@ def detect_trigger(transcript_path, skill_name):
                 blob = json.dumps(d.get("input", d.get("state", d)))
                 if tool == "skill" and skill_name in blob:
                     return True
-                if tool == "read" and ("%s/SKILL.md" % skill_name) in blob:
+                # Any tool touching a file inside the installed skill counts (D35): agents
+                # (notably Haiku) read references/ or examples/ directly without SKILL.md.
+                if tool in ("read", "glob", "grep", "list", "bash") and \
+                        ("skills/%s" % skill_name) in blob:
                     return True
     return False
 

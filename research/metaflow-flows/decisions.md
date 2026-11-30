@@ -464,3 +464,53 @@ and who decided.
   determined agent could reach `~/code` indirectly, for example through Python file I/O.
   Network access from Python (`urllib`) isn't blocked. Both variants have the same exposure.
 - **Who:** User (deny-list, isolated directory). Agent (implementation).
+
+### D34 · 2026-11-30 · v2 check correction: `v2-config-anywhere` artifact lookup
+- **Decision:** in `prompts-v2.yaml`, this prompt's expectations change from `find(name)` to a
+  new grader helper `field(name)`. `field` returns artifact `name`, unwrapping it if the value
+  is a dict that itself contains `name`. Otherwise it returns key `name` from any dict
+  artifact, checking the end step first. Every other check is unchanged. Rounds that used
+  this prompt were re-graded; no sessions were re-run.
+- **Why:** the prompt says "Store `features`, `model_name`, `depth` (from model.params) and the
+  project name as an artifact `project`". In the first v2 round, 4 of 6 Sonnet sessions (2
+  with the skill, 2 without) read that as one `project` artifact bundling all four values.
+  That's a valid reading. The frozen check accepted only separate artifacts, so every one of
+  those sessions failed even though the flows ran correctly. Under Eval rule 2 that's a check
+  defect, so the fix is a dated decision plus a re-grade. The prompt text is unchanged, so the
+  sessions stay valid.
+- **Options considered:**
+  - Reword the prompt and re-run. That costs sessions and breaks comparability with runs
+    already made.
+  - Count the sessions as failures. That would grade the prompt's ambiguity, not the skill.
+- **Evidence:**
+  - Before the fix, every session failed `project` and 4 failed `features`/`model_name`/`depth`
+    with "no step has artifact".
+  - After the fix, all 6 pass 9/9 automated items.
+  - `--validate` still shows golden 9/9 and trap 2/9.
+- **Who:** Agent, under Eval rule 2. **Flagged for user review.**
+
+### D35 · 2026-11-30 · Trigger detection broadened (eval bug in the detector)
+- **Decision:** the skill counts as triggered if the session calls the `skill` tool for
+  `metaflow-flows`, **or** uses any file tool or bash command on a path inside
+  `skills/metaflow-flows/`. Previously only the `skill` tool and reads of `SKILL.md` counted.
+  `grade.py` now recomputes triggers from transcripts and keeps the launcher's value as
+  `triggered_launcher`.
+- **Why:** Haiku skill sessions read `references/parameters-and-configs.md` directly, then
+  used `yaml_parser` as it recommends, but were recorded as "not triggered". That's a
+  detector defect, which makes it an eval bug.
+- **Evidence:** in `v2-haiku/v2-config-anywhere/skill-1`, the transcript reads the skill's
+  reference file and the agent says "The skill confirms the design: … `parser=yaml_parser`".
+  Recomputing round 1 and v2-sonnet with the new detector changed **no** values: 0 flips,
+  and no negative prompt became triggered.
+- **Who:** Agent. **Flagged for user review.**
+- **Follow-up (2026-11-30):** `grade.py` saved `grades.json` *before* recomputing triggers,
+  so the JSON kept launcher values while the `.md` report used recomputed ones. This is
+  fixed; both files now agree. Final recount for v2-haiku: 7 of 18 skill sessions
+  triggered (launcher said 3). Round 1 and v2-sonnet are unchanged.
+
+### D36 · 2026-11-30 · v2 rounds run (sonnet-5.5, haiku-5.5); R07 defect proposed, not applied
+- **Decision:** both v2 rounds ran at commit `2b91419` (skill hash `e3a9f14a4bce`) in the
+  sandbox (D33), with 3 reps per variant. Judge FAILs were reviewed by the agent. The
+  R07-on-foreach issue is written up in `results/2026-11-30-v2-review-proposals.md`. It
+  **wasn't applied**, because the rubric is frozen and the user decides.
+- **Who:** User (launch). Agent (review proposals).
