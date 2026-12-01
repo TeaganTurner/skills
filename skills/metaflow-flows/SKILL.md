@@ -135,6 +135,10 @@ if __name__ == "__main__":
     ConfigFileFlow()
 ```
 
+- **Rename to match the request:** `cfg`, `ConfigFileFlow` and `config.yaml` are
+  placeholders. If the user names the config or its option (for example "call it
+  `settings`"), use that name in `Config("settings", ...)`, the class attribute and every
+  `config_expr("settings....")`. The config name is what users type after `--config`.
 - **Switching files:** use `python config_file_flow.py --config cfg other.yaml run`. The
   syntax is `--config <config name> <file>`, and it goes **before** `run`. A Config does
   **not** create a `--<name>` option (no `--cfg`). Write this exact command in docstrings and messages.

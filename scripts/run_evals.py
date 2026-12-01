@@ -154,6 +154,13 @@ def session_permissions(run_dir):
         bash["*%s/*" % r] = "deny"
     for d in sorted(own):
         bash["*%s*" % d] = "allow"
+    # D45: Kilo checks external_directory lexically against --dir. On macOS $TMPDIR has two
+    # spellings (/var/... and its realpath /private/var/...); `pwd` returns the latter, so a
+    # session using its own absolute path was denied. Allow both spellings of the own run
+    # dir only; everything else outside it stays denied.
+    perms["permission"]["external_directory"] = dict(
+        [("*", "deny")] + [(os.path.join(d, "*"), "allow") for d in sorted(own)] +
+        [(d, "allow") for d in sorted(own)])
     return perms
 
 
@@ -478,7 +485,8 @@ def main():
             log("prepared: %s" % run_dir)
             return
         title = "ob-eval %s %s %s-%d" % (args.round, p["id"], v, r)
-        cmd = build_command(full_prompt(p, v), args.model, run_dir, title)
+        real_dir = os.path.realpath(run_dir)  # D45: match what `pwd` reports
+        cmd = build_command(full_prompt(p, v), args.model, real_dir, title)
         eval_dir = os.path.join(round_dir, "_eval", p["id"], "%s-%d" % (v, r))
         os.makedirs(eval_dir)   # outside run_dir so the agent never sees it
         transcript = os.path.join(eval_dir, "events.jsonl")
@@ -486,7 +494,7 @@ def main():
         with open(transcript, "w", encoding="utf-8") as out, \
                 open(os.path.join(eval_dir, "stderr.log"), "w") as err:
             try:
-                rc = subprocess.run(cmd, cwd=run_dir, env=run_env(xdg_dir, run_dir), stdout=out,
+                rc = subprocess.run(cmd, cwd=real_dir, env=run_env(xdg_dir, run_dir), stdout=out,
                                     stderr=err, timeout=args.timeout).returncode
             except subprocess.TimeoutExpired:
                 rc = "timeout"

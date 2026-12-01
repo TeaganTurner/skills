@@ -778,3 +778,21 @@ and who decided.
   - In the snippet, tell agents to rename `cfg` to the name the user asked for.
   - A fresh, non-held-out config prompt, to check this gain without overfitting.
 - **Who:** User (refine configs, rerun). Agent (execution, analysis).
+
+### D45 · 2026-12-01 · Isolation-rule fix and rename note (refinement 2)
+- **Isolation fix:** `run_evals.py` now launches each session with
+  `--dir`/cwd = `realpath(run_dir)` (the `/private/var/...` spelling that `pwd` returns).
+  `session_permissions` sets `external_directory` to deny everything except both spellings
+  of the session's own run dir.
+- **Root cause:** the refine-1 denial came from `external_directory`, not the bash
+  deny-list. Kilo was given `--dir /var/...`, but the agent used the `/private/var/...` path
+  from `pwd`. Kilo compares lexically, so it treated that as an external dir.
+- **Verified** with a 1-session Haiku probe ($0.004):
+  - allowed: own dir by both spellings, and `cd <own> && …`
+  - denied: a sibling run dir (both spellings), and the repo README
+- **Rename note:** SKILL.md's config section now says `cfg` / `ConfigFileFlow` /
+  `config.yaml` are placeholders. If the user names the config or its option, use that name
+  in `Config(...)`, the class attribute and `config_expr`. This addresses refine-1 skill-3,
+  which copied `cfg` instead of the requested `settings`. The snippet itself is unchanged.
+- `verify_examples --docs`: 15/15 (`notes/verify-2026-12-01-refine2.txt`).
+- **Who:** User (request). Agent (diagnosis, implementation).
