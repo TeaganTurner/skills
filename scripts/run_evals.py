@@ -109,6 +109,14 @@ EVAL_PERMISSIONS = {
 }
 
 
+# Diagnostic variant (D41): skill installed AND the prompt tells the agent to use it, to
+# separate the skill's content from whether the model loads it. Prepended at launch time;
+# prompt files are never edited. The judge always sees the ORIGINAL prompt text.
+DIAGNOSTIC_PREAMBLE = ("Use the metaflow-flows skill for this task: load it and follow it "
+                       "before writing any code.")
+SKILL_VARIANTS = ("skill", "diagnostic")
+
+
 def kilo_bin():
     return os.environ.get("KILO_BIN") or shutil.which("kilo") or APP_KILO
 
@@ -193,8 +201,10 @@ def skill_hash(skill_dir):
     return h.hexdigest()[:12]
 
 
-def full_prompt(p):
+def full_prompt(p, variant=None):
     text = p["prompt"].strip()
+    if variant == "diagnostic":
+        text = DIAGNOSTIC_PREAMBLE + "\n\n" + text
     if p.get("env"):
         text += "\n\n" + p["env"].strip()
     return text
@@ -271,7 +281,7 @@ def prepare(run_dir, p, variant, skill, fixtures_dir, skill_dir):
             src = os.path.join(fx, name)
             dst = os.path.join(run_dir, name)
             (shutil.copytree if os.path.isdir(src) else shutil.copy2)(src, dst)
-    if variant == "skill":
+    if variant in SKILL_VARIANTS:
         shutil.copytree(skill_dir, os.path.join(run_dir, ".kilo", "skills", skill))
     for item in p.get("setup", []):
         cmd, extra = (item["cmd"], item.get("env", {})) if isinstance(item, dict) else (item, {})
@@ -291,7 +301,8 @@ def main():
     ap.add_argument("--skill", default="metaflow-flows")
     ap.add_argument("--round", default=datetime.date.today().isoformat())
     ap.add_argument("--only", action="append", default=[], help="prompt id(s)")
-    ap.add_argument("--variant", choices=["skill", "baseline", "both"], default="both")
+    ap.add_argument("--variant", choices=["skill", "baseline", "diagnostic", "both", "all"],
+                    default="both", help="both = skill+baseline; all = skill+baseline+diagnostic")
     ap.add_argument("--reps", type=int, default=1)
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--timeout", type=int, default=900, help="seconds per run")
@@ -308,6 +319,12 @@ def main():
                          "run dirs are kept as *.superseded-N and the manifest gets a "
                          "`reruns` entry instead of being overwritten")
     ap.add_argument("--reason", default="", help="why (required with --rerun)")
+    ap.add_argument("--budget", type=float, default=None,
+                    help="hard stop: launch no new session once agent spend (sum of session "
+                         "step_finish cost) in this invocation reaches this many USD")
+    ap.add_argument("--max-harness-errors", type=int, default=None,
+                    help="hard stop once MORE than this many sessions fail with harness errors "
+                         "(non-zero exit, timeout, or no model step completed)")
     ap.add_argument("--parallel", type=int, default=6,
                     help="concurrent sessions (D39; default 6). 1 = sequential")
     args = ap.parse_args()
@@ -329,8 +346,11 @@ def main():
     dirty = "\n".join(l for l in git("status", "--porcelain", "--", "skills/" + args.skill,
                                      "evals/" + args.skill).splitlines()
                       if "/results/" not in l)
-    variants = ["skill", "baseline"] if args.variant == "both" else [args.variant]
-    plan = [(p, v, r) for p in prompts for v in variants for r in range(1, args.reps + 1)]
+    variants = {"both": ["skill", "baseline"], "all": ["skill", "baseline", "diagnostic"]}.get(
+        args.variant, [args.variant])
+    # Rep-major order (D41): every prompt/variant gets its rep 1 before any rep 2, so drift over
+    # time (rate limits, provider changes) spreads evenly across variants.
+    plan = [(p, v, r) for r in range(1, args.reps + 1) for p in prompts for v in variants]
     round_dir = os.path.join(args.eval_root, args.round)
     xdg_dir = os.path.join(args.eval_root, "_empty_xdg_config")
 
@@ -420,6 +440,8 @@ def main():
             "held_out_included": args.include_held_out,
             "variants": variants, "reps": args.reps, "timeout_s": args.timeout,
             "parallel": args.parallel,
+            "budget_usd": args.budget, "max_harness_errors": args.max_harness_errors,
+            "diagnostic_preamble": DIAGNOSTIC_PREAMBLE if "diagnostic" in variants else None,
             "per_session_permissions": "EVAL_PERMISSIONS + sibling-run deny (session_permissions, D39)",
             "started_at": datetime.datetime.now().isoformat(timespec="seconds"),
         }
@@ -431,8 +453,22 @@ def main():
         with print_lock:
             print(msg, flush=True)
 
+    state = {"cost": 0.0, "harness_errors": [], "stopped": None, "launched": 0}
+    state_lock = threading.Lock()
+
     def one(job):
         p, v, r = job
+        with state_lock:
+            if args.budget is not None and state["cost"] >= args.budget and not state["stopped"]:
+                state["stopped"] = "budget: agent spend $%.2f >= $%.2f" % (state["cost"], args.budget)
+            if args.max_harness_errors is not None and \
+                    len(state["harness_errors"]) > args.max_harness_errors and not state["stopped"]:
+                state["stopped"] = "harness errors: %d > %d (%s)" % (
+                    len(state["harness_errors"]), args.max_harness_errors,
+                    ", ".join(state["harness_errors"]))
+            if state["stopped"]:
+                return
+            state["launched"] += 1
         run_dir = os.path.join(round_dir, p["id"], "%s-%d" % (v, r))
         if os.path.exists(run_dir):
             log("skip (exists): %s" % run_dir)
@@ -442,7 +478,7 @@ def main():
             log("prepared: %s" % run_dir)
             return
         title = "ob-eval %s %s %s-%d" % (args.round, p["id"], v, r)
-        cmd = build_command(full_prompt(p), args.model, run_dir, title)
+        cmd = build_command(full_prompt(p, v), args.model, run_dir, title)
         eval_dir = os.path.join(round_dir, "_eval", p["id"], "%s-%d" % (v, r))
         os.makedirs(eval_dir)   # outside run_dir so the agent never sees it
         transcript = os.path.join(eval_dir, "events.jsonl")
@@ -464,6 +500,12 @@ def main():
             "commit": commit,
         }
         meta["cost_usd"], meta["tokens"] = session_usage(transcript)
+        meta["prompt_preamble"] = DIAGNOSTIC_PREAMBLE if v == "diagnostic" else None
+        meta["harness_error"] = (rc != 0) or meta["tokens"] == 0
+        with state_lock:
+            state["cost"] += meta["cost_usd"]
+            if meta["harness_error"]:
+                state["harness_errors"].append("%s/%s-%d" % (p["id"], v, r))
         with open(os.path.join(eval_dir, "meta.json"), "w") as f:
             json.dump(meta, f, indent=2)
         log("%-22s %-8s rep%d exit=%s %5.0fs $%.3f triggered=%s"
@@ -484,6 +526,13 @@ def main():
         else:
             manifest["finished_at"] = now
             manifest["balance_after"] = account_status().get("balance")
+            manifest["agent_cost_usd"] = round(state["cost"], 4)
+            manifest["sessions_launched"] = state["launched"]
+            manifest["sessions_planned"] = len(plan)
+            manifest["harness_errors"] = state["harness_errors"]
+            manifest["stopped_reason"] = state["stopped"]
+        if state["stopped"]:
+            print("\nSTOPPED EARLY: %s" % state["stopped"])
         with open(manifest_path, "w") as f:
             json.dump(manifest, f, indent=2)
         print("\nManifest: %s" % manifest_path)

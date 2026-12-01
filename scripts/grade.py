@@ -41,6 +41,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 
 from metaflow._vendor import yaml
 
@@ -377,7 +378,8 @@ def summarize(grades, variant):
 
 
 def render(manifest, grades, judge_model, judge_cost, args, review_path):
-    S = {v: summarize(grades, v) for v in ("skill", "baseline")}
+    VARS = [v for v in manifest.get("variants", ["skill", "baseline"])]
+    S = {v: summarize(grades, v) for v in set(VARS) | {"skill", "baseline"}}
     s, b = S["skill"], S["baseline"]
 
     def rate(t):
@@ -420,15 +422,15 @@ def render(manifest, grades, judge_model, judge_cost, args, review_path):
          ", ".join(manifest["held_out"])),
         ("Variants x reps", "%s x %d" % ("/".join(manifest["variants"]), manifest["reps"])),
         ("Started / finished", "%s / %s" % (manifest["started_at"], manifest.get("finished_at", "?"))),
-        ("Agent cost, graded sessions (sum of step_finish)", "$%.2f" % (s["cost"] + b["cost"])),
+        ("Agent cost, graded sessions (sum of step_finish)", "$%.2f" % sum(S[v]["cost"] for v in VARS)),
         ("Agent cost, superseded sessions (eval-bug reruns)",
          "$%.2f" % sum(x["cost_usd"] for x in manifest.get("_superseded", []))),
         ("Judge cost (cumulative, incl. re-grades)", "$%.2f" % judge_cost),
-        ("Total cost", "$%.2f" % (s["cost"] + b["cost"] + judge_cost
+        ("Total cost", "$%.2f" % (sum(S[v]["cost"] for v in VARS) + judge_cost
                                   + sum(x["cost_usd"] for x in manifest.get("_superseded", [])))),
         ("Kilo balance before / after launch", "%s / %s (includes unrelated usage)"
          % (manifest.get("balance_before"), manifest.get("balance_after"))),
-        ("Agent session time (sum)", "%.1f min" % ((s["seconds"] + b["seconds"]) / 60)),
+        ("Agent session time (sum)", "%.1f min" % (sum(S[v]["seconds"] for v in VARS) / 60)),
     ]
     L += ["| %s | %s |" % r for r in rows]
     L.append("\n### Exact command\n")
@@ -449,21 +451,26 @@ def render(manifest, grades, judge_model, judge_cost, args, review_path):
     L.append("## Summary by variant\n")
     L.append("| Variant | Outputs ran | Automated checks | Rubric | Combined | Trigger correct | Cost | Time |")
     L.append("| --- | --- | --- | --- | --- | --- | --- | --- |")
-    for v in ("skill", "baseline"):
+    for v in VARS:
         x = S[v]
         L.append("| %s | %s | %s | %s | %s | %s | $%.2f | %.1f min |" % (
-            v, pct(*x["runs_ok"]), pct(*x["auto"]), pct(*x["rubric"]), pct(*x["score"]),
-            pct(*x["trigger"]) if v == "skill" else "n/a (no skill)", x["cost"], x["seconds"] / 60))
+            v + (" (DIAGNOSTIC)" if v == "diagnostic" else ""), pct(*x["runs_ok"]), pct(*x["auto"]),
+            pct(*x["rubric"]), pct(*x["score"]),
+            pct(*x["trigger"]) if v != "baseline" else "n/a (no skill)", x["cost"], x["seconds"] / 60))
+    if "diagnostic" in VARS:
+        L.append("\n**DIAGNOSTIC** sessions have the skill installed AND the prompt explicitly tells the "
+                 "agent to use it (`%s`). They measure the skill's content when loaded, not "
+                 "triggering, and are excluded from the pass bar." % manifest.get("diagnostic_preamble", ""))
 
     L.append("\n## By prompt (aggregated over reps)\n")
     L.append("A session *fully passes* when every automated item passes and no rubric item is "
              "FAIL/ERROR. Eval-bug sessions are excluded.\n")
-    L.append("| Prompt | skill: fully pass | skill: automated | skill: rubric | baseline: fully pass "
-             "| baseline: automated | baseline: rubric |")
-    L.append("| --- | --- | --- | --- | --- | --- | --- |")
+    L.append("| Prompt | " + " | ".join("%s: fully pass | %s: automated | %s: rubric" % (v, v, v)
+                                        for v in VARS) + " |")
+    L.append("| --- |" + " --- | --- | --- |" * len(VARS))
     for pid in dict.fromkeys(g["prompt"] for g in grades):
         cells = []
-        for v in ("skill", "baseline"):
+        for v in VARS:
             gs = [g for g in grades if g["prompt"] == pid and g["variant"] == v and not g["eval_bug"]]
             full = sum(all(i["pass"] for i in g["automated"]) and
                        all(r["verdict"] in ("PASS", "NA") for r in g["rubric"].values()) for g in gs)
@@ -600,6 +607,9 @@ def main():
     ap.add_argument("--reuse-rubric", default=None,
                     help="rubric file the --reuse-judge verdicts were produced with")
     ap.add_argument("--verbose", action="store_true")
+    ap.add_argument("--judge-budget", type=float, default=None,
+                    help="stop judging once new judge spend reaches this many USD; remaining "
+                         "items get verdict ERROR ('skipped: judge budget')")
     args = ap.parse_args()
 
     evals_dir = os.path.join(ROOT, "evals", args.skill)
@@ -686,17 +696,29 @@ def main():
                                                     sum(i["pass"] for i in items), len(items)))
         judge_model = None if args.no_judge else args.judge_model
         if not args.no_judge:
+            spent = [0.0]
+            spent_lock = threading.Lock()
+
             def job(g):
                 p = prompts[g["prompt"]]
                 kept = reuse.get((g["prompt"], g["variant"], g["rep"]), {})
                 todo = [i for i in p.get("rubric", []) if i not in kept]
                 if not todo:
                     return g, (dict(kept), 0.0)
+                if args.judge_budget is not None:
+                    with spent_lock:
+                        over = spent[0] >= args.judge_budget
+                    if over:
+                        skipped = {i: {"verdict": "ERROR", "reason": "skipped: judge budget reached"}
+                                   for i in todo}
+                        return g, (dict(kept, **skipped), 0.0)
                 p = dict(p, rubric=todo)
                 ev = os.path.join(round_dir, "_eval", g["prompt"], "%s-%d" % (g["variant"], g["rep"]),
                                   "events.jsonl")
                 fresh, cost = judge(p, os.path.join(round_dir, g["prompt"], "%s-%d" % (g["variant"], g["rep"])),
                                     ev, rubric, fixtures, args.judge_model)
+                with spent_lock:
+                    spent[0] += cost
                 merged = dict(kept)
                 merged.update(fresh)
                 return g, ({i: merged[i] for i in prompts[g["prompt"]]["rubric"] if i in merged}, cost)

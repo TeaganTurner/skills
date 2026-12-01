@@ -55,7 +55,8 @@ def main():
         L += ["## %s\n" % rnd,
               "| Variant | Metric | %s | %s | Δ |" % (A, B), "| --- | --- | --- | --- | --- |"]
         sums = {}
-        for v in ("skill", "baseline"):
+        variants = [v for v in ("skill", "baseline", "diagnostic") if any(g["variant"] == v for g in ga)]
+        for v in variants:
             for label, grades in ((A, ga), (B, gb)):
                 s = G.summarize(grades, v)
                 gs = [g for g in grades if g["variant"] == v and not g["eval_bug"]]
@@ -75,11 +76,11 @@ def main():
             L.append("\n%s: with-skill beats baseline (combined): **%s** (%s vs %s)" % (
                 label, "yes" if s[0] / s[1] > b[0] / b[1] else "no", pct(s), pct(b)))
         L += ["\n### Sessions fully passing, by prompt\n",
-              "| Prompt | skill %s | skill %s | baseline %s | baseline %s |" % (A, B, A, B),
-              "| --- | --- | --- | --- | --- |"]
+              "| Prompt | " + " | ".join("%s %s | %s %s" % (v, A, v, B) for v in variants) + " |",
+              "| --- |" + " --- | --- |" * len(variants)]
         for pid in dict.fromkeys(g["prompt"] for g in ga):
             cells = []
-            for v in ("skill", "baseline"):
+            for v in variants:
                 for grades in (ga, gb):
                     gs = [g for g in grades if g["prompt"] == pid and g["variant"] == v]
                     cells.append("%d/%d" % (sum(full(g) for g in gs), len(gs)))
