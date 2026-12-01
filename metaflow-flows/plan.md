@@ -37,8 +37,9 @@ eval in a fresh session, refine), documented so later Outerbounds skills can reu
 3. **Layout** (all committed):
    ```
    skills/metaflow-flows/{SKILL.md, references/*.md, examples/*.py}
-   research/metaflow-flows/{task-inventory.md, notes/*.md}
-   evals/metaflow-flows/{prompts.yaml, rubric.md, results/<date>-round<N>.md}
+   metaflow-flows/plan.md   (this file; moved here in D49)
+   metaflow-flows/research/{task-inventory.md, notes/*.md}
+   metaflow-flows/evals/{prompts.yaml, rubric.md, results/<date>-round<N>.md}
    scripts/{verify_examples.*, run_evals.*, grade.*}
    PROCESS.md  README.md
    ```
@@ -69,10 +70,10 @@ eval in a fresh session, refine), documented so later Outerbounds skills can reu
 ## Eval rules
 
 Added 2026-11-30 at the user's request, before round 1. These apply to every eval round.
-Each change to these rules is logged in `research/metaflow-flows/decisions.md`.
+Each change to these rules is logged in `metaflow-flows/research/decisions.md`.
 
 1. **Held-out prompts.** The 3 prompts marked `held_out: true` in
-   `evals/metaflow-flows/prompts.yaml` (`heldout-includefile`, `heldout-timeout`,
+   `metaflow-flows/evals/prompts.yaml` (`heldout-includefile`, `heldout-timeout`,
    `heldout-step-decorator`) are excluded from every refinement round. They run only in the
    final check (`run_evals.py --include-held-out`), after the pass bar is met. Their outputs
    aren't inspected before then, and the skill isn't edited based on them.
@@ -90,7 +91,7 @@ Each change to these rules is logged in `research/metaflow-flows/decisions.md`.
 4. **Stop after each round.** After every round: grade it, write the results file, show
    the summary to the user, and wait for approval before refining the skill or starting the
    next round.
-5. **Results files.** `evals/metaflow-flows/results/<date>-<round>.md` records:
+5. **Results files.** `metaflow-flows/evals/results/<date>-<round>.md` records:
    - the skill commit (and skill content hash) and the model
    - prompts run, prompts held out, and variants and reps
    - the exact launch command (invocation, `kilo run` template, environment overrides)
@@ -124,7 +125,7 @@ Each change to these rules is logged in `research/metaflow-flows/decisions.md`.
    to smoke-test it. Record whether micromamba is available.
 
 ### Phase 1: Gather
-3. Write `research/metaflow-flows/task-inventory.md` with 20-30 tasks phrased as user
+3. Write `metaflow-flows/research/task-inventory.md` with 20-30 tasks phrased as user
    requests ("fan out over a list of files and aggregate", "make the learning rate a CLI
    param", "rerun from a failed step", ...). Each task gets a priority, the relevant
    sources and known pitfalls (from GitHub issues).
@@ -155,7 +156,7 @@ Each change to these rules is logged in `research/metaflow-flows/decisions.md`.
    (`show`) where they're complete flows.
 
 ### Phase 4: Eval
-10. Write `evals/metaflow-flows/prompts.yaml` (task prompts with the expected artifacts
+10. Write `metaflow-flows/evals/prompts.yaml` (task prompts with the expected artifacts
     and graph shape, plus negative prompts) and `rubric.md`.
 11. Implement `scripts/run_evals` (temp dir per run, with-skill and baseline variants,
     capture transcript and files) and `scripts/grade` (run the produced flow, check

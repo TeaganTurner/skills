@@ -847,3 +847,73 @@ and who decided.
   - The PR description draft is in `research/metaflow-flows/pr-description.md`.
   - Committed on branch `metaflow-workflows`. Not pushed.
 - **Who:** User (request). Agent (content).
+
+### D49 · 2026-12-01 · Repo reorganization before deployments (no content changes)
+- **Decision:** the published skill stays in `skills/metaflow-flows/`. Everything used to
+  build and evaluate it moved under `metaflow-flows/` with `git mv` (100 tracked files, all
+  recorded as renames):
+
+  | Before | After |
+  | --- | --- |
+  | `plan.md` | `metaflow-flows/plan.md` |
+  | `research/metaflow-flows/` | `metaflow-flows/research/` (this file included) |
+  | `evals/metaflow-flows/` | `metaflow-flows/evals/` |
+
+  These stay at the root: `scripts/` (shared), `PROCESS.md`, `README.md`, `LICENSE`.
+  `sources/` also stays at the root: it's untracked, and the next Outerbounds skill will use
+  the same clones.
+- **Scripts:** all six now **require `--skill <name>`**. Paths come from one helper,
+  `run_evals.skill_paths(skill)`: `skills/<skill>`, `<skill>/evals`, `<skill>/evals/results`,
+  `<skill>/research`.
+  - `verify_examples.py` takes `--skill` instead of a positional skill dir.
+  - `audit_leakage.py` defaults its output to `<skill>/evals/results/leakage-audit`.
+  - `compare_grades.py` and `skill_load_report.py` no longer hard-code `metaflow-flows`.
+  - The diagnostic preamble is a template filled with the skill name. For `metaflow-flows`
+    the text is unchanged.
+  - An unknown skill exits with a clear error.
+- **Launcher fix found during validation:**
+  - **What happened.** A Finder `.DS_Store` appeared in `skills/metaflow-flows/` at 09:12:46,
+    during the refine-2 config round. It changed `skill_hash` (to `2aa1185806a1`) and was
+    copied into 9 of that round's 10 skill/diagnostic run dirs. Transcripts show it only in
+    3 directory listings; no agent read it, so no grade is affected.
+  - **The fix.** `skill_hash` and the skill copy now exclude OS/cache junk (`.DS_Store`,
+    `__pycache__`, `*.pyc`, `.metaflow*`, `.pytest_cache`). The working tree hashes to
+    `e46d1197b868` again, matching the committed tree and the recorded refine-2 hash.
+- **`.gitignore`:** restructured with comments. Root-only paths are anchored (`/sources/*/`,
+  `/.venv/`), so the patterns no longer match nested dirs such as a future
+  `<skill>/sources/`. Patterns for files generated anywhere are kept, and `.metaflow_spin/`
+  and `.pytest_cache/` were added. `.kilo/` stays ignored.
+- **Docs updated:**
+  - README: layout, scripts, reproduce commands, results links.
+  - `PROCESS.md`: `<skill>/research|evals`, and every script takes `--skill`.
+  - `metaflow-flows/plan.md`: layout and paths.
+  - PR description; `notes/environment.md` verifier usage.
+- **Deliberately not edited:**
+  - the frozen eval files (`prompts*.yaml`, `rubric*.md`), whose comments still say
+    `evals/metaflow-flows/...`
+  - generated results files and historical logs (`results/*`, `notes/verify-*.txt`,
+    `notes/verify-log.md`)
+  - earlier entries in this log
+
+  These are records of what was run, at the paths of the time. This entry's table maps old
+  paths to new ones.
+- **Validation** (sandbox PyPI metaflow 2.19.41; no new agent sessions, no judge calls, $0):
+  - `verify_examples.py --skill metaflow-flows --docs`: 15/15 pass.
+  - `grade.py --skill metaflow-flows --validate`: v2 and v2.1 both show "all checks
+    discriminate".
+  - **Automated checks re-run** through the new paths (`--no-judge`, temporary tag deleted
+    afterwards): 0 differences against committed grades across 27 sessions and 165 items.
+    - heldout-sonnet (v1 prompts): 6 sessions
+    - refine2-config (v2.1): 15 sessions
+    - round 1 (resume-failed, client-load, pytest-flow, including mutants): 6 sessions
+  - **Regenerated reports are byte-identical** to the committed files:
+    - `compare_grades` (v2 and check)
+    - `skill_load_report` (3 rounds)
+    - `audit_leakage` (final)
+  - `run_evals.py`: dry run, plus `--prepare-only` for v2.1 (all 3 variants) and the v1
+    held-out prompt. Fixtures, setup and the skill copy are correct, and grader-only dirs
+    were excluded.
+  - Every script refuses to run without `--skill`.
+- **Not changed:** the skill content (the committed tree hash `e46d1197b868` is unchanged).
+- **Left for the user:** the untracked, empty `test/` dir (from the manual session, D37).
+- **Who:** User (layout, scope). Agent (implementation, `.DS_Store` fix, validation).

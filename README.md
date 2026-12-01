@@ -43,15 +43,15 @@ say "use the metaflow-flows skill" in the prompt.
 in depth.
 
 Every file in `skills/metaflow-flows/examples/` is a complete flow that runs against Metaflow
-2.19.41. Complete flows in `SKILL.md` are checked by `scripts/verify_examples.py --docs`.
+2.19.41. Complete flows in `SKILL.md` are checked by `scripts/verify_examples.py --skill metaflow-flows --docs`.
 
 ## Results (summary)
 
 Fresh headless `kilo run` sessions, each in an isolated sandbox, with and without the skill
 installed. Graded by automated checks (re-running the produced flow and asserting on
 artifacts), plus an LLM judge (`claude-opus-5.5`) scoring a frozen rubric. A human reviewed
-every judge FAIL. Full write-ups are in [`evals/metaflow-flows/results/`](evals/metaflow-flows/results/).
-Decisions are in [`research/metaflow-flows/decisions.md`](research/metaflow-flows/decisions.md).
+every judge FAIL. Full write-ups are in [`metaflow-flows/evals/results/`](metaflow-flows/evals/results/).
+Decisions are in [`metaflow-flows/research/decisions.md`](metaflow-flows/research/decisions.md).
 
 | Eval | Model | With skill | Without skill |
 | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ Decisions are in [`research/metaflow-flows/decisions.md`](research/metaflow-flow
 Percentages are the combined score (automated checks + rubric items passed). The v2.1 rows
 come from the last full v2.1 round (refinement 1; the final version only adds a rename note and was
 re-checked on the config prompt alone)
-([summary](evals/metaflow-flows/results/2026-12-01-refine1-haiku-summary.md)).
+([summary](metaflow-flows/evals/results/2026-12-01-refine1-haiku-summary.md)).
 
 ## Known limitations
 
@@ -104,35 +104,44 @@ These are measured, not guessed. See the linked results.
 
 ## Repository layout
 
-- `skills/<name>/`: the shipped skill (`SKILL.md`, `references/`, `examples/`)
-- `research/<name>/`: task inventory, source-cited notes, verification logs, and
-  `decisions.md` (a dated decision log)
-- `evals/<name>/`:
-  - `prompts*.yaml`, `rubric*.md`: frozen eval sets. Versioned corrections such as
-    `*-v2.1` sit alongside the originals and never replace them.
-  - `fixtures*/`: inputs, plus grader-only `_grader/`, `_golden/` and `_trap/` dirs
-  - `results/`: per-round results, raw-vs-corrected comparisons, leakage audits, first-call
-    reports
-- `scripts/`:
-  - `verify_examples.py`: runs every example and checks doc snippets
-  - `run_evals.py`: launches `kilo run` sessions in a sandbox; parallel or sequential, with
-    budget and harness-error stops
-  - `grade.py`: frozen automated checks + LLM judge; `--validate` proves the checks pass
-    golden solutions and fail trap solutions
-  - `compare_grades.py`, `audit_leakage.py`, `skill_load_report.py`
-- `PROCESS.md`: the reusable checklist for building the next skill
-- `plan.md`: the original plan and eval rules for `metaflow-flows`
+```
+skills/<name>/          published skills only: SKILL.md, references/, examples/
+<name>/                 everything used to build and evaluate skill <name> (never published)
+  plan.md               original plan and eval rules
+  research/             task inventory, source-cited notes, verification logs, decisions.md
+  evals/                prompts*.yaml, rubric*.md (frozen sets; versioned corrections such as
+                        *-v2.1 sit beside the originals), fixtures*/ (with grader-only
+                        _grader/, _golden/, _trap/), results/ (per-round results, comparisons,
+                        leakage audits, first-call reports)
+scripts/                shared tooling; every script takes --skill <name>
+PROCESS.md              reusable checklist for building the next skill
+sources/                upstream clones used for research (gitignored)
+```
+
+Today `<name>` is `metaflow-flows`: [`skills/metaflow-flows/`](skills/metaflow-flows/) and
+[`metaflow-flows/`](metaflow-flows/).
+
+Scripts (all require `--skill <name>`):
+
+- `verify_examples.py`: runs every example in `skills/<name>/examples/` and checks the flows
+  embedded in its markdown
+- `run_evals.py`: launches `kilo run` sessions in a sandbox outside the repo; parallel or
+  sequential, with budget and harness-error stops
+- `grade.py`: frozen automated checks plus an LLM judge; `--validate` proves the checks pass
+  the golden solutions and fail the trap solutions
+- `compare_grades.py`, `audit_leakage.py`, `skill_load_report.py`: raw vs corrected
+  comparisons, transcript leakage audit, and the first tool calls of each with-skill session
 
 ## Reproducing
 
 ```bash
 # Example verification (needs metaflow 2.19.41; an editable sources/metaflow or the PyPI wheel)
-python scripts/verify_examples.py --docs
+python scripts/verify_examples.py --skill metaflow-flows --docs
 
 # Eval sandbox (outside the repo) and a dry run of a round
 python -m venv "$TMPDIR/mf-skill-sandbox/venv"
 "$TMPDIR/mf-skill-sandbox/venv/bin/pip" install metaflow==2.19.41 pytest
-"$TMPDIR/mf-skill-sandbox/venv/bin/python" scripts/run_evals.py --prompts prompts-v2.1.yaml --variant all --reps 5
+"$TMPDIR/mf-skill-sandbox/venv/bin/python" scripts/run_evals.py --skill metaflow-flows --prompts prompts-v2.1.yaml --variant all --reps 5
 ```
 
 Launching sessions requires `--execute --account <kilo email>`, and it bills that Kilo

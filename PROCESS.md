@@ -2,14 +2,15 @@
 
 A reusable checklist, distilled from building `metaflow-flows`. Each phase ends at a **stop
 point**, where the user reviews before work continues. Record every non-trivial choice in
-`research/<skill>/decisions.md` with: date, decision, options considered, why, what
+`<skill>/research/decisions.md` with: date, decision, options considered, why, what
 influenced it, evidence, and who decided.
 
 ## Phase 0: Setup
 
 - [ ] Clone the sources into `sources/` (gitignored), and record their commits and versions
-  in `research/<skill>/notes/environment.md`.
-- [ ] Create `skills/<skill>/`, `research/<skill>/`, `evals/<skill>/` and `scripts/`.
+  in `<skill>/research/notes/environment.md`.
+- [ ] Create `skills/<skill>/` (published) and `<skill>/{research,evals}/` (never published).
+  `scripts/` is shared: every script takes `--skill <skill>`.
 - [ ] Build a verification venv pinned to the researched version, and smoke-test a tutorial.
 - [ ] Decide and log: scope (deep vs brief), format (portable `SKILL.md`), target harnesses,
   verification environment, eval method and pass bar.
@@ -45,10 +46,10 @@ influenced it, evidence, and who decided.
 
 ## Phase 3: Verify
 
-- [ ] `scripts/verify_examples.py --docs`: every example runs and its expectations hold.
+- [ ] `scripts/verify_examples.py --skill <skill> --docs`: every example runs and its expectations hold.
   Complete flows in markdown get linted, or must match an example verbatim
   (`<!-- verify-same-as: -->`).
-- [ ] Save the output under `research/<skill>/notes/`.
+- [ ] Save the output under `<skill>/research/notes/`.
 - [ ] **Stop:** draft review.
 
 ## Phase 4: Eval design (freeze before round 1)

@@ -18,7 +18,8 @@ the repo. Markdown files can be scanned with --docs: every ```python block that
 defines a complete flow (FlowSpec subclass + __main__) is linted with `show`.
 
 Usage:
-    .venv/bin/python scripts/verify_examples.py [skill_dir] [--only NAME] [--no-pypi] [--docs]
+    python scripts/verify_examples.py --skill NAME [--only FILE] [--no-pypi] [--docs] [--out FILE]
+(verifies skills/NAME/examples and the flows embedded in skills/NAME/**/*.md)
 """
 
 import argparse
@@ -33,7 +34,6 @@ import tempfile
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_SKILL = os.path.join(ROOT, "skills", "metaflow-flows")
 FLOW_CLASS_RE = re.compile(r"^class\s+(\w+)\s*\(.*\bFlowSpec\b.*\)\s*:", re.M)
 # Also allow subclasses of local base flows, e.g. `class MyFlow(BaseFlow):`
 ANY_CLASS_RE = re.compile(r"^class\s+(\w+)\s*\(", re.M)
@@ -200,7 +200,7 @@ def main():
         sys.exit(check_expectations(sys.argv[2], json.loads(sys.argv[3])))
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("skill_dir", nargs="?", default=DEFAULT_SKILL)
+    ap.add_argument("--skill", required=True, help="skill name, e.g. metaflow-flows (D49)")
     ap.add_argument("--only", action="append", default=[], help="example file name(s)")
     ap.add_argument("--no-pypi", action="store_true", help="lint @pypi examples instead of running")
     ap.add_argument("--docs", action="store_true", help="also lint flows embedded in .md files")
@@ -208,6 +208,9 @@ def main():
     args = ap.parse_args()
 
     py = sys.executable
+    args.skill_dir = os.path.join(ROOT, "skills", args.skill)
+    if not os.path.isdir(args.skill_dir):
+        sys.exit("unknown skill %r: %s not found" % (args.skill, args.skill_dir))
     examples_dir = os.path.join(args.skill_dir, "examples")
     tmp = tempfile.mkdtemp(prefix="verify-examples-")
     work = os.path.join(tmp, "examples")

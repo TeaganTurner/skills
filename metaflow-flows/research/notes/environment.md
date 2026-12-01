@@ -42,7 +42,7 @@ and the local datastore (`.metaflow/` created in the cwd).
 
 ## Verifier
 
-`.venv/bin/python scripts/verify_examples.py [--no-pypi] [--docs] [--only F]`. Copies
+`.venv/bin/python scripts/verify_examples.py --skill metaflow-flows [--no-pypi] [--docs] [--only F]`. Copies
 examples to a temp dir, so no `.metaflow/` lands in the repo. Requires `pytest` in the venv
 (`uv pip install --python .venv/bin/python pytest`).
 

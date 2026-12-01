@@ -9,7 +9,7 @@ model usage is billed to that Kilo account's balance (Kilo Gateway).
 
 Per run:
   1. mkdir  $EVAL_ROOT/<round>/<prompt_id>/<variant>-<rep>/   (outside the repo)
-  2. copy   evals/<skill>/fixtures/<prompt_id>/*  (except _grader/)
+  2. copy   <skill>/evals/fixtures/<prompt_id>/*  (except _-prefixed dirs)
   3. skill variant only: copy skills/<skill>/ -> <run>/.kilo/skills/<skill>/
   4. run    `setup` commands (repo .venv python on PATH)
   5. launch `kilo run` (see build_command / run_env), capture the JSON event stream
@@ -27,9 +27,10 @@ Isolation (identical for both variants):
     not explicitly denied (no interactive prompts can hang a headless run).
 
 Usage:
-  .venv/bin/python scripts/run_evals.py                          # dry run: print plan
-  .venv/bin/python scripts/run_evals.py --prepare-only --only foreach-files
-  .venv/bin/python scripts/run_evals.py --execute --account you@example.com --round round1
+  $SBPY scripts/run_evals.py --skill metaflow-flows                    # dry run: print plan
+  $SBPY scripts/run_evals.py --skill metaflow-flows --prepare-only --only foreach-files
+  $SBPY scripts/run_evals.py --skill metaflow-flows --execute --account you@example.com --round R
+($SBPY = the sandbox venv python, $TMPDIR/mf-skill-sandbox/venv/bin/python)
 """
 
 import argparse
@@ -60,6 +61,17 @@ EVAL_VENV = os.environ.get("EVAL_VENV") or os.path.join(SANDBOX, "venv")
 VENV_BIN = os.path.join(EVAL_VENV, "bin")
 DEFAULT_EVAL_ROOT = os.path.join(SANDBOX, "runs")
 LEGACY_EVAL_ROOT = os.path.join(tempfile.gettempdir(), "ob-skills-evals")  # round 1
+
+
+def skill_paths(skill):
+    """Repo layout (D49): published skill in skills/<skill>/; everything used to build and
+    evaluate it in <skill>/ (plan.md, research/, evals/). Shared by all scripts."""
+    project = os.path.join(ROOT, skill)
+    evals = os.path.join(project, "evals")
+    return {"skill": os.path.join(ROOT, "skills", skill), "project": project, "evals": evals,
+            "results": os.path.join(evals, "results"), "research": os.path.join(project, "research")}
+
+
 APP_KILO = "/Applications/Kilo.app/Contents/Resources/kilo/darwin-arm64/bin/kilo"
 DEFAULT_MODEL = "kilo/anthropic/claude-sonnet-5.5"
 
@@ -112,8 +124,9 @@ EVAL_PERMISSIONS = {
 # Diagnostic variant (D41): skill installed AND the prompt tells the agent to use it, to
 # separate the skill's content from whether the model loads it. Prepended at launch time;
 # prompt files are never edited. The judge always sees the ORIGINAL prompt text.
-DIAGNOSTIC_PREAMBLE = ("Use the metaflow-flows skill for this task: load it and follow it "
-                       "before writing any code.")
+DIAGNOSTIC_PREAMBLE_TEMPLATE = ("Use the {skill} skill for this task: load it and follow it "
+                                "before writing any code.")
+DIAGNOSTIC_PREAMBLE = DIAGNOSTIC_PREAMBLE_TEMPLATE.format(skill="metaflow-flows")  # set in main()
 SKILL_VARIANTS = ("skill", "diagnostic")
 
 
@@ -197,10 +210,20 @@ def account_status():
     return info
 
 
+# OS/cache junk is never part of a skill (D49: a Finder .DS_Store changed the hash and was
+# copied into 9 refine2 run dirs; no agent read it). Excluded from hashing and copying.
+SKILL_JUNK = (".DS_Store", "__pycache__", ".metaflow", ".metaflow_spin", ".pytest_cache")
+
+
+def _is_junk(name):
+    return name in SKILL_JUNK or name.endswith(".pyc")
+
+
 def skill_hash(skill_dir):
     h = hashlib.sha256()
-    for dirpath, _, files in sorted(os.walk(skill_dir)):
-        for f in sorted(files):
+    for dirpath, dirnames, files in sorted(os.walk(skill_dir)):
+        dirnames[:] = sorted(d for d in dirnames if not _is_junk(d))
+        for f in sorted(x for x in files if not _is_junk(x)):
             p = os.path.join(dirpath, f)
             h.update(os.path.relpath(p, skill_dir).encode())
             with open(p, "rb") as fh:
@@ -289,7 +312,8 @@ def prepare(run_dir, p, variant, skill, fixtures_dir, skill_dir):
             dst = os.path.join(run_dir, name)
             (shutil.copytree if os.path.isdir(src) else shutil.copy2)(src, dst)
     if variant in SKILL_VARIANTS:
-        shutil.copytree(skill_dir, os.path.join(run_dir, ".kilo", "skills", skill))
+        shutil.copytree(skill_dir, os.path.join(run_dir, ".kilo", "skills", skill),
+                        ignore=lambda _d, names: [n for n in names if _is_junk(n)])
     for item in p.get("setup", []):
         cmd, extra = (item["cmd"], item.get("env", {})) if isinstance(item, dict) else (item, {})
         expect_fail = cmd.startswith("!")
@@ -305,7 +329,7 @@ def prepare(run_dir, p, variant, skill, fixtures_dir, skill_dir):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--skill", default="metaflow-flows")
+    ap.add_argument("--skill", required=True, help="skill name, e.g. metaflow-flows")
     ap.add_argument("--round", default=datetime.date.today().isoformat())
     ap.add_argument("--only", action="append", default=[], help="prompt id(s)")
     ap.add_argument("--variant", choices=["skill", "baseline", "diagnostic", "both", "all"],
@@ -320,7 +344,7 @@ def main():
     ap.add_argument("--include-held-out", action="store_true",
                     help="FINAL CHECK ONLY: also run prompts marked held_out")
     ap.add_argument("--prompts", default="prompts.yaml",
-                    help="prompt file inside evals/<skill>/ (e.g. prompts-v2.yaml)")
+                    help="prompt file inside <skill>/evals/ (e.g. prompts-v2.yaml)")
     ap.add_argument("--rerun", action="store_true",
                     help="re-run selected runs inside an EXISTING round (eval-bug fixes): old "
                          "run dirs are kept as *.superseded-N and the manifest gets a "
@@ -338,8 +362,12 @@ def main():
     if args.rerun and not (args.only and args.reason):
         sys.exit("--rerun requires --only and --reason")
 
-    evals_dir = os.path.join(ROOT, "evals", args.skill)
-    skill_dir = os.path.join(ROOT, "skills", args.skill)
+    global DIAGNOSTIC_PREAMBLE
+    DIAGNOSTIC_PREAMBLE = DIAGNOSTIC_PREAMBLE_TEMPLATE.format(skill=args.skill)
+    paths = skill_paths(args.skill)
+    evals_dir, skill_dir = paths["evals"], paths["skill"]
+    if not os.path.isdir(evals_dir) or not os.path.isdir(skill_dir):
+        sys.exit("unknown skill %r: need %s and %s" % (args.skill, skill_dir, evals_dir))
     with open(os.path.join(evals_dir, args.prompts), encoding="utf-8") as f:
         spec = yaml.safe_load(f)
     all_prompts = spec["prompts"]
@@ -351,7 +379,7 @@ def main():
     commit = git("rev-parse", "HEAD")
     # results/ holds generated output and isn't part of what the agents see
     dirty = "\n".join(l for l in git("status", "--porcelain", "--", "skills/" + args.skill,
-                                     "evals/" + args.skill).splitlines()
+                                     args.skill + "/evals").splitlines()
                       if "/results/" not in l)
     variants = {"both": ["skill", "baseline"], "all": ["skill", "baseline", "diagnostic"]}.get(
         args.variant, [args.variant])
@@ -396,7 +424,7 @@ def main():
         if args.account != acct.get("email"):
             sys.exit("--account %r doesn't match kilo profile %r" % (args.account, acct.get("email")))
         if dirty:
-            sys.exit("skills/%s or evals/%s has uncommitted changes; commit first so results "
+            sys.exit("skills/%s or %s/evals has uncommitted changes; commit first so results "
                      "record an exact skill commit:\n%s" % (args.skill, args.skill, dirty))
 
     os.makedirs(xdg_dir, exist_ok=True)

@@ -13,7 +13,7 @@ outcome (completed vs denied by a permission rule).
 Also reports "exposure": tool OUTPUTS that mention the repo path (e.g. tracebacks), which
 is information reaching the agent without the agent asking for a path.
 
-Usage: python scripts/audit_leakage.py [--out evals/metaflow-flows/results/<name>]
+Usage: python scripts/audit_leakage.py --skill NAME [--rounds R ...] [--out <skill>/evals/results/<name>]
 Read-only: it never launches sessions or modifies run dirs.
 """
 
@@ -158,10 +158,12 @@ def audit_session(events_path, meta):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=os.path.join(REPO, "evals", "metaflow-flows", "results",
-                                                  "2026-11-30-leakage-audit"))
+    ap.add_argument("--skill", required=True, help="skill name, e.g. metaflow-flows (D49)")
+    ap.add_argument("--out", default=None,
+                    help="output path without extension (default <skill>/evals/results/leakage-audit)")
     ap.add_argument("--rounds", nargs="*", default=None, help="only these round names")
     args = ap.parse_args()
+    args.out = args.out or os.path.join(RE.skill_paths(args.skill)["results"], "leakage-audit")
     rows = []
     for root in ROOTS:
         for mp in sorted(glob.glob(os.path.join(root, "*", "_eval", "*", "*", "meta.json"))):

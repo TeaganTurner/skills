@@ -51,7 +51,7 @@ What the evals showed:
 
 Total eval spend was about $27 (agent + judge), on the Kilo Gateway.
 
-Results: `evals/metaflow-flows/results/`. Start with
+Results: `metaflow-flows/evals/results/`. Start with
 `2026-12-01-refine1-haiku-summary.md` and `2026-12-01-final-check-summary.md`.
 
 ## Known limitations
@@ -70,13 +70,13 @@ See the README "Known limitations" section.
 
 1. `skills/metaflow-flows/SKILL.md`, especially the `description` and the hard rules.
 2. `README.md` (results and limitations) and `PROCESS.md`.
-3. `research/metaflow-flows/decisions.md`. Entries marked "Agent" were the agent's own calls.
-4. Optional: `evals/metaflow-flows/rubric*.md`, `prompts*.yaml`, and the results files.
+3. `metaflow-flows/research/decisions.md`. Entries marked "Agent" were the agent's own calls.
+4. Optional: `metaflow-flows/evals/rubric*.md`, `prompts*.yaml`, and the results files.
 
 ## Testing
 
-- `python scripts/verify_examples.py --docs`: 15/15 pass (`research/metaflow-flows/notes/verify-2026-12-01-refine2.txt`).
-- `python scripts/grade.py --validate --prompts prompts-v2.yaml` and `prompts-v2.1.yaml`:
+- `python scripts/verify_examples.py --skill metaflow-flows --docs`: 15/15 pass (`metaflow-flows/research/notes/verify-2026-12-01-refine2.txt`).
+- `python scripts/grade.py --skill metaflow-flows --validate --prompts prompts-v2.yaml` and `prompts-v2.1.yaml`:
   all checks discriminate (golden passes, trap fails).
 
 ## Not in this PR

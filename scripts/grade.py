@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Grade an eval round produced by scripts/run_evals.py and write the results file.
 
-Applies the FROZEN checks in evals/<skill>/prompts.yaml and rubric items in rubric.md
+Applies the FROZEN checks in <skill>/evals/prompts.yaml and rubric items in rubric.md
 exactly as written (plan.md "Eval rules"):
 
   runs     each `cmd` is executed in a fresh grading copy of the agent's run dir (or, with
@@ -20,7 +20,7 @@ Grading copy = the run dir minus `.kilo/`, `__pycache__/`, and every dotfile/dir
 the grader's own re-run).
 
 Human review (plan.md: every rubric FAIL is reviewed by a human before it counts):
-evals/<skill>/results/<round>-review.yaml may contain
+<skill>/evals/results/<round>-review.yaml may contain
     - {prompt: id, variant: skill|baseline, eval_bug: "why"}          # exclude whole run
     - {prompt: id, variant: v, item: R04, verdict: PASS|FAIL, note: "why"}  # override
 Unreviewed judge FAILs are counted but flagged "pending review" in the results file.
@@ -546,7 +546,7 @@ def validate(args, evals_dir):
     with open(os.path.join(evals_dir, args.prompts)) as f:
         spec = yaml.safe_load(f)
     fixtures = os.path.join(evals_dir, spec.get("fixtures_dir", "fixtures"))
-    skill_dir = os.path.join(ROOT, "skills", args.skill)
+    skill_dir = RE.skill_paths(args.skill)["skill"]
     problems = 0
     for p in spec["prompts"]:
         if args.only and p["id"] not in args.only:
@@ -584,7 +584,7 @@ def main():
         check_expectations(sys.argv[2], json.loads(sys.argv[3]))
         return
     ap = argparse.ArgumentParser()
-    ap.add_argument("--skill", default="metaflow-flows")
+    ap.add_argument("--skill", required=True, help="skill name, e.g. metaflow-flows")
     ap.add_argument("--round")
     ap.add_argument("--eval-root", default=RE.DEFAULT_EVAL_ROOT)
     ap.add_argument("--judge-model", default=DEFAULT_JUDGE)
@@ -595,7 +595,7 @@ def main():
     ap.add_argument("--validate", action="store_true",
                     help="check that golden solutions pass and trap solutions fail")
     ap.add_argument("--prompts", default=None,
-                    help="prompt file in evals/<skill>/. With --validate: the set to validate "
+                    help="prompt file in <skill>/evals/. With --validate: the set to validate "
                          "(default prompts.yaml). With --round: grade the round under this set "
                          "instead of the one recorded in its manifest (e.g. prompts-v2.1.yaml)")
     ap.add_argument("--tag", default=None,
@@ -612,7 +612,7 @@ def main():
                          "items get verdict ERROR ('skipped: judge budget')")
     args = ap.parse_args()
 
-    evals_dir = os.path.join(ROOT, "evals", args.skill)
+    evals_dir = RE.skill_paths(args.skill)["evals"]
     if args.validate:
         args.prompts = args.prompts or "prompts.yaml"
         validate(args, evals_dir)

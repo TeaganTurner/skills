@@ -7,7 +7,7 @@ first N tool calls and whether it loaded SKILL.md before writing any code.
 "Wrote code" = a write/edit tool call, or a bash command that writes a file
 (`cat >`, `tee`, `>` / `>>` redirection into a .py/.yaml file, `sed -i`).
 
-Usage: python scripts/skill_load_report.py --round R [--n 3] [--out path.md]
+Usage: python scripts/skill_load_report.py --skill NAME --round R [--n 3] [--out path.md]
 Read-only.
 """
 
@@ -21,7 +21,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run_evals as RE  # noqa: E402
 
-SKILL = "metaflow-flows"
+SKILL = None  # set from --skill in main() (D49)
 WRITE_BASH = re.compile(r"(cat\s*>|\btee\b|>{1,2}\s*\S+\.(py|ya?ml|txt|json|cfg)\b|sed\s+-i)")
 
 
@@ -42,7 +42,8 @@ def describe(tool, inp):
     return "%s(%s)" % (tool, json.dumps(inp)[:60])
 
 
-def analyze(events_path, n):
+def analyze(events_path, n, skill=None):
+    SKILL = skill or globals()["SKILL"]  # noqa: N806
     calls = []
     with open(events_path, encoding="utf-8") as f:
         for line in f:
@@ -81,11 +82,14 @@ def analyze(events_path, n):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--skill", required=True, help="skill name, e.g. metaflow-flows")
     ap.add_argument("--round", required=True)
     ap.add_argument("--n", type=int, default=3)
     ap.add_argument("--eval-root", default=RE.DEFAULT_EVAL_ROOT)
     ap.add_argument("--out")
     args = ap.parse_args()
+    global SKILL
+    SKILL = args.skill
     rows = []
     for mp in sorted(glob.glob(os.path.join(args.eval_root, args.round, "_eval", "*", "*", "meta.json"))):
         if ".superseded" in mp:
