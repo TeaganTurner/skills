@@ -1,15 +1,20 @@
 # Each skill's working folder keeps its own upstream source clones (<skill>/sources/) and
 # verification venv (<skill>/.venv/). Re-clone / rebuild; never commit.
+/sources/
 /*/sources/
 .venv/
+venv/
 
 # Kilo local data (plans, agent-manager state)
 .kilo/
 
-# Generated anywhere in the tree: Metaflow local datastore, spin output, Python/pytest caches
+# Generated anywhere in the tree: Metaflow local datastore, spin output, Outerbounds app
+# CLI cache, Python/pytest caches
 .metaflow/
 .metaflow_spin/
+.ob_apps/
 __pycache__/
+*.pyc
 .pytest_cache/
 
 # OS
