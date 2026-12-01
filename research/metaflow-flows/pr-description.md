@@ -8,7 +8,7 @@ from, a frozen evaluation suite, the eval harness, and a reusable `PROCESS.md` f
 skills.
 
 - **Skill:** `SKILL.md` (10 hard rules, a graph-shape guide, config-file pattern), 10
-  references, 14 runnable examples. All of them are verified against Metaflow 2.19.41
+  references, 13 example files (12 runnable flows plus a pytest suite). All of them are verified against Metaflow 2.19.41
   (`verify_examples.py --docs`: 15/15).
 - **Research:** task inventory (29 tasks), notes cited from docs, code and tests, GitHub
   issue pitfalls, verification logs, and a dated decision log (D01–D47).
