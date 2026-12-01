@@ -974,3 +974,24 @@ and who decided.
 - **Not changed:** the skill, prompts, rubrics, fixtures, results.
 - **Who:** User (layout, README split, general PROCESS.md). Agent (venv relocation, the
   Process adaptations table, validation).
+
+### D51 · 2026-12-01 · Privacy redaction of results and logs (no content change)
+- **Decision:** in tracked files, these strings were replaced:
+
+  | Original | Replaced with |
+  | --- | --- |
+  | `/private/var/folders/<id>/T` and `/var/folders/<id>/T` (including truncated forms) | `$TMPDIR` |
+  | `/Users/<me>/code/ob-skills` | `<repo>` |
+  | `/Users/<me>` | `~` |
+  | the Kilo billing account email | `<kilo-account-email>` |
+
+  This covered 31 files (29 in `evals/results/`, plus `research/decisions.md` and
+  `research/notes/verify-2026-12-01.txt`): 720 temp-path, 22 repo-path, 20 home-path and
+  33 email replacements. Grades, verdicts, costs and every other value are unchanged, and
+  all JSON files still parse.
+- **Options considered:** redact in place; delete the results; leave them.
+- **Why:** the repo is being prepared for a public fork and PR (deployments D20). Redaction
+  isn't a frozen-grading change (eval rules 2/9): no check, rubric or verdict changed.
+- **Note:** `run_evals.py` still records the account email in new results files (it
+  validates `--account`). Redact future results the same way, or change the renderer.
+- **Who:** User (requested); Agent (executed).

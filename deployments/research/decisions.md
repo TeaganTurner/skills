@@ -305,3 +305,32 @@ and who decided.
   rename is a one-line `git mv` plus the frontmatter, if the user prefers.
 - **Evidence:** D02; plan Decision 2.
 - **Who:** Agent (flagged to the user for confirmation).
+
+### D20 · 2026-12-01 · Handoff hygiene, privacy and internal-content review
+- **Decision:**
+  - `.gitignore` now also covers root `/sources/`, `venv/`, `.ob_apps/` and `*.pyc`.
+  - Tracked files were scanned for personal data and secrets. No secrets were found: no
+    API keys, tokens or private keys. Personal paths and the Kilo account email existed
+    only in `metaflow-flows/` results and logs, and were redacted there
+    (metaflow-flows D51).
+  - The two user-supplied docs pages were confirmed **public** on docs.outerbounds.com
+    (`/outerbounds/inference-deep-dive/`, `/outerbounds/inference-cli-reference/`,
+    fetched 2026-12-01).
+- **Flagged for Outerbounds review before publishing:**
+  1. `research/notes/code-ground-truth.md` and `verify-log.md` cite file:line in the
+     proprietary `outerbounds`/`ob-metaflow-extensions` packages, quote their error
+     messages, and list bugs in them.
+  2. The verifier and probes depend on undocumented internals:
+     `__REMOTE_CONFIG_HAS_BEEN_RESOLVED__`, `APPS_CLI_LOADING_IN_OUTERBOUNDS`, private
+     `_marshal_environment_variables`, `deploy.make_context`, and
+     `CodePackager.default_package_create`.
+  3. `references/troubleshooting.md` mentions the undocumented `OUTERBOUNDS_CAPSULE_DEBUG`.
+  4. inference-examples contains internal identifiers (dev hosts, bucket names, personal
+     secret and pool names). None were copied into tracked files. Only the public commit
+     message "outerbounds/utkarsh/voice" appears, in `environment.md`.
+  5. Git history (commit author emails) can't be redacted without rewriting history.
+- **Options considered:** redact; leave as is; rewrite history (not done).
+- **Why:** the repo is about to be pushed to a public fork.
+- **Evidence:** scan commands and counts in the handoff summary; per-file redaction counts
+  in metaflow-flows D51.
+- **Who:** User (requested the scan); Agent (findings).
