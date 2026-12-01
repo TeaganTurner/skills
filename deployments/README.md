@@ -21,6 +21,17 @@ not cover Metaflow flow deployment to schedulers (see `plan.md`, Terminology).
 Pinned to **`outerbounds==0.12.56`** (`ob-metaflow-extensions==1.6.37`,
 `ob-metaflow==2.19.39.2`).
 
+## Where to start
+
+| If you want to… | Read |
+| --- | --- |
+| Use or review the skill | [`../skills/outerbounds-deployments/SKILL.md`](../skills/outerbounds-deployments/SKILL.md), then its examples |
+| Know what it can't do yet | "Known limitations" below |
+| See why it says what it says (code vs docs) | [`research/notes/code-ground-truth.md`](research/notes/code-ground-truth.md), [`research/notes/verify-log.md`](research/notes/verify-log.md) |
+| See the plan, eval rules and what's left (Phases 4-8) | [`plan.md`](plan.md) |
+| Understand decisions | [`research/decisions.md`](research/decisions.md) (D01-D20) |
+| Pick up evals next | [`research/task-inventory.md`](research/task-inventory.md) ("Proposed eval themes") and [`research/notes/pitfalls.md`](research/notes/pitfalls.md) |
+
 ## Known limitations
 
 1. **No evals have been run.** There's no evidence yet that the skill improves agent
@@ -58,13 +69,25 @@ Pinned to **`outerbounds==0.12.56`** (`ob-metaflow-extensions==1.6.37`,
 8. **The skill is published as `skills/outerbounds-deployments/`** (D02, D19), not
    `skills/deployments/`.
 
-## How it was verified (offline)
+## How to rerun its checks (offline)
+
+Build the environment first ("Rebuild the local environment" below), then run from the
+repo root:
 
 ```bash
+# 1. Examples + docs (expect 62 checked, 0 failed;
+#    latest saved output: research/notes/verify-2026-12-01-handoff.txt)
 deployments/.venv/bin/python scripts/verify_examples.py --skill outerbounds-deployments --docs
-deployments/.venv/bin/python deployments/research/probes/probe_verifier_traps.py   # the checks can fail
-deployments/research/probes/run_all.sh                                             # Phase 1 claim probes
+
+# 2. Negative controls: the checks must catch 12 deliberately broken copies
+#    (latest saved output: research/notes/verify-2026-12-01-handoff-traps.txt)
+deployments/.venv/bin/python deployments/research/probes/probe_verifier_traps.py
+
+# 3. Phase 1 claim probes (writes research/notes/verify-<date>-probe_*.txt)
+deployments/research/probes/run_all.sh
 ```
+
+The serve checks use local ports 8000 and 8501; stop anything listening there first.
 
 **Per example folder** (`skills/outerbounds-deployments/examples/*/`), headers in its
 `.sh`:
@@ -117,7 +140,7 @@ This is the code package built by the pinned packager, from
 | Path | What |
 | --- | --- |
 | `plan.md` | goal, scope, eval rules, Process adaptations, task list |
-| `research/decisions.md` | dated decision log (D01-D19) |
+| `research/decisions.md` | dated decision log (D01-D20) |
 | `research/task-inventory.md` | 27 user tasks with priority, pitfalls, evidence, eval candidates |
 | `research/notes/` | environment, docs map, code ground truth, pitfalls, verify log and outputs |
 | `research/probes/` | offline probe scripts (Phase 1 claims; verifier negative controls) |

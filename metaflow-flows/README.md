@@ -41,7 +41,9 @@ metaflow-flows/
 
 Generated results files and old verification logs record the paths in use when they were
 produced (`evals/metaflow-flows/…`, `research/metaflow-flows/…`, `sources/…`). D49 and D50
-map those old paths to the current ones.
+map those old paths to the current ones. Personal paths and the billing account in those
+files are redacted to `$TMPDIR`, `<repo>`, `~` and `<kilo-account-email>` (D51). Nothing else
+was changed.
 
 ## Coverage
 
@@ -132,7 +134,8 @@ git clone https://github.com/Netflix/metaflow-docs metaflow-flows/sources/metafl
 uv venv metaflow-flows/.venv --python 3.13
 uv pip install --python metaflow-flows/.venv/bin/python -e metaflow-flows/sources/metaflow pytest
 
-# 1. Verify every example and doc snippet (expect 15/15)
+# 1. Verify every example and doc snippet (expect 15 checked, 0 failed;
+#    latest saved output: research/notes/verify-2026-12-01-handoff.txt)
 metaflow-flows/.venv/bin/python scripts/verify_examples.py --skill metaflow-flows --docs
 
 # 2. Eval sandbox outside the repo (PyPI metaflow, so nothing points back into the repo)
