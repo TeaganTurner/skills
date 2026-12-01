@@ -1,6 +1,6 @@
 # Final check 2026-12-01: config confirmation (Haiku) + held-out prompts (Haiku, Sonnet)
 
-Skill at commit `5eb3e3f`, content hash `e46d1197b868` (refinement 2 = refinement 1 + the
+Skill at commit `6711408`, content hash `e46d1197b868` (refinement 2 = refinement 1 + the
 rename note). Isolation fix D45 applied. Prompts, rubric and fixtures are unchanged. Judge:
 `kilo/anthropic/claude-opus-5.5`.
 

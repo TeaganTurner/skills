@@ -21,7 +21,7 @@ harness, rounds, refine, release), with the adaptations below. Decisions are in
 
 ## Context (verified 2026-12-01)
 
-- Branch `metaflow-workflows` was fully committed (clean tree, HEAD `2cc139b`) but has **no
+- Branch `metaflow-workflows` was fully committed (clean tree, HEAD `8bb8478`) but has **no
   remote tracking branch** (not pushed). Branch `deployments` was created from it.
 - `.gitignore` already ignores `/*/sources/` and `.venv/`, so `deployments/sources/` and
   `deployments/.venv/` stay untracked. **Consequence:** the two user-supplied docs pages in
@@ -177,7 +177,7 @@ How this skill applies `PROCESS.md`. The same layout applies, except the workspa
 ## Tasks
 
 ### Phase 0: Setup
-1. `git checkout -b deployments` from `metaflow-workflows` (HEAD `2cc139b`). Optionally
+1. `git checkout -b deployments` from `metaflow-workflows` (HEAD `8bb8478`). Optionally
    push `metaflow-workflows` first, if the user wants it on the remote.
 2. Create `deployments/{research/notes,evals}` and `skills/outerbounds-deployments/`. Write
    this plan and `deployments/research/decisions.md`. Add a `deployments/README.md` stub covering

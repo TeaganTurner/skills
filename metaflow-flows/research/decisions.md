@@ -21,7 +21,7 @@ and who decided.
 - **Options considered:** not recorded (this predates the agent).
 - **Why:** keep cloned upstream sources and local run state out of git.
 - **Influenced by:** n/a.
-- **Evidence:** `c17c3ef` "Initial commit" (Ted Patrick, 2026-11-18); `b74e2ec` "chore: ignore
+- **Evidence:** `c17c3ef` "Initial commit" (Ted Patrick, 2026-11-18); `6d1feb2` "chore: ignore
   source checkouts, venv, and local Metaflow data" (Teagan Turner, 2026-11-18).
 - **Who:** Ted Patrick, Teagan Turner (from git log).
 
@@ -489,7 +489,7 @@ and who decided.
   - `--validate` still shows golden 9/9 and trap 2/9.
 - **Who:** Agent, under Eval rule 2. **Flagged for user review.**
 - **Superseded 2026-12-01 by D38:** the user declined in-place corrections. The edit to
-  `prompts-v2.yaml` was reverted (the file is byte-identical to frozen commit `80c2990` again),
+  `prompts-v2.yaml` was reverted (the file is byte-identical to frozen commit `68c42d3` again),
   and the `field()` check now lives in `prompts-v2.1.yaml`.
 
 ### D35 · 2026-11-30 · Trigger detection broadened (eval bug in the detector)
@@ -512,7 +512,7 @@ and who decided.
   triggered (launcher said 3). Round 1 and v2-sonnet are unchanged.
 
 ### D36 · 2026-11-30 · v2 rounds run (sonnet-5.5, haiku-5.5); R07 defect proposed, not applied
-- **Decision:** both v2 rounds ran at commit `2b91419` (skill hash `e3a9f14a4bce`) in the
+- **Decision:** both v2 rounds ran at commit `e2c567b` (skill hash `e3a9f14a4bce`) in the
   sandbox (D33), with 3 reps per variant. Judge FAILs were reviewed by the agent. The
   R07-on-foreach issue is written up in `results/2026-11-30-v2-review-proposals.md`. It
   **wasn't applied**, because the rubric is frozen and the user decides.
@@ -584,7 +584,7 @@ and who decided.
 - **Decision:**
   - D35 (broadened trigger detection) is accepted.
   - For D34 and R07, no verdict is overridden. The frozen v2 files stay as the **raw** grading.
-    `prompts-v2.yaml` was restored byte-for-byte to `80c2990`, undoing D34's in-place edit.
+    `prompts-v2.yaml` was restored byte-for-byte to `68c42d3`, undoing D34's in-place edit.
   - **New corrected set:** `rubric-v2.1.md` documents both corrections, and rewrites R07 to
     allow the pass-through step and enclosing foreach join that Metaflow requires.
     `prompts-v2.1.yaml` is v2 with D34's `field()` check and `rubric_file: rubric-v2.1.md`.
@@ -646,7 +646,7 @@ and who decided.
 - **Who:** User (parallel). Agent (isolation design).
 
 ### D40 · 2026-12-01 · Check run setup: no skill/prompt/rubric edits; tooling for diagnostic, hard stops, load report
-- **Decision:** tonight's run checks results only. Only scripts changed (commit `97ffeb3`
+- **Decision:** tonight's run checks results only. Only scripts changed (commit `a47e657`
   before launch):
   - `run_evals.py`:
     - `--variant all|diagnostic`
@@ -663,8 +663,8 @@ and who decided.
   that broke while `sources/` was missing.
 - **Repo state found at session start:**
   - `sources/` has been restored (metaflow at `2551e21`, the same commit as researched).
-  - There's a new user commit `ff3f5da` (`.gitignore` gains Kilo local data).
-  - Skill and evals are unchanged since `0cb7805` (0-line diff).
+  - There's a new user commit `881cdf5` (`.gitignore` gains Kilo local data).
+  - Skill and evals are unchanged since `ae3d635` (0-line diff).
 - **Budget:** the user set a hard limit of $25. The launcher got `--budget 18` and the
   grader `--judge-budget 5` (plus 1 for the raw re-judge), leaving headroom.
 - **Who:** User (scope, limits). Agent (tooling).
@@ -683,7 +683,7 @@ and who decided.
 - **Who:** User (request). Agent (wording, mechanics).
 
 ### D42 · 2026-12-01 · Check run results: v2.1 on Haiku, 5 reps, plus diagnostic
-- **Run:** 90 sessions run one at a time (`--parallel 1`) at commit `97ffeb3`, skill hash
+- **Run:** 90 sessions run one at a time (`--parallel 1`) at commit `a47e657`, skill hash
   `e3a9f14a4bce`. 0 harness errors, no stop triggered. Cost: agent $0.71 + judge $2.57 =
   $3.29. Wall time 53 min.
 - **Results (combined, raw → v2.1):**
@@ -712,7 +712,7 @@ and who decided.
 - **Who:** Agent (execution). User reviews.
 
 ### D43 · 2026-12-01 · Refinement 1: make config-file guidance salient in SKILL.md
-- **Decision:** the first skill edit since `eb07a87`. Scoped to configs only, at the user's
+- **Decision:** the first skill edit since `e517977`. Scoped to configs only, at the user's
   request.
   - **SKILL.md hard rule 9 rewritten.** Settings files go in a `Config` (never a `Parameter`
     path, `open()` or `sys.argv`), and the YAML is parsed with the built-in `yaml_parser`
@@ -750,7 +750,7 @@ and who decided.
 - **Who:** User (refine configs). Agent (content).
 
 ### D44 · 2026-12-01 · Refinement 1 results (Haiku rerun), plus a load-report fix
-- **Run:** `2026-12-01-refine1-haiku`, 90 sessions run one at a time at skill `31a2b82`
+- **Run:** `2026-12-01-refine1-haiku`, 90 sessions run one at a time at skill `c2001e1`
   (hash `a7f2ff36`), with conditions identical to the overnight check. 0 harness errors.
   Cost $3.43 (agent $0.70, judge $2.73).
 - **Results (v2.1 combined, before → after):**

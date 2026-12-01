@@ -2,7 +2,7 @@
 # python: $TMPDIR/mf-skill-sandbox/venv/bin/python
 # metaflow 2.19.41 $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/__init__.py
 # python 3.13.7
-# repo commit: ff3f5da455d6f5729b24536667e3dca4b0483ea4
+# repo commit: 881cdf5ba93963c39e5da1b0d8c81c5a8ff78c56
 
 PASS  branch_join.py                  1.1s  run
 PASS  card_report.py                  1.5s  run

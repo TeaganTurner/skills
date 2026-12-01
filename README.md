@@ -48,7 +48,7 @@ depend only on each other and on the shared `scripts/`.
 skills/                     published skills only (this is what users install)
   metaflow-flows/           SKILL.md, references/, examples/
   outerbounds-deployments/  SKILL.md, references/, examples/ (one folder per deployable app)
-metaflow-flows/             build and eval workspace for skills/metaflow-flows (never published)
+metaflow-flows/             build and eval workspace for skills/metaflow-flows (not part of the installed skill)
   README.md                 start here: status, results, known limitations, how to rerun
   plan.md                   plan, eval rules, and this skill's Process adaptations
   sources/ .venv/           upstream clones and verification env (gitignored)

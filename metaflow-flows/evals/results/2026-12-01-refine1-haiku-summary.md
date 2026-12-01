@@ -1,6 +1,6 @@
 # Refinement 1 (config guidance): Haiku rerun vs overnight check
 
-Skill change: decisions.md D43 (commit `31a2b82`). The rerun used conditions identical to the
+Skill change: decisions.md D43 (commit `c2001e1`). The rerun used conditions identical to the
 overnight check (`2026-12-01-v2.1-haiku-check`) so the two are directly comparable. Prompts,
 rubric and fixtures are unchanged.
 
@@ -8,7 +8,7 @@ rubric and fixtures are unchanged.
 
 | Field | Value |
 | --- | --- |
-| Skill commit / content hash | `31a2b82` / `a7f2ff3602c5` (before: `97ffeb3` / `e3a9f14a4bce`) |
+| Skill commit / content hash | `c2001e1` / `a7f2ff3602c5` (before: `a47e657` / `e3a9f14a4bce`) |
 | Agent model / judge | `kilo/anthropic/claude-haiku-5.5` / `kilo/anthropic/claude-opus-5.5` |
 | Prompts | the 6 prompts in `prompts-v2.1.yaml`; held out (v1 `heldout-*`) not run |
 | Variants × reps | skill / baseline / diagnostic × 5 = 90 sessions, `--parallel 1`, rep-major |
