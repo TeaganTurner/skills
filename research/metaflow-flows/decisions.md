@@ -748,3 +748,33 @@ and who decided.
   here won't be independently confirmed until a fresh config prompt is written.
 - **Not changed:** prompts, rubric, fixtures, and every other part of the skill.
 - **Who:** User (refine configs). Agent (content).
+
+### D44 · 2026-12-01 · Refinement 1 results (Haiku rerun), plus a load-report fix
+- **Run:** `2026-12-01-refine1-haiku`, 90 sessions run one at a time at skill `31a2b82`
+  (hash `a7f2ff36`), with conditions identical to the overnight check. 0 harness errors.
+  Cost $3.43 (agent $0.70, judge $2.73).
+- **Results (v2.1 combined, before → after):**
+  - skill: 96% → 96%; sessions fully passing 24/30 → 27/30
+  - baseline (control): 93% → 96%
+  - diagnostic: 97% → 100%; sessions fully passing 26/30 → 30/30
+  - `v2-config-anywhere` sessions fully passing: skill 0 → 4, diagnostic 1 → 5, baseline 0 → 1
+  - V01: skill 1 → 5, diagnostic 1 → 5
+  - `yaml_parser` used in 10/10 skill and diagnostic config sessions (was 2/10)
+- **Interpretation:**
+  - **The config fix works when the guidance is seen.** The overall skill score didn't move,
+    because of one edit-induced failure plus noise. skill-3 copied the snippet's neutral name
+    `cfg` instead of the requested `settings`.
+  - **Noise level:** the baseline control moved +2 sessions with no change, so the noise at
+    5 reps is about ±1–2 sessions per cell.
+  - **Triggering is too noisy at 5 reps.** SKILL.md was loaded before code in 17/30 → 7/30
+    sessions with an unchanged description.
+- **Load-report fix:** `skill_load_report.py` now also counts bash reads of SKILL.md
+  (`cat .kilo/skills/metaflow-flows/SKILL.md`). Previously only the `skill`/`read` tools
+  counted, so it undercounted. Both rounds' first-call reports were regenerated: overnight
+  check unchanged (17/30, 30/30), refine 1 = 7/30 (was 6/30).
+- **Harness note:** the sibling-run deny (D39) blocked one diagnostic session's command that
+  contained its own absolute path. The session recovered and passed. To investigate.
+- **Candidate next edits (not made):**
+  - In the snippet, tell agents to rename `cfg` to the name the user asked for.
+  - A fresh, non-held-out config prompt, to check this gain without overfitting.
+- **Who:** User (refine configs, rerun). Agent (execution, analysis).

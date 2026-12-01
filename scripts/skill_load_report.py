@@ -57,8 +57,12 @@ def analyze(events_path, n):
     loaded_at = touched_at = wrote_at = None
     for i, (tool, inp) in enumerate(calls):
         blob = json.dumps(inp)
+        # bash reads count too (D44): agents run `cat .kilo/skills/<skill>/SKILL.md`.
         if loaded_at is None and ((tool == "skill" and SKILL in blob) or
-                                  (tool == "read" and "%s/SKILL.md" % SKILL in blob)):
+                                  (tool == "read" and "%s/SKILL.md" % SKILL in blob) or
+                                  (tool == "bash" and re.search(
+                                      r"\b(cat|head|less|more|sed|awk|tail)\b[^|;&]*%s/SKILL\.md" % SKILL,
+                                      inp.get("command", "")))):
             loaded_at = i
         if touched_at is None and ((tool == "skill" and SKILL in blob) or ("skills/%s" % SKILL) in blob):
             touched_at = i
