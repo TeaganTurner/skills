@@ -1,0 +1,8 @@
+# Settings for config_file_flow.py
+project: demo_project
+model:
+  name: ridge
+  params: {depth: 4}
+train:
+  retries: 2
+  timeout_minutes: 10

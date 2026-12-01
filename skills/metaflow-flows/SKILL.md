@@ -76,9 +76,11 @@ python hello.py resume           # re-run from the failed step of the last run
 8. **Size steps with `@resources(cpu=, memory=, gpu=)`.** It's portable and ignored locally.
    Don't hard-code `@kubernetes`/`@batch` unless the user has a cloud stack and wants that
    step to always run remotely.
-9. **Use Parameters for per-run values and Configs for static settings.** A `Config` value
-   is what can drive decorators (`@retry(times=cfg.retries)`). Use `config_expr("cfg.x")`
-   in flow-level decorators above the class.
+9. **Settings from a file go in a `Config`, parsed by Metaflow's built-in parsers.** Load a
+   YAML/JSON/TOML file with `Config(...)`, never with a `Parameter` that holds a path or
+   with `open()`, because only a `Config` can drive decorators. **Never write your own YAML
+   parser:** `from metaflow import yaml_parser` works even when PyYAML isn't installed. See
+   "Settings from a config file" below. Use Parameters for per-run values.
 10. **Test with the Runner API, never by instantiating the flow class.** `Runner` doesn't
     raise when a step fails, so assert on `running.status == "successful"` and then on
     `running.run.data`.
@@ -98,6 +100,54 @@ reserved. Parameter names like `tags`, `namespace`, `with` and `run-id` are rese
 | Repeat until converged or a limit is reached | recursion: a switch that points back at the same step | `examples/recursion_loop.py` |
 
 Full rules, combinations and linter error fixes: `references/dag-patterns.md`.
+
+## Settings from a config file
+
+When settings come from a YAML (or JSON/TOML) file, use this pattern. It works from any
+working directory and needs no extra packages:
+
+<!-- verify-same-as: examples/config_file_flow.py -->
+```python
+import os
+from metaflow import Config, FlowSpec, config_expr, project, retry, step, timeout, yaml_parser
+
+HERE = os.path.dirname(os.path.abspath(__file__))   # relative paths resolve against the cwd
+
+
+@project(name=config_expr("cfg.project"))     # flow-level decorator: config_expr("...")
+class ConfigFileFlow(FlowSpec):
+    # yaml_parser is built into Metaflow (vendored YAML). Do NOT hand-write a parser.
+    cfg = Config("cfg", default=os.path.join(HERE, "config.yaml"), parser=yaml_parser)
+
+    @retry(times=cfg.train.retries)            # step decorator: the class attribute, no self
+    @timeout(minutes=cfg.train.timeout_minutes)
+    @step
+    def start(self):
+        self.model_name = self.cfg.model.name  # in steps: self.cfg.<key>
+        self.next(self.end)
+
+    @step
+    def end(self):
+        pass
+
+
+if __name__ == "__main__":
+    ConfigFileFlow()
+```
+
+- **Switching files:** use `python config_file_flow.py --config cfg other.yaml run`. The
+  syntax is `--config <config name> <file>`, and it goes **before** `run`. A Config does
+  **not** create a `--<name>` option (no `--cfg`). Write this exact command in docstrings and messages.
+- **Inline values:** `--config-value cfg '<JSON>'` replaces the **whole** config, not
+  individual keys, so pass every key the flow reads.
+- **Don't** use `Parameter("cfg")` plus `open()`, read `sys.argv` yourself, or load the
+  file at import time. Decorators can't see Parameters, so those approaches can't configure
+  `@retry`, `@timeout` or `@project`.
+- **Other formats:** JSON is the default (no `parser=`). For TOML, use
+  `parser="tomllib.loads"`. Also built in: `requirements_txt_parser`, `pyproject_toml_parser`.
+- Verified examples: `examples/config_file_flow.py` (this flow) and
+  `examples/params_config_flow.py` (Config combined with Parameters). More detail:
+  `references/parameters-and-configs.md`.
 
 ## Workflow when writing a flow
 

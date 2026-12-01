@@ -1,0 +1,7 @@
+# Alternate settings for config_file_flow.py (used by the verifier's --config check)
+project: demo_alt
+model:
+  name: lasso
+train:
+  retries: 0
+  timeout_minutes: 5

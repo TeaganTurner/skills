@@ -171,10 +171,22 @@ def verify_docs(skill_dir, tmp, py):
     for md in sorted(md_files):
         with open(md, encoding="utf-8") as f:
             text = f.read()
-        for i, block in enumerate(PY_BLOCK_RE.findall(text)):
+        for i, m in enumerate(PY_BLOCK_RE.finditer(text)):
+            block = m.group(1)
             if not (FLOW_CLASS_RE.search(block) and MAIN_RE.search(block)):
                 continue
             rel = os.path.relpath(md, skill_dir)
+            # `<!-- verify-same-as: examples/x.py -->` before a block: the block must appear
+            # verbatim in that (separately verified) example, e.g. when it needs data files.
+            same = re.findall(r"<!--\s*verify-same-as:\s*(\S+)\s*-->", text[:m.start()])
+            prev_block_end = text.rfind("```", 0, m.start() - 1)
+            if same and text.rfind("verify-same-as", 0, m.start()) > prev_block_end:
+                with open(os.path.join(skill_dir, same[-1]), encoding="utf-8") as f:
+                    ok = block.strip() in f.read()
+                results.append(("%s#block%d" % (rel, i), ok,
+                                "identical to %s" % same[-1] if ok else
+                                "block differs from %s" % same[-1], 0.0))
+                continue
             fname = "doc_%s_%d.py" % (re.sub(r"\W", "_", rel), i)
             with open(os.path.join(tmp, fname), "w", encoding="utf-8") as f:
                 f.write(block)

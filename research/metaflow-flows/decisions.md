@@ -710,3 +710,41 @@ and who decided.
   - `-leakage.{md,json}`
   - `-first-calls.md`
 - **Who:** Agent (execution). User reviews.
+
+### D43 · 2026-12-01 · Refinement 1: make config-file guidance salient in SKILL.md
+- **Decision:** the first skill edit since `eb07a87`. Scoped to configs only, at the user's
+  request.
+  - **SKILL.md hard rule 9 rewritten.** Settings files go in a `Config` (never a `Parameter`
+    path, `open()` or `sys.argv`), and the YAML is parsed with the built-in `yaml_parser`
+    ("never write your own YAML parser").
+  - **New SKILL.md section "Settings from a config file".** A complete flow with a `Config`
+    path anchored to `__file__`, `parser=yaml_parser`, `config_expr` in `@project`, and Config
+    values in `@retry`/`@timeout`. Below it:
+    - the exact switch command `--config <name> <file>` before `run`, with a note that no
+      `--<name>` option exists
+    - `--config-value` replaces the whole config
+    - the don'ts
+  - **`references/parameters-and-configs.md`:** three more "Common mistakes" entries
+    (hand-written parser, `--<name>`, Parameter path / import-time loading).
+  - **New verified example** `examples/config_file_flow.py` (+ `config.yaml`,
+    `config_file_alt.yaml`). The SKILL.md block must match it verbatim; `verify_examples.py`
+    gained a `<!-- verify-same-as: ... -->` marker. 15/15 checks pass
+    (`notes/verify-2026-12-01-refine1.txt`).
+- **Why:** the overnight check (D42) found:
+  - 13 of 17 failures were on `v2-config-anywhere`.
+  - Diagnostic sessions loaded SKILL.md first in 5/5 yet used a hand-written parser in 4/5,
+    because SKILL.md never mentioned `yaml_parser` (only a reference file did).
+  - Two R02 failures wrote `--settings other.yaml`.
+  - 7 skill/baseline sessions used a Parameter path.
+- **Facts checked before writing** (sandbox metaflow 2.19.41):
+  - the snippet runs from another cwd
+  - `--config <name> <file>` switches files
+  - `--settings` / `--<name>` gives "no such option"
+  - `--config-value` with a partial dict breaks (whole-config replacement)
+- **Overfitting risk, mitigated but not removed:** the guidance targets exactly what
+  `v2-config-anywhere` checks (`@project`, `@retry`, `@timeout`, works-from-any-cwd, switching
+  files). The snippet uses neutral names (`cfg`, `ConfigFileFlow`) rather than the prompt's
+  `settings`/`TrainFlow`. The held-out prompts (v1 `heldout-*`) don't test configs, so a gain
+  here won't be independently confirmed until a fresh config prompt is written.
+- **Not changed:** prompts, rubric, fixtures, and every other part of the skill.
+- **Who:** User (refine configs). Agent (content).

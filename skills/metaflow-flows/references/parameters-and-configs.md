@@ -109,5 +109,13 @@ python train.py --config-value cfg '{"lr": 0.1, "train": {"memory_mb": 4096, "re
 - `@pypi_base(packages=cfg.packages)` above the class gives a NameError. Use
   `config_expr("cfg.packages")`.
 - YAML without a parser fails with "not valid JSON". Add `parser=yaml_parser`.
+- Writing your own YAML parser because PyYAML isn't installed. `yaml_parser` is built into
+  Metaflow (vendored), so use it. Hand-written parsers break on quoting, flow mappings and
+  comments.
+- Expecting `--<config name> file`, e.g. `--settings other.yaml`. A Config adds no such
+  option. The only forms are `--config <name> <file>` and `--config-value <name> '<JSON>'`,
+  both before `run`. `--config-value` replaces the whole config.
+- Loading a settings file through a `Parameter` holding a path, or with `open()` / `sys.argv`
+  at import time. Decorators can't use it, and it isn't versioned as a config.
 - Using a Parameter to configure a decorator (`@resources(memory=self.mem)`) is impossible
   because decorators are evaluated before Parameters exist. Use a Config.
