@@ -1,5 +1,7 @@
 # PR: Add `metaflow-flows` agent skill (Metaflow 2.19), with research, evals and tooling
 
+> Superseded for the combined PR by [`deployments/research/pr-description.md`](../../deployments/research/pr-description.md). Kept as the metaflow-flows-only draft.
+
 ## Summary
 
 Adds the first Outerbounds Agent Skill, `skills/metaflow-flows/`. It helps coding agents write,

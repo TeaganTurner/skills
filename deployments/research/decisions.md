@@ -334,3 +334,26 @@ and who decided.
 - **Evidence:** scan commands and counts in the handoff summary; per-file redaction counts
   in metaflow-flows D51.
 - **Who:** User (requested the scan); Agent (findings).
+
+### D21 · 2026-12-01 · Handoff decisions: citations, debug line, PR, history rewrite
+- **Decision:**
+  - Removed the undocumented `OUTERBOUNDS_CAPSULE_DEBUG` from
+    `references/troubleshooting.md`.
+  - Package citations are limited to file paths (with line numbers), option names and short
+    error strings. Long quoted messages in `code-ground-truth.md` and the skill were cut to
+    a short prefix with `…`. The probes and the verifier now print package errors truncated
+    to about 90 characters, and the saved probe outputs were regenerated.
+  - One combined draft PR from `deployments` into `outerbounds/skills` `main`. Its
+    description is in `research/pr-description.md`, written in the style of recent
+    Anaconda PRs (Problem / Change / Tests / Notes).
+  - `outerbounds/skills` is **public** (`gh repo view`, 2026-12-01).
+  - The unpushed branches `metaflow-workflows` and `deployments` were rewritten with
+    `git filter-repo`, applying the same replacements as metaflow-flows D51 plus a
+    mailmap of the author email to the GitHub noreply address. `origin/main` is
+    untouched. A pre-rewrite bundle is kept outside the repo.
+  - The eval sandboxes were archived without their venvs to the home folder, then deleted.
+    The local `Test` branch was deleted; `metaflow-skill` was kept locally.
+- **Options considered:** the alternatives offered in the handoff questions.
+- **Why:** user decisions.
+- **Evidence:** handoff summary.
+- **Who:** User.

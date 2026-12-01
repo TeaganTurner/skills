@@ -29,7 +29,7 @@ Pinned to **`outerbounds==0.12.56`** (`ob-metaflow-extensions==1.6.37`,
 | Know what it can't do yet | "Known limitations" below |
 | See why it says what it says (code vs docs) | [`research/notes/code-ground-truth.md`](research/notes/code-ground-truth.md), [`research/notes/verify-log.md`](research/notes/verify-log.md) |
 | See the plan, eval rules and what's left (Phases 4-8) | [`plan.md`](plan.md) |
-| Understand decisions | [`research/decisions.md`](research/decisions.md) (D01-D20) |
+| Understand decisions | [`research/decisions.md`](research/decisions.md) (D01-D21) |
 | Pick up evals next | [`research/task-inventory.md`](research/task-inventory.md) ("Proposed eval themes") and [`research/notes/pitfalls.md`](research/notes/pitfalls.md) |
 
 ## Known limitations
@@ -140,7 +140,7 @@ This is the code package built by the pinned packager, from
 | Path | What |
 | --- | --- |
 | `plan.md` | goal, scope, eval rules, Process adaptations, task list |
-| `research/decisions.md` | dated decision log (D01-D20) |
+| `research/decisions.md` | dated decision log (D01-D21) |
 | `research/task-inventory.md` | 27 user tasks with priority, pitfalls, evidence, eval candidates |
 | `research/notes/` | environment, docs map, code ground truth, pitfalls, verify log and outputs |
 | `research/probes/` | offline probe scripts (Phase 1 claims; verifier negative controls) |
