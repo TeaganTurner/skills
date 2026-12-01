@@ -1,0 +1,17 @@
+PASS  branch_join.py                  1.4s  run
+PASS  card_report.py                  1.2s  run
+PASS  conditional_switch.py           0.7s  run
+PASS  config_file_flow.py             1.1s  run
+PASS  custom_decorators.py            1.0s  run
+PASS  foreach_aggregate.py            0.9s  run
+PASS  linear_flow.py                  0.7s  run
+PASS  nested_foreach.py               1.3s  run
+PASS  params_config_flow.py           0.8s  run
+PASS  pypi_deps.py                   43.2s  pypi
+PASS  recursion_loop.py               1.1s  run
+PASS  retry_catch.py                  1.4s  run
+PASS  test_flows.py                   2.9s  pytest
+PASS  SKILL.md#block0                 0.1s  lint
+PASS  SKILL.md#block1                 0.0s  lint
+
+15 checked, 0 failed

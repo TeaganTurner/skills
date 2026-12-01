@@ -1,0 +1,29 @@
+# Streamlit dashboard. Deploy from this folder:
+#   outerbounds app deploy --config-file config.yaml
+name: my-dashboard
+port: 8501
+
+# Pass address and port explicitly so they always match `port`.
+commands:
+  - streamlit run app.py --server.address 0.0.0.0 --server.port 8501 --server.headless true
+
+# People open it in a browser through Outerbounds SSO.
+auth:
+  type: Browser
+
+# Packages as a dict: exact version, or "" for any version.
+dependencies:
+  python: "3.12"
+  pypi:
+    streamlit: "1.45.1"
+    pandas: "2.2.3"
+    numpy: "2.2.6"
+
+resources:
+  cpu: "1"
+  memory: "2Gi"
+
+# Scale to zero when idle (the first visit after idling waits for a cold start).
+replicas:
+  min: 0
+  max: 2

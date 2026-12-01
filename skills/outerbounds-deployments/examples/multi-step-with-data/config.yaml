@@ -1,0 +1,31 @@
+# Multi-step startup that also ships non-default file types (.csv, .sql).
+# Deploy from this folder:
+#   outerbounds app deploy --config-file config.yaml
+name: my-price-service
+port: 8000
+
+# Steps run in order in one bash script (set -eEuo pipefail): a failing step stops
+# startup, and the long-running server must be the LAST step.
+commands:
+  - python prepare.py --csv data/prices.csv --out "$PRICES_PATH"
+  - uvicorn serve:app --host 0.0.0.0 --port 8000
+
+environment:
+  PRICES_PATH: prices.json
+  LOG_JSON: "true"   # quote it: an unquoted true reaches the app as the string "True"
+
+# `suffixes` REPLACES the default list (.py .txt .yaml ...), so keep .py and .txt
+# (requirements.txt) alongside the extra types.
+package:
+  suffixes: [".py", ".txt", ".csv", ".sql"]
+
+auth:
+  type: API
+
+dependencies:
+  python: "3.12"
+  from_requirements_file: requirements.txt
+
+resources:
+  cpu: "1"
+  memory: "1Gi"

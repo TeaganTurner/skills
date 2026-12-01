@@ -1,0 +1,31 @@
+# Outerbounds Deployment config. Deploy from THIS folder (paths resolve from the cwd):
+#   outerbounds app deploy --config-file config.yaml
+name: my-endpoint
+port: 8000
+description: Sentiment endpoint called from scripts and flows
+
+# The server must listen on 0.0.0.0 and on exactly `port`.
+commands:
+  - uvicorn main:app --host 0.0.0.0 --port 8000
+
+# Called from code, so API auth (the default, Browser, is SSO-only).
+auth:
+  type: API
+
+dependencies:
+  python: "3.12"
+  from_requirements_file: requirements.txt
+
+resources:
+  cpu: "1"
+  memory: "2Gi"
+
+# Autoscale between 1 and 3 workers; add a worker per ~120 requests/minute.
+replicas:
+  min: 1
+  max: 3
+  scaling_policy:
+    rpm: 120
+
+tags:
+  - team: ml

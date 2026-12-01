@@ -1,0 +1,20 @@
+# One app, two ways in: a browser UI (SSO) and an API (x-api-key).
+# Deploy from this folder:
+#   outerbounds app deploy --config-file config.yaml
+name: my-scorer
+port: 8000
+
+commands:
+  - uvicorn main:app --host 0.0.0.0 --port 8000
+
+# Exact spelling: BrowserAndApi (not BrowserAndAPI).
+auth:
+  type: BrowserAndApi
+
+dependencies:
+  python: "3.12"
+  from_requirements_file: requirements.txt
+
+replicas:
+  min: 1
+  max: 2

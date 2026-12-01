@@ -1,0 +1,38 @@
+# OpenAI-compatible LLM endpoint with vLLM on one GPU.
+# Deploy from this folder:
+#   outerbounds app deploy --config-file config.yaml --deployment-timeout 1800
+name: my-llm
+port: 8000
+
+# Prebuilt image: don't bake packages over it (baked packages shadow the image's own).
+# Keep requirements.txt / pyproject.toml out of this folder too. Pin a tag in production.
+image: registry.hub.docker.com/vllm/vllm-openai:latest
+no_deps: true
+
+environment:
+  MODEL_NAME: meta-llama/Llama-3.2-1B-Instruct
+
+# Integration created in the Outerbounds UI; its keys (e.g. HF_TOKEN) arrive as env vars.
+secrets:
+  - hf-token
+
+commands:
+  - vllm serve "$MODEL_NAME" --host 0.0.0.0 --port 8000 --dtype half --max-model-len 8192
+
+auth:
+  type: API
+
+resources:
+  cpu: "8"
+  memory: "32Gi"
+  gpu: "1"
+  disk: "100Gi"
+  shared_memory: "8Gi"
+
+# The pool must have "Inference deployments" enabled (Compute Pools > Advanced Routing).
+compute_pools:
+  - gpu-pool
+
+replicas:
+  min: 1
+  max: 2

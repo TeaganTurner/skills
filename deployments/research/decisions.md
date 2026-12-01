@@ -242,3 +242,66 @@ and who decided.
 - **Influenced by:** verify-log.
 - **Evidence:** verify-log V04-V38.
 - **Who:** Agent (follows from D03).
+
+### D16 · 2026-12-01 · Draft verifier: deployment modes added to the shared verifier
+- **Decision:** `scripts/verify_examples.py` delegates example *folders* (those with a
+  `.sh` carrying `# verify:` headers) to the new `scripts/verify_deployments.py`. The
+  modes:
+  - `config`: the package's own validator, plus an unknown-key check against
+    `config_schema.yaml`, because the platform silently ignores unknown keys
+  - `deploy`: real click parse, merge and validate, plus the CLI-only checks (D14)
+  - `serve`: build the real code package, extract it, run `commands` under
+    `set -eEuo pipefail`, probe the port, require a wildcard bind
+  - `client`: against a mock endpoint requiring `x-api-key`, in env mode, config mode, and
+    a no-token mode that must fail without sending a request
+  - `flow`: a local Metaflow run against the mock
+  - `api`: the signature exists in the pinned package
+  - `expect` and `ships`/`not-ships` on the merged config and package contents
+  - with `--docs`: every YAML, CLI and Python snippet in the markdown
+
+  Flow-only skills are unaffected.
+- **Options considered:** a separate per-skill verifier; extend the shared one (plan
+  Task 15).
+- **Why:** the plan says to extend the shared verifier, and one command per skill matches
+  PROCESS Phase 3.
+- **Evidence:**
+  - `research/notes/verify-2026-12-01-draft.txt`: 62 checked, 0 failed.
+  - `research/notes/verify-2026-12-01-verifier-traps.txt`: 12 mutated examples and
+    snippets are all caught, so the checks can fail.
+  - `research/notes/verify-2026-12-01-metaflow-flows-regression.txt`: identical
+    status/name/mode to `metaflow-flows/research/notes/verify-2026-12-01-refine2.txt`.
+- **Who:** Agent (follows the plan; review at the draft stop).
+
+### D17 · 2026-12-01 · Scope decisions at the Phase 1 stop
+- **Decision:**
+  - UI + API on one app (`BrowserAndApi`): in depth, inside auth and endpoints.
+  - Stable URLs: brief.
+  - Postgres: brief, marked unverified.
+  - Project/branch: brief, with a hand-off note to a future Outerbounds projects skill.
+  - AWS role override (`OBP_AWS_DEPLOYMENT_IDENTITY`): left out.
+  - `AppDeployer` / `@app_deploy`: a brief reference with one verified example
+    (`examples/call-from-flow/`).
+- **Options considered:** in depth / brief / drop, for each topic (task-inventory decisions
+  1-2).
+- **Why:** the user's choice, following the agent's recommendation.
+- **Evidence:** user message, 2026-12-01.
+- **Who:** User.
+
+### D18 · 2026-12-01 · No live spot-checks and no eval rounds for this draft
+- **Decision:** plan Task 17 (live spot-checks) and Phases 4-8 (eval design, harness,
+  rounds) are deferred. The skill is published as a **draft, unevaluated**. Unverified
+  items are marked in the skill and listed in `deployments/README.md`.
+- **Options considered:** n/a (user instruction).
+- **Why:** user instruction.
+- **Evidence:** user message, 2026-12-01.
+- **Who:** User.
+
+### D19 · 2026-12-01 · Skill folder stays `skills/outerbounds-deployments/`
+- **Decision:** the draft is written to `skills/outerbounds-deployments/` per D02 and the
+  approved plan, although the drafting instruction said `skills/deployments/SKILL.md`.
+- **Options considered:** follow D02 and the plan; rename to `skills/deployments/` (the
+  frontmatter `name` would change to `deployments`).
+- **Why:** D02 was user-approved, and the instruction said "following the plan". A
+  rename is a one-line `git mv` plus the frontmatter, if the user prefers.
+- **Evidence:** D02; plan Decision 2.
+- **Who:** Agent (flagged to the user for confirmation).

@@ -1,0 +1,14 @@
+CAUGHT  suffixes drop .py -> serve           process exited 2 before serving
+CAUGHT  bind 127.0.0.1 -> serve              listening on 127.0.0.1:8000, not all interfaces (bind 0.0.0.0)
+CAUGHT  typo key `resource:` -> config       unknown key (silently ignored by the platform): resource
+CAUGHT  BrowserAndAPI -> config              AppConfigError: The configuration is invalid.   	Exception: Configuration field type has invalid value BrowserAndAPI. Value must be one of: Browser/AP
+CAUGHT  client without x-api-key -> client   env mode: rc=1 requests=[('POST', '/predict', None)]
+CAUGHT  --compute-pools a,b -> expect        compute_pools == ['a', 'b'] -> False
+CAUGHT  -- plus config commands -> deploy    AppConfigError: CLI Overrides are not allowed for the following fields: commands.  	Exception: Merging not allowed for field commands with value ['uvi
+CAUGHT  disk: 100 -> expect                  resources.disk == "100Gi" -> False
+CAUGHT  docs SKILL.md#block0(config)         AppConfigError: The configuration is invalid.   	Exception: Configuration field type has invalid value BrowserAndAPI. Value must be one of: Browser/AP
+CAUGHT  docs SKILL.md#block1(config)         unknown key (silently ignored by the platform): resources.ephemeralStorage
+CAUGHT  docs SKILL.md#block2(cli)            `outerbounds app deploy --config-file c.yaml --pypi numpy==1.0`: argv: NoSuchOption: No such option: --pypi
+CAUGHT  docs SKILL.md#block3(cli)            `outerbounds app deploy --name a --port 8000 --tag team:ml -- python a.py`: argv: BadParameter: 'team:ml' is not a valid key=value pair
+
+12 traps, 0 missed

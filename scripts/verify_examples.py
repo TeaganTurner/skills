@@ -20,6 +20,9 @@ defines a complete flow (FlowSpec subclass + __main__) is linted with `show`.
 Usage:
     python scripts/verify_examples.py --skill NAME [--only FILE] [--no-pypi] [--docs] [--out FILE]
 (verifies skills/NAME/examples and the flows embedded in skills/NAME/**/*.md)
+
+Example *folders* whose .sh carries `# verify:` headers are deployment examples and are
+handled by scripts/verify_deployments.py (run with an interpreter that has `outerbounds`).
 """
 
 import argparse
@@ -195,6 +198,15 @@ def verify_docs(skill_dir, tmp, py):
     return results
 
 
+def _has_verify_script(folder):
+    for f in os.listdir(folder):
+        if f.endswith(".sh"):
+            with open(os.path.join(folder, f), encoding="utf-8") as fh:
+                if "# verify:" in fh.read():
+                    return True
+    return False
+
+
 def main():
     if len(sys.argv) >= 2 and sys.argv[1] == "--_check":
         sys.exit(check_expectations(sys.argv[2], json.loads(sys.argv[3])))
@@ -229,6 +241,23 @@ def main():
         if not ok:
             print("      " + detail.replace("\n", "\n      "))
 
+    # Deployment-skill example folders (deployments D16). Only folders holding a .sh with
+    # `# verify:` headers are picked up, so flow-only skills behave exactly as before.
+    dep_dirs = [d for d in sorted(os.listdir(work)) if os.path.isdir(os.path.join(work, d))
+                and _has_verify_script(os.path.join(work, d))]
+    VD = None
+    if dep_dirs:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import verify_deployments as VD  # noqa: N812  (needs the outerbounds package)
+        for d in dep_dirs:
+            if args.only and d not in args.only:
+                continue
+            for name, ok, detail, dt in VD.verify_example_dir(os.path.join(work, d)):
+                results.append((name, ok, detail, dt))
+                print("%s  %-36s %6.1fs  %s" % ("PASS" if ok else "FAIL", name, dt, detail if ok else ""))
+                if not ok:
+                    print("      " + detail.replace("\n", "\n      "))
+
     if args.docs:
         docdir = os.path.join(tmp, "docs")
         os.makedirs(docdir)
@@ -237,6 +266,12 @@ def main():
             print("%s  %-28s %6.1fs  %s" % ("PASS" if ok else "FAIL", name, dt, "lint" if ok else ""))
             if not ok:
                 print("      " + detail.replace("\n", "\n      "))
+        if VD is not None:
+            for name, ok, detail, dt in VD.verify_docs(args.skill_dir):
+                results.append((name, ok, detail, dt))
+                print("%s  %-36s %6.1fs  %s" % ("PASS" if ok else "FAIL", name, dt, "" if ok else ""))
+                if not ok:
+                    print("      " + detail.replace("\n", "\n      "))
 
     failed = [r for r in results if not r[1]]
     print("\n%d checked, %d failed" % (len(results), len(failed)))
