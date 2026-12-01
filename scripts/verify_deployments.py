@@ -30,6 +30,7 @@ Headers, in the example's .sh file:
     # ships: <path> ...                   these files are in the code package
     # not-ships: <path> ...               these files are not
 """
+import atexit
 import http.server
 import importlib
 import inspect
@@ -53,8 +54,11 @@ import urllib.request
 import yaml
 
 TOKEN = "verify-token"
-EMPTY_HOME = tempfile.mkdtemp(prefix="verify-mfhome-")
-CONFIG_HOME = tempfile.mkdtemp(prefix="verify-mfhome-cfg-")
+# Every temp file and dir this module makes lives under SCRATCH, removed at exit.
+SCRATCH = tempfile.mkdtemp(prefix="verify-deployments-")
+atexit.register(shutil.rmtree, SCRATCH, True)
+EMPTY_HOME = tempfile.mkdtemp(prefix="mfhome-", dir=SCRATCH)
+CONFIG_HOME = tempfile.mkdtemp(prefix="mfhome-cfg-", dir=SCRATCH)
 with open(os.path.join(CONFIG_HOME, "config.json"), "w") as _f:
     json.dump({"METAFLOW_SERVICE_AUTH_KEY": TOKEN}, _f)
 
@@ -157,7 +161,7 @@ def _load_without_secrets(path):
     with open(path) as f:
         data = yaml.safe_load(f) or {}
     secrets = data.pop("secrets", None)
-    tmp = tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False)
+    tmp = tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False, dir=SCRATCH)
     yaml.safe_dump(data, tmp)
     tmp.close()
     return data, secrets, tmp.name
@@ -207,7 +211,7 @@ def build_deploy(argv, cwd, stub_config=False):
         errs, file_secrets = [], None
         try:
             if cfg_file and stub_config:
-                tmp = tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False)
+                tmp = tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False, dir=SCRATCH)
                 yaml.safe_dump({"name": "doc-stub", "port": 8000}, tmp)
                 tmp.close()
                 cfg = AppConfig.from_file(tmp.name)
@@ -308,7 +312,7 @@ def serve(d, cwd, port, path, timeout=120):
     if not _port_free(port):
         return False, "port %d busy on this machine" % port
     blob, _ = package_files(d, cwd)
-    run_dir = tempfile.mkdtemp(prefix="verify-serve-")
+    run_dir = tempfile.mkdtemp(prefix="serve-", dir=SCRATCH)
     if blob:
         with tarfile.open(fileobj=io.BytesIO(blob)) as t:
             t.extractall(run_dir, filter="data")
@@ -421,7 +425,7 @@ def check_client(tokens, cwd):
 
 
 def check_flow(tokens, cwd):
-    work = tempfile.mkdtemp(prefix="verify-flow-")
+    work = tempfile.mkdtemp(prefix="flow-", dir=SCRATCH)
     for f in os.listdir(cwd):
         if f.endswith(".py"):
             shutil.copy(os.path.join(cwd, f), work)
@@ -620,7 +624,7 @@ def verify_docs(skill_dir):
                 if isinstance(data, dict):
                     checked = "config"
                     full = dict({"name": "doc-stub", "port": 8000}, **data)
-                    tmp = tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False)
+                    tmp = tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False, dir=SCRATCH)
                     yaml.safe_dump(full, tmp)
                     tmp.close()
                     # src_paths in snippets are illustrative; validate them relative to nothing

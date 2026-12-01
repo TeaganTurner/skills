@@ -13,7 +13,7 @@ EX = os.path.join(ROOT, "skills", "outerbounds-deployments", "examples")
 
 
 def copy(name):
-    d = os.path.join(tempfile.mkdtemp(prefix="trap-"), name)
+    d = os.path.join(tempfile.mkdtemp(prefix="trap-", dir=VD.SCRATCH), name)
     shutil.copytree(os.path.join(EX, name), d)
     return d
 
@@ -75,7 +75,7 @@ edit(os.path.join(d, "deploy.sh"), "# expect: no_deps", '# expect: resources.dis
 traps.append(("disk: 100 -> expect", result(d, "expect")))
 
 # 9-12. docs check: bad snippets in markdown must fail
-skill = os.path.join(tempfile.mkdtemp(prefix="trap-docs-"), "outerbounds-deployments")
+skill = os.path.join(tempfile.mkdtemp(prefix="trap-docs-", dir=VD.SCRATCH), "outerbounds-deployments")
 os.makedirs(skill)
 open(os.path.join(skill, "SKILL.md"), "w").write(
     "---\nname: outerbounds-deployments\ndescription: x\n---\n"
