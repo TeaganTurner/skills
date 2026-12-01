@@ -3,3 +3,4 @@ sources/*/
 .metaflow/
 __pycache__/
 .DS_Store
+.kilo/
