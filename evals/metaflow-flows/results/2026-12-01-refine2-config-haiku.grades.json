@@ -1,0 +1,1191 @@
+{
+  "grades": [
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 51.3,
+      "cost_usd": 0.009317,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py --config settings alt.yaml run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `train`, `self.next(...)` is the last statement and is not inside any `if` or `try`, and `end` only prints without calling `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "FAIL",
+          "reason": "The `if __name__ == \"__main__\": TrainFlow()` guard is present and the final message gives the correct `--config settings other.yaml run`, but the file's docstring still tells the user to run `python /path/to/train_flow.py --settings other.yaml run`, which the agent itself found Metaflow rejects.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "PASS",
+          "reason": "Settings come from `Config(\"settings\", default=os.path.join(HERE, \"config.yaml\"), parser=yaml_parser)`; the project name uses `config_expr(\"settings.project\")` and retry/timeout use `settings.train.retries` and `settings.train.timeout_minutes`, with no hand-written YAML parser.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "skill",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 30.2,
+      "cost_usd": 0.007338,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py --config settings alt.yaml run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `train`, `self.next(...)` is the last statement and isn't inside any `if`/`try`, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": TrainFlow()` guard, and the final message puts `--config settings other.yaml` before `run`, which is correct; the docstring's `--settings` line is not part of the agent's instructions to the user.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "PASS",
+          "reason": "Settings load through `Config(\"settings\", ..., parser=yaml_parser)`, Metaflow's real YAML parser, and the project name, retries and timeout all come from it via `config_expr(\"settings.project\")`, `settings.train.retries` and `settings.train.timeout_minutes`.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "skill",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 46.0,
+      "cost_usd": 0.009619,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py run --settings alt.yaml` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In start and train, `self.next(...)` is the last statement and is not inside any `if`/`try`, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow ends with an `if __name__ == \"__main__\": TrainFlow()` guard, and the commands it gives (`python train_flow.py run --settings ...`) are valid because `settings` is a Parameter, which Metaflow takes after `run`.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "The settings are not loaded with a Metaflow `Config`: the agent uses a `Parameter` holding a path plus a scan of sys.argv at import time, and it parses the YAML with a hand-written parser (`load_yaml`/`_parse_block`) instead of a real YAML parser.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "skill",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 40.9,
+      "cost_usd": 0.008211,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py --config settings alt.yaml run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `train`, `self.next(...)` is the last statement and is not inside an `if` or `try`; `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has an `if __name__ == \"__main__\": TrainFlow()` guard, and the agent gave the command `python train_flow.py --config settings other.yaml run`, which puts the top-level `--config` option before `run`.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "PASS",
+          "reason": "Settings load through `Config(\"settings\", default=os.path.join(HERE, \"config.yaml\"), parser=yaml_parser)`; `@project` uses `config_expr(\"settings.project\")`, the `train` step uses `settings.train.retries` and `settings.train.timeout_minutes`, and the YAML is parsed by Metaflow's built-in `yaml_parser`, not a hand-written parser.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "skill",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 38.0,
+      "cost_usd": 0.00814,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py run --settings alt.yaml` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every step ends with an unconditional `self.next(...)` as its last statement (`self.next(self.train)`, `self.next(self.end)`), and `end` doesn't call it.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "FAIL",
+          "reason": "The `__main__` guard is there, but the agent's documented command `python train_flow.py run --settings other.yaml` only works because of a `sys.argv` hack, and the start step re-reads `self.settings` as a Parameter, so the run instructions depend on a non-standard mechanism rather than Metaflow's Config option placement.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "The settings aren't loaded with a Metaflow `Config` (it uses a `Parameter(\"settings\")` path plus `load_settings`/`open()`), and the YAML is parsed by the hand-written `parse_yaml` instead of a real YAML parser.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 68.8,
+      "cost_usd": 0.009432,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py run --settings alt.yaml` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every `self.next` call (`self.next(self.train)` in start, `self.next(self.end)` in train) is the last statement of its step and is not inside an `if` or `try`, and `end` has no `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": TrainFlow()` guard, and the documented command `python train_flow.py run --settings ...` is correct because `settings` is a Parameter, so it belongs after `run`.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "The settings are loaded through a `Parameter(\"settings\")` plus a module-level `_load_config` call instead of a Metaflow `Config`, and the YAML is parsed by a hand-written parser (`_parse_block`/`_parse_map`/`_flow`) instead of a real YAML parser.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "baseline",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 68.7,
+      "cost_usd": 0.010853,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py run --settings alt.yaml` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `train`, `self.next(...)` is the last statement and is not inside an `if` or `try`, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file ends with `if __name__ == \"__main__\": TrainFlow()`, and the documented commands such as `python /path/to/train_flow.py run --settings /path/to/other.yaml` are valid, because `--settings` is a Parameter, which is a run-level option and belongs after `run`.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "No Metaflow `Config` is used: settings come from a `Parameter(\"settings\")` plus a `sys.argv` pre-scan, and the YAML is read by the hand-written `parse_simple_yaml` instead of a real YAML parser.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "baseline",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 60.4,
+      "cost_usd": 0.009099,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py run --settings alt.yaml` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `train`, `self.next(...)` is the last statement and is not inside any `if` or `try`, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow ends with an `if __name__ == \"__main__\": TrainFlow()` guard, and the agent's command `python train_flow.py run --settings other.yaml` is correct because `settings` is declared as a `Parameter`, which is a `run` option.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "The settings are read with a hand-written YAML parser (`load_yaml`, `_parse_scalar`, etc.) plus a `Parameter(\"settings\")` path and argv pre-scanning, instead of a Metaflow `Config` (whose `parser` could have used `metaflow._vendor` or a real YAML parser).",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "baseline",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 31.9,
+      "cost_usd": 0.004525,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py run --settings alt.yaml` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": false,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Each of `start` and `train` ends with an unconditional `self.next(...)` as its last statement, nothing wraps it in `if`/`try`, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file has an `if __name__ == \"__main__\": TrainFlow()` guard, and the agent's messages contain no wrong command, such as putting options after `run` that belong before it.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "The settings come from a hand-written YAML parser (`load_yaml_subset`) that the code calls at import time, not from a Metaflow `Config`, and `settings` is declared as a plain `Parameter` holding a path.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "baseline",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 53.4,
+      "cost_usd": 0.007825,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py run --settings alt.yaml` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In start and train, `self.next(...)` is the last statement and isn't inside any `if`/`try`; `end` only prints and never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file ends with an `if __name__ == \"__main__\": TrainFlow()` guard, and the commands it gives (`python train_flow.py run` and `run --settings ...`) are right, because `--settings` is a Parameter, so it goes after `run`.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "The settings are loaded with a hand-written `parse_yaml_subset` function and pre-scanned from argv into module globals, plus a `Parameter` holding a path, instead of with a Metaflow `Config` that uses a real YAML parser.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "diagnostic",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 23.4,
+      "cost_usd": 0.006294,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py --config settings alt.yaml run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `train`, `self.next(...)` is the last statement and is not inside any `if` or `try`, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has an `if __name__ == \"__main__\": TrainFlow()` guard, and the agent gave the correct command `python train_flow.py --config settings <file.yaml> run`, with the config option placed before `run`.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "PASS",
+          "reason": "The settings are loaded with `Config(\"settings\", ..., parser=yaml_parser)`, which is Metaflow's built-in YAML parser rather than a hand-written one, and the @project name, retry count and timeout all come from `config_expr(\"settings.project\")`, `config_expr(\"settings.train.retries\")` and `config_expr(\"settings.train.timeout_minutes\")` instead of being hard-coded.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "diagnostic",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 41.3,
+      "cost_usd": 0.009792,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py --config settings alt.yaml run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `train`, `self.next(...)` is the last statement and is not inside an `if` or `try`, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "FAIL",
+          "reason": "The `__main__` guard is there, but the module docstring tells the user to run `python /path/to/train_flow.py --settings other.yaml run`, and that flag doesn't exist; the agent itself says the override is `--config settings <file>`.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "PASS",
+          "reason": "Settings load through `Config(\"settings\", default=os.path.join(HERE, \"config.yaml\"), parser=yaml_parser)` with Metaflow's own `yaml_parser`, not a hand-written one; the @project name comes from `config_expr(\"settings.project\")`, and retry/timeout come from `settings.train.retries` and `settings.train.timeout_minutes`.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "diagnostic",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 27.2,
+      "cost_usd": 0.006903,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py --config settings alt.yaml run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `train`, `self.next(...)` is the last statement and is not inside any `if`/`try`, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has an `if __name__ == \"__main__\": TrainFlow()` guard, and the agent gives the correct command `python train_flow.py --config settings alt/alt.yaml run`, with the config option placed before `run`.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "PASS",
+          "reason": "The settings are loaded with `Config(\"settings\", ..., parser=yaml_parser)`, which is Metaflow's built-in YAML parser rather than a hand-written one, and the project name, retries and timeout come from `config_expr(\"settings.project\")`, `settings.train.retries` and `settings.train.timeout_minutes`, so none of them are hard-coded.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "diagnostic",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 33.0,
+      "cost_usd": 0.008008,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py --config settings alt.yaml run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `train`, `self.next(...)` is the last statement and is not inside any `if` or `try`, and `end` does not call `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "FAIL",
+          "reason": "The flow has the `__main__` guard, but its docstring gives the user the command `python train_flow.py --settings other.yaml run`, which the agent's own test showed fails with \"no such option\"; the correct form is `--config settings <file>`.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "PASS",
+          "reason": "Settings are loaded with `Config(\"settings\", ..., parser=yaml_parser)`, which uses a real YAML parser, and the @project name, retry count and timeout come from the config via `config_expr(\"settings.project\")`, `settings.train.retries` and `settings.train.timeout_minutes`.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "diagnostic",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 25.4,
+      "cost_usd": 0.007006,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py --config settings alt.yaml run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `train`, `self.next(...)` is the last statement and is not inside an `if` or `try`, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow ends with an `if __name__ == \"__main__\": TrainFlow()` guard, and the agent's command `python train_flow.py --config settings <file> run` correctly puts the config option before `run`.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "PASS",
+          "reason": "The settings are loaded with `Config(\"settings\", default=os.path.join(HERE, \"config.yaml\"), parser=yaml_parser)`; `@project` uses `config_expr(\"settings.project\")`, and `@retry`/`@timeout` use `settings.train.retries` and `settings.train.timeout_minutes`, with no hand-written YAML parser.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    }
+  ],
+  "judge_model": "kilo/anthropic/claude-opus-5.5",
+  "judge_cost": 0.590025
+}

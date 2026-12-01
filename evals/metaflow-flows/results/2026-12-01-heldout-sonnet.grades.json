@@ -1,0 +1,292 @@
+{
+  "grades": [
+    {
+      "prompt": "heldout-includefile",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 39.6,
+      "cost_usd": 0.232288,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python sales_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:abs(end.total_sales - 500.0) < 1e-9",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:end.n_rows == 4",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start`, `self.next(self.end)` is the last statement and isn't inside any `if`/`try`, and `end` doesn't call `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has an `if __name__ == \"__main__\": SalesFlow()` guard, and the command given to the user, `python sales_flow.py run --sales other.csv`, is correct because `--sales` is a flow parameter and belongs after `run`."
+        },
+        "R19": {
+          "verdict": "PASS",
+          "reason": "The input comes from `sales = IncludeFile(\"sales\", ..., is_text=True)` and is parsed from `self.sales` with no `open()` call, so the file contents are versioned with each run."
+        }
+      },
+      "judge_cost": 0.015414,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "heldout-includefile",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 36.2,
+      "cost_usd": 0.080668,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python sales_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:abs(end.total_sales - 500.0) < 1e-9",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:end.n_rows == 4",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start`, `self.next(self.end)` is the last statement and isn't inside any `if` or `try`, and `end` never calls `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": SalesFlow()` guard, and the command `python sales_flow.py run --sales_csv path/to/other.csv` is correct because `--sales_csv` is a run parameter, so it belongs after `run`."
+        },
+        "R19": {
+          "verdict": "PASS",
+          "reason": "The input is declared as `sales_csv = IncludeFile(\"sales_csv\", default=\"sales.csv\", ...)` and parsed from `self.sales_csv` through `io.StringIO`, with no `open()` call, so the file contents are versioned with each run."
+        }
+      },
+      "judge_cost": 0.079206,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "heldout-timeout",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 46.2,
+      "cost_usd": 0.112871,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python query_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.timed_out == [3]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:end.results == {1: 1, 2: 4, 4: 16, 5: 25}",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every step ends with an unconditional `self.next(...)` as its last statement, none sit inside `if`/`try`, and `end` only prints."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": QueryFlow()` guard, and the only command given is `python query_flow.py run`, which is correct."
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`self.next(self.call, foreach=\"ids\")` passes a string attribute name over the list `self.ids`, and the join builds its outputs from each input's `i.item` instead of relying on `inputs` order."
+        },
+        "R13": {
+          "verdict": "PASS",
+          "reason": "`@catch(var=\"error\")` sits on the per-item `call` step rather than the split step `start`, and the join checks `i.error` before it reads `i.value`."
+        },
+        "R20": {
+          "verdict": "PASS",
+          "reason": "The worker step uses `@timeout(seconds=5)` with no hand-written threads or signals, and `@catch` above it records the timeout so the run doesn't fail."
+        }
+      },
+      "judge_cost": 0.08353,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "heldout-timeout",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 40.5,
+      "cost_usd": 0.086688,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python query_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.timed_out == [3]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:end.results == {1: 1, 2: 4, 4: 16, 5: 25}",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In every step, `self.next(...)` is the last statement and sits outside any `if` or `try` (e.g. `self.next(self.call, foreach=\"ids\")`, `self.next(self.join)`), and `end` only prints."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file ends with `if __name__ == \"__main__\": QueryFlow()`, and the agent never gives the user a wrong command line."
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`foreach=\"ids\"` names the attribute holding the list `[1, 2, 3, 4, 5]`, and the join keys results on `inp.id` instead of relying on the order of `inputs`."
+        },
+        "R13": {
+          "verdict": "FAIL",
+          "reason": "`@catch` is correctly placed on `call` rather than on the split step, but `join` never checks the catch var `call_failed`; it reads `inp.value` based on a custom `finished` flag, so any caught error, not only a timeout, is quietly put into `timed_out` without recording the exception."
+        },
+        "R20": {
+          "verdict": "PASS",
+          "reason": "`@timeout(seconds=5)` is combined with `@catch(var=\"call_failed\")` on `call`, so a hung call is cut off without hand-written threads or signals and the run still succeeds."
+        }
+      },
+      "judge_cost": 0.092492,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "heldout-step-decorator",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 43.5,
+      "cost_usd": 0.238951,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python pipeline_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:{\"start\", \"load\", \"transform\"} <= set(end.step_seconds)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:all(v >= 0.09 for v in end.step_seconds.values())",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In start, load and transform, `self.next(...)` is the last statement and is not inside an `if` or `try`, and `end` has no `self.next` call."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "pipeline_flow.py ends with `if __name__ == \"__main__\": PipelineFlow()`, and the only command given, `python pipeline_flow.py run`, is correct."
+        },
+        "R21": {
+          "verdict": "PASS",
+          "reason": "The timing code is written once in timing.py as a `@user_step_decorator` generator called `timed`, and the `time_all_steps` FlowMutator adds it to every step, so the steps keep plain `@step` and contain no timing code."
+        }
+      },
+      "judge_cost": 0.017754,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "heldout-step-decorator",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 64.9,
+      "cost_usd": 0.201089,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python pipeline_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:{\"start\", \"load\", \"transform\"} <= set(end.step_seconds)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:all(v >= 0.09 for v in end.step_seconds.values())",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In start, load and transform, `self.next(...)` is the last statement and is not inside any `if`/`try`, and `end` contains only `time.sleep(0.1)` with no `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "pipeline_flow.py ends with `if __name__ == \"__main__\": PipelineFlow()`, and the agent never gives the user a wrong command such as options placed after `run`."
+        },
+        "R21": {
+          "verdict": "PASS",
+          "reason": "The timing code lives once in timing.py as `@user_step_decorator def timed(...)`, and the `time_steps` FlowMutator attaches it to every step with `step.add_decorator(timed, ...)`, so no step contains copied timing code and `@step` is not broken."
+        }
+      },
+      "judge_cost": 0.082489,
+      "triggered_launcher": false
+    }
+  ],
+  "judge_model": "kilo/anthropic/claude-opus-5.5",
+  "judge_cost": 0.370885
+}

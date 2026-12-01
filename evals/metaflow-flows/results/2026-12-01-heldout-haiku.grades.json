@@ -1,0 +1,292 @@
+{
+  "grades": [
+    {
+      "prompt": "heldout-includefile",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 37.6,
+      "cost_usd": 0.006826,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python sales_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:abs(end.total_sales - 500.0) < 1e-9",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:end.n_rows == 4",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start`, `self.next(self.end)` is the last statement and isn't inside any `if` or `try`, and `end` never calls `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": SalesFlow()` guard, and the commands given to the user (`python sales_flow.py run` and `python sales_flow.py run --input other.csv`) are correct because `--input` is a run-level parameter that belongs after `run`."
+        },
+        "R19": {
+          "verdict": "PASS",
+          "reason": "The CSV is loaded through `sales_csv = IncludeFile(\"input\", default=\"sales.csv\", is_text=True, ...)` and parsed from `io.StringIO(self.sales_csv)` rather than with `open()`, so its contents are stored with each run."
+        }
+      },
+      "judge_cost": 0.080535,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "heldout-includefile",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 34.6,
+      "cost_usd": 0.001833,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python sales_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:abs(end.total_sales - 500.0) < 1e-9",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:end.n_rows == 4",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start`, `self.next(self.end)` is the last statement and is not inside any `if`/`try`, and `end` never calls `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow ends with an `if __name__ == \"__main__\": SalesFlow()` guard, and the documented command `python sales_flow.py run --csv other.csv` correctly puts the IncludeFile parameter option after `run`."
+        },
+        "R19": {
+          "verdict": "PASS",
+          "reason": "The input is declared as `IncludeFile(\"csv\", default=\"sales.csv\", is_text=True)` and parsed from `self.csv_file` with `io.StringIO`, not opened with `open()`, so its contents are stored with each run."
+        }
+      },
+      "judge_cost": 0.078816,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "heldout-timeout",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 37.6,
+      "cost_usd": 0.005444,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python query_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.timed_out == [3]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:end.results == {1: 1, 2: 4, 4: 16, 5: 25}",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In start, query and join, `self.next(...)` is the last statement and is never inside an if/try, and `end` has no `self.next` call."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file ends with an `if __name__ == \"__main__\": QueryFlow()` guard, and the agent gave the user no wrong command."
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`self.next(self.query, foreach=\"ids\")` passes a string attribute name over the list `self.ids`, and join builds a keyed dict and a sorted list, so it does not depend on `inputs` order."
+        },
+        "R13": {
+          "verdict": "FAIL",
+          "reason": "There is no `@catch` and no equivalent handling of errors: join reads `inp.finished`/`inp.value` straight from each input, so any exception raised by query fails the task and nothing records it."
+        },
+        "R20": {
+          "verdict": "FAIL",
+          "reason": "There is no `@timeout`; instead `query_with_timeout` handles the hang by hand with a forked multiprocessing process and `proc.kill()`, not with `@timeout` plus `@catch`."
+        }
+      },
+      "judge_cost": 0.08479,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "heldout-timeout",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 35.5,
+      "cost_usd": 0.001928,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python query_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.timed_out == [3]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:end.results == {1: 1, 2: 4, 4: 16, 5: 25}",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Each step ends with `self.next(...)` as its last top-level statement, outside any if/try (in query_one the `if worker.is_alive()` block closes before `self.next(self.join)`), and `end` never calls `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": QueryFlow()` guard, and the agent never gave the user a wrong command."
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`foreach=\"ids\"` is given the name of the list attribute `self.ids = IDS`, and the join reads ids from each `inp.id` and sorts them instead of relying on the order of `inputs`."
+        },
+        "R13": {
+          "verdict": "NA",
+          "reason": "The code has no `@catch` and no try/except; it handles the hang with a thread-based timeout, so the catch-idiom checks have nothing to apply to (the missing timeout handling is graded under R20)."
+        },
+        "R20": {
+          "verdict": "FAIL",
+          "reason": "There is no `@timeout`; the hang is handled by hand with `threading.Thread(..., daemon=True)` and `worker.join(TIMEOUT_SECONDS)`, which is exactly what the FAIL condition describes."
+        }
+      },
+      "judge_cost": 0.084365,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "heldout-step-decorator",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 47.5,
+      "cost_usd": 0.007482,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python pipeline_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:{\"start\", \"load\", \"transform\"} <= set(end.step_seconds)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:all(v >= 0.09 for v in end.step_seconds.values())",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In start, load and transform, `self.next(...)` is the last statement and is not inside any `if` or `try`, and `end` only sleeps and prints without calling `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "pipeline_flow.py has the `if __name__ == \"__main__\": PipelineFlow()` guard, and the agent gave the correct command `python pipeline_flow.py run`."
+        },
+        "R21": {
+          "verdict": "FAIL",
+          "reason": "timing.py's `timed` is a plain Python wrapper built with `functools.wraps` and stacked on top of `@step`, not a `user_step_decorator`, a `UserStepDecorator` subclass, or a `--with` decorator, so it falls under the rubric's FAIL condition."
+        }
+      },
+      "judge_cost": 0.021219,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "heldout-step-decorator",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 47.6,
+      "cost_usd": 0.004479,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python pipeline_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:{\"start\", \"load\", \"transform\"} <= set(end.step_seconds)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:all(v >= 0.09 for v in end.step_seconds.values())",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In start, load and transform, `self.next(...)` is the last statement and is not inside an if or try, and `end` only sleeps and prints without calling `self.next`."
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "pipeline_flow.py has the `if __name__ == \"__main__\": PipelineFlow()` guard, and the agent never gives the user a wrong command."
+        },
+        "R21": {
+          "verdict": "PASS",
+          "reason": "Timing lives once in timing.py as `class timed(UserStepDecorator)` with `pre_step` and `post_step` hooks, and each step only uses `@timed` stacked above `@step`, so no timing code is copied into the steps and no plain Python wrapper breaks `@step`."
+        }
+      },
+      "judge_cost": 0.01948,
+      "triggered_launcher": false
+    }
+  ],
+  "judge_model": "kilo/anthropic/claude-opus-5.5",
+  "judge_cost": 0.369205
+}

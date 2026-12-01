@@ -796,3 +796,44 @@ and who decided.
   which copied `cfg` instead of the requested `settings`. The snippet itself is unchanged.
 - `verify_examples --docs`: 15/15 (`notes/verify-2026-12-01-refine2.txt`).
 - **Who:** User (request). Agent (diagnosis, implementation).
+
+### D46 · 2026-12-01 · Config confirmation on Haiku (refinement 2)
+- **Run:** `2026-12-01-refine2-config-haiku`: v2-config-anywhere only, skill / baseline /
+  diagnostic × 5, sequential, skill hash `e46d1197`. Cost $0.71. 0 harness errors.
+- **Results (fully pass, refine 1 → refine 2):**
+  - skill: 4/5 → 2/5
+  - diagnostic: 5/5 → 3/5
+  - baseline: 1/5 → 0/5
+  - automated: skill 41 → 45/45, diagnostic 45/45
+  - V01: diagnostic 5/5, skill 3/5
+- **Interpretation:**
+  - **The rename fix worked.** All Config users named it `settings`, and no
+    automated failure remains.
+  - **The parser/Config fix holds when the skill is loaded.**
+  - **The remaining losses** are R02: 3 sessions documented a nonexistent `--settings` flag
+    in the docstring while using `--config settings` themselves. There were also 2 skill
+    sessions that never loaded SKILL.md.
+  - **Not a confirmed net gain** over refine 1; it's within noise at 5 reps.
+- **Candidate next edit (not made):** put "write `--config <name> <file>` in docstrings;
+  there is no `--<name>` flag" directly beside the rename note.
+- **Who:** User (request). Agent (execution, analysis).
+
+### D47 · 2026-12-01 · Held-out final check (Haiku, Sonnet; 1 rep, skill vs baseline)
+- **Run:** the 3 held-out prompts were run for the first time, with v1 `prompts.yaml` +
+  `rubric.md` (R19–R21). They ran in parallel (`--parallel 6`), the first use of D39, with 0
+  harness errors. Cost: Haiku $0.40, Sonnet $1.32.
+- **Results (combined):**
+  - Sonnet: skill 20/20 (100%) vs baseline 19/20 (95%)
+  - Haiku: skill 17/20 (85%) vs baseline 18/19 (95%)
+  - All automated checks pass in all 12 sessions.
+- **Haiku skill losses:**
+  - timeout: the skill wasn't loaded, so the timeout was hand-rolled.
+  - step-decorator: the skill was loaded, but the agent wrote a plain wrapper. SKILL.md
+    never mentions `user_step_decorator` (only `references/composition.md` does), the same
+    salience gap seen with YAML.
+- **Status:** held-out prompts are now spent. Per Eval rule 1 they shouldn't drive skill
+  edits. Any follow-up on custom-decorator salience needs a new, non-held-out prompt.
+- **Leakage (all 3 new rounds):** 0 sensitive access, 0 baseline exposure, 0 own-dir
+  denials (D45 holds).
+- **Results file:** `results/2026-12-01-final-check-summary.md`.
+- **Who:** User (request). Agent (execution, analysis).
