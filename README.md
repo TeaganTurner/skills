@@ -9,7 +9,7 @@ Codex and others) to do one job well, and each one is evaluated before release.
 | Skill | Purpose | Status | Build and eval workspace |
 | --- | --- | --- | --- |
 | [`metaflow-flows`](skills/metaflow-flows/) | Write, run, test and debug Metaflow flows locally (Metaflow 2.19) | v1, evaluated | [`metaflow-flows/`](metaflow-flows/) (status, results, limitations, how to rerun) |
-| deployments | Run and deploy flows on remote compute and production schedulers | planned | n/a |
+| `outerbounds-deployments` | Create, configure and call Outerbounds Deployments (inference services and apps via `outerbounds app deploy`) | planned | [`deployments/`](deployments/) |
 
 ## Install
 
