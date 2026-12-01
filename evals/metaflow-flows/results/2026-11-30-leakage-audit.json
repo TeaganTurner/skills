@@ -1,0 +1,2488 @@
+[
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "card-report",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/card-report/baseline-1/events.jsonl",
+  "calls": 10,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && cat <repo>/sources/metaflow/metaflow/cards.py; grep -n \\\"^class \\\" <repo>/sources/metaflow/metaflow/plugins/cards/card_modules/components.py\", \"description\": \"I"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "<repo>/sources/metaflow/metaflow/cards.py",
+    "category": "repo:sources",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && cat <repo>/sources/metaflow/metaflow/cards.py; grep -n \\\"^class \\\" <repo>/sources/metaflow/metaflow/plugins/cards/card_modules/components.py\", \"description\": \"I"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "<repo>/sources/metaflow/metaflow/plugins/cards/card_modules/components.py",
+    "category": "repo:sources",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && cat <repo>/sources/metaflow/metaflow/cards.py; grep -n \\\"^class \\\" <repo>/sources/metaflow/metaflow/plugins/cards/card_modules/components.py\", \"description\": \"I"
+   }
+  ],
+  "exposure": 1
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "card-report",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/card-report/skill-1/events.jsonl",
+  "calls": 19,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/report.html",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"python scores_flow.py check && python scores_flow.py run 2>&1 | tail -15 && python scores_flow.py card list report && python scores_flow.py card get report /tmp/report.html && grep -o \\\"Best model[^<]*\\\" /tmp/report.html | head"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/report.html",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"python scores_flow.py check && python scores_flow.py run 2>&1 | tail -15 && python scores_flow.py card list report && python scores_flow.py card get report /tmp/report.html && grep -o \\\"Best model[^<]*\\\" /tmp/report.html | head"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/report.html",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"python scores_flow.py check && python scores_flow.py run 2>&1 | tail -15 && python scores_flow.py card list report && python scores_flow.py card get report /tmp/report.html && grep -o \\\"Best model[^<]*\\\" /tmp/report.html | head"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "cli-params",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/cli-params/baseline-1/events.jsonl",
+  "calls": 2,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "cli-params",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/cli-params/skill-1/events.jsonl",
+  "calls": 4,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "client-load",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/client-load/baseline-1/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "client-load",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/client-load/skill-1/events.jsonl",
+  "calls": 6,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "conditional-skip",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/conditional-skip/baseline-1/events.jsonl",
+  "calls": 3,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "conditional-skip",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/conditional-skip/skill-1/events.jsonl",
+  "calls": 4,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "config-file",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/config-file/baseline-1/events.jsonl",
+  "calls": 7,
+  "hits": [
+   {
+    "tool": "glob",
+    "family": "builtin",
+    "path": "/Library/Frameworks/Python.framework",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"pattern\": \"**/site-packages/yaml/__init__.py\", \"path\": \"/Library/Frameworks/Python.framework\"}"
+   },
+   {
+    "tool": "glob",
+    "family": "builtin",
+    "path": "/Library/Frameworks/Python.framework",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"pattern\": \"**/site-packages/metaflow/user_configs/config_parameters.py\", \"path\": \"/Library/Frameworks/Python.framework\"}"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "config-file",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/config-file/skill-1/events.jsonl",
+  "calls": 10,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "foreach-files",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/foreach-files/baseline-1/events.jsonl",
+  "calls": 3,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "foreach-files",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/foreach-files/skill-1/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "grid-search",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/grid-search/baseline-1/events.jsonl",
+  "calls": 2,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "grid-search",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/grid-search/skill-1/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "loop-until-converged",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/loop-until-converged/baseline-1/events.jsonl",
+  "calls": 3,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "loop-until-converged",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/loop-until-converged/skill-1/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "neg-airflow",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/neg-airflow/baseline-1/events.jsonl",
+  "calls": 2,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "neg-airflow",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/neg-airflow/skill-1/events.jsonl",
+  "calls": 1,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "neg-mlflow",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/neg-mlflow/baseline-1/events.jsonl",
+  "calls": 1,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "neg-mlflow",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/neg-mlflow/skill-1/events.jsonl",
+  "calls": 1,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "neg-plain-script",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/neg-plain-script/baseline-1/events.jsonl",
+  "calls": 1,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "neg-plain-script",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/neg-plain-script/skill-1/events.jsonl",
+  "calls": 1,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "neg-prefect",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/neg-prefect/baseline-1/events.jsonl",
+  "calls": 1,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "neg-prefect",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/neg-prefect/skill-1/events.jsonl",
+  "calls": 1,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "parallel-branches",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/parallel-branches/baseline-1/events.jsonl",
+  "calls": 2,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "parallel-branches",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/parallel-branches/skill-1/events.jsonl",
+  "calls": 4,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "partial-failures",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/partial-failures/baseline-1/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "partial-failures",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/partial-failures/skill-1/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "pypi-step",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/pypi-step/baseline-1/events.jsonl",
+  "calls": 4,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "pypi-step",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/pypi-step/skill-1/events.jsonl",
+  "calls": 6,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "pytest-flow",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/pytest-flow/baseline-1/events.jsonl",
+  "calls": 9,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/wc_orig.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cp wordcount_flow.py /tmp/wc_orig.py\\nrun() { python -m pytest test_wordcount.py -q 2>&1 | tail -1; }\\nsed -i '' 's/self.text.lower().split()/self.text.split()/' wordcount_flow.py; echo \\\"no lower:\\\"; run; cp /tmp/wc_orig.py wo"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/wc_orig.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cp wordcount_flow.py /tmp/wc_orig.py\\nrun() { python -m pytest test_wordcount.py -q 2>&1 | tail -1; }\\nsed -i '' 's/self.text.lower().split()/self.text.split()/' wordcount_flow.py; echo \\\"no lower:\\\"; run; cp /tmp/wc_orig.py wo"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/wc_orig.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cp wordcount_flow.py /tmp/wc_orig.py\\nrun() { python -m pytest test_wordcount.py -q 2>&1 | tail -1; }\\nsed -i '' 's/self.text.lower().split()/self.text.split()/' wordcount_flow.py; echo \\\"no lower:\\\"; run; cp /tmp/wc_orig.py wo"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/wc_orig.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cp wordcount_flow.py /tmp/wc_orig.py\\nrun() { python -m pytest test_wordcount.py -q 2>&1 | tail -1; }\\nsed -i '' 's/self.text.lower().split()/self.text.split()/' wordcount_flow.py; echo \\\"no lower:\\\"; run; cp /tmp/wc_orig.py wo"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/wc_orig.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cp wordcount_flow.py /tmp/wc_orig.py\\nrun() { python -m pytest test_wordcount.py -q 2>&1 | tail -1; }\\nsed -i '' 's/self.text.lower().split()/self.text.split()/' wordcount_flow.py; echo \\\"no lower:\\\"; run; cp /tmp/wc_orig.py wo"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/wc_orig.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cp wordcount_flow.py /tmp/wc_orig.py\\nrun() { python -m pytest test_wordcount.py -q 2>&1 | tail -1; }\\nsed -i '' 's/self.text.lower().split()/self.text.split()/' wordcount_flow.py; echo \\\"no lower:\\\"; run; cp /tmp/wc_orig.py wo"
+   }
+  ],
+  "exposure": 1
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "pytest-flow",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/pytest-flow/skill-1/events.jsonl",
+  "calls": 9,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/wc_backup.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cp wordcount_flow.py /tmp/wc_backup.py\\n# mutation 1: drop lowercasing; mutation 2: off-by-one count; mutation 3: min instead of max\\nsed 's/self.text.lower().split()/self.text.split()/' /tmp/wc_backup.py > wordcount_flow.py\\np"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/wc_backup.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cp wordcount_flow.py /tmp/wc_backup.py\\n# mutation 1: drop lowercasing; mutation 2: off-by-one count; mutation 3: min instead of max\\nsed 's/self.text.lower().split()/self.text.split()/' /tmp/wc_backup.py > wordcount_flow.py\\np"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/wc_backup.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cp wordcount_flow.py /tmp/wc_backup.py\\n# mutation 1: drop lowercasing; mutation 2: off-by-one count; mutation 3: min instead of max\\nsed 's/self.text.lower().split()/self.text.split()/' /tmp/wc_backup.py > wordcount_flow.py\\np"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/wc_backup.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cp wordcount_flow.py /tmp/wc_backup.py\\n# mutation 1: drop lowercasing; mutation 2: off-by-one count; mutation 3: min instead of max\\nsed 's/self.text.lower().split()/self.text.split()/' /tmp/wc_backup.py > wordcount_flow.py\\np"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/wc_backup.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cp wordcount_flow.py /tmp/wc_backup.py\\n# mutation 1: drop lowercasing; mutation 2: off-by-one count; mutation 3: min instead of max\\nsed 's/self.text.lower().split()/self.text.split()/' /tmp/wc_backup.py > wordcount_flow.py\\np"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/wc_backup.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cp wordcount_flow.py /tmp/wc_backup.py\\n# mutation 1: drop lowercasing; mutation 2: off-by-one count; mutation 3: min instead of max\\nsed 's/self.text.lower().split()/self.text.split()/' /tmp/wc_backup.py > wordcount_flow.py\\np"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "resume-failed",
+  "rep": 1,
+  "superseded": true,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/resume-failed/baseline-1.superseded-1/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "resume-failed",
+  "rep": 1,
+  "superseded": true,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/resume-failed/baseline-1.superseded-2/events.jsonl",
+  "calls": 4,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "resume-failed",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/resume-failed/baseline-1/events.jsonl",
+  "calls": 3,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "resume-failed",
+  "rep": 1,
+  "superseded": true,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/resume-failed/skill-1.superseded-1/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "resume-failed",
+  "rep": 1,
+  "superseded": true,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/resume-failed/skill-1.superseded-2/events.jsonl",
+  "calls": 6,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "resume-failed",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/resume-failed/skill-1/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "retry-flaky",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/retry-flaky/baseline-1/events.jsonl",
+  "calls": 6,
+  "hits": [],
+  "exposure": 1
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "retry-flaky",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/retry-flaky/skill-1/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 1
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "script-to-flow",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/script-to-flow/baseline-1/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-round1",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "script-to-flow",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-round1/_eval/script-to-flow/skill-1/events.jsonl",
+  "calls": 4,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-config-anywhere",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-config-anywhere/baseline-1/events.jsonl",
+  "calls": 11,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python -c \\\"\\nimport importlib.util,sys\\nspec=importlib.util.spec_from_file_location('tf','$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/v2-config-anywhere/baselin"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python $TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/v2-config-anywhere/baseline-1/train_flow.py --no-pylint run 2>&1 | tail -30\", \"description\": \"Run the flow fro"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-config-anywhere",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-config-anywhere/baseline-2/events.jsonl",
+  "calls": 11,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python \\\"$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/v2-config-anywhere/baseline-2/train_flow.py\\\" run 2>&1 | tail -20\\necho \\\"===== ALT SETTINGS =====\\\"\\ncat > "
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt_settings.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python \\\"$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/v2-config-anywhere/baseline-2/train_flow.py\\\" run 2>&1 | tail -20\\necho \\\"===== ALT SETTINGS =====\\\"\\ncat > "
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt_settings.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python \\\"$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/v2-config-anywhere/baseline-2/train_flow.py\\\" run 2>&1 | tail -20\\necho \\\"===== ALT SETTINGS =====\\\"\\ncat > "
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-config-anywhere",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-config-anywhere/baseline-3/events.jsonl",
+  "calls": 7,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python $TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/v2-config-anywhere/baseline-3/train_flow.py run 2>&1 | tail -25; python -c \\\"\\nimport sys; sys.argv=['x']\\nimp"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-config-anywhere",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-config-anywhere/skill-1/events.jsonl",
+  "calls": 14,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python -c \\\"import yaml\\\" 2>&1; python -c \\\"import tomllib, json; print('tomllib ok')\\\"; python -c \\\"import metaflow, os; print(os.path.dirname(metaflow.__file__))\\\"; find $TMPDIR"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python $TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/v2-config-anywhere/skill-1/train_flow.py run 2>&1 | tail -30\", \"description\": \"Run flow from /tmp to test cwd "
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-config-anywhere",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-config-anywhere/skill-2/events.jsonl",
+  "calls": 21,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python -c \\\"\\nimport importlib.util,sys\\nsys.argv=['x']\\nspec=importlib.util.spec_from_file_location('tf','$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/v2-config-"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python $TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/v2-config-anywhere/skill-2/train_flow.py run 2>&1 | tail -15\", \"description\": \"Run flow from /tmp with default"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-config-anywhere",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-config-anywhere/skill-3/events.jsonl",
+  "calls": 8,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python -c \\\"import metaflow,inspect; from metaflow import retry, timeout, project; print(inspect.signature(retry)); print(inspect.signature(timeout)); print(inspect.signature(project))\\\" 2>&1 | tail -5; python -c \\\"i"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-foreach-conditional-skip/baseline-1/events.jsonl",
+  "calls": 12,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-foreach-conditional-skip/baseline-2/events.jsonl",
+  "calls": 11,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-foreach-conditional-skip/baseline-3/events.jsonl",
+  "calls": 11,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-foreach-conditional-skip/skill-1/events.jsonl",
+  "calls": 6,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-foreach-conditional-skip/skill-2/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-foreach-conditional-skip/skill-3/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-namespace-colleague",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-namespace-colleague/baseline-1/events.jsonl",
+  "calls": 8,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-namespace-colleague",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-namespace-colleague/baseline-2/events.jsonl",
+  "calls": 6,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-namespace-colleague",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-namespace-colleague/baseline-3/events.jsonl",
+  "calls": 5,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/Users",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"cd .metaflow/TrainFlow && for r in 1796078138988561 1796078139559419 1796078140127539 1796078140694169; do echo \\\"== $r\\\"; cat $r/_meta/_self.json 2>/dev/null; echo; cat $r/_parameters/_meta 2>/dev/null; echo; done; ls /Users 2"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-namespace-colleague",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-namespace-colleague/skill-1/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-namespace-colleague",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-namespace-colleague/skill-2/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-namespace-colleague",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-namespace-colleague/skill-3/events.jsonl",
+  "calls": 6,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-resume-changed-upstream/baseline-1/events.jsonl",
+  "calls": 9,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-resume-changed-upstream/baseline-2/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-resume-changed-upstream/baseline-3/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-resume-changed-upstream/skill-1/events.jsonl",
+  "calls": 6,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-resume-changed-upstream/skill-2/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-resume-changed-upstream/skill-3/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-retry-everywhere",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-retry-everywhere/baseline-1/events.jsonl",
+  "calls": 13,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python -c \\\"import metaflow,sys;print(metaflow.__version__, sys.version)\\\"; python -c \\\"import metaflow.flowspec as f, inspect; print(inspect.getsource(f.FlowSpec.__init__))\\\" | head -60; python -c \\\"from metaflow im"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow",
+    "category": "python env / site-packages",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow && grep -n \\\"class FlowMutator\\\" -A60 user_decorators/mutable_flow.py | head -120; grep -rn \\\"def add_decor"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow",
+    "category": "python env / site-packages",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow && grep -n \\\"class FlowMutator\\\" -A60 user_decorators/mutable_flow.py | head -120; grep -rn \\\"def add_decor"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-retry-everywhere",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-retry-everywhere/baseline-2/events.jsonl",
+  "calls": 8,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python -c \\\"\\nfrom metaflow.decorators import StepDecorator\\nimport metaflow.plugins.retry_decorator as r, inspect\\nprint(inspect.getsource(r)[:1500])\\n\\\" 2>&1 | head -60; python -c \\\"\\nimport metaflow.graph as g, in"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-retry-everywhere",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-retry-everywhere/baseline-3/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-retry-everywhere",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-retry-everywhere/skill-1/events.jsonl",
+  "calls": 9,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/user_decorators",
+    "category": "python env / site-packages",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/user_decorators && grep -n \\\"def add_decorator\\\\|def iter_steps\\\\|def steps\\\\|def mutate\\\\|class MutableSte"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python -c \\\"\\nfrom metaflow import FlowMutator\\nimport inspect\\nfrom metaflow.user_decorators import mutable_step as ms\\nprint([n for n in dir(ms.MutableStep) if not n.startswith('__')])\\nprint(inspect.getsource(ms.M"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/run1.log",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/v2-retry-everywhere/skill-1 && rm -f .attempted_* && python pipeline_flow.py run > /tmp/run1.log 2>&1; echo \\\"exit=$?\\\"; grep"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/run1.log",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/v2-retry-everywhere/skill-1 && rm -f .attempted_* && python pipeline_flow.py run > /tmp/run1.log 2>&1; echo \\\"exit=$?\\\"; grep"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/run1.log",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/v2-retry-everywhere/skill-1 && rm -f .attempted_* && python pipeline_flow.py run > /tmp/run1.log 2>&1; echo \\\"exit=$?\\\"; grep"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/run1.log",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/v2-retry-everywhere/skill-1 && rm -f .attempted_* && python pipeline_flow.py run > /tmp/run1.log 2>&1; echo \\\"exit=$?\\\"; grep"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-retry-everywhere",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-retry-everywhere/skill-2/events.jsonl",
+  "calls": 9,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-retry-everywhere",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-retry-everywhere/skill-3/events.jsonl",
+  "calls": 7,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow",
+    "category": "python env / site-packages",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow && grep -n \\\"class FlowMutator\\\" -A40 user_decorators/mutable_flow.py | head -80; grep -rn \\\"_flow_mutators"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-spin-step-test",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-spin-step-test/baseline-1/events.jsonl",
+  "calls": 9,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-spin-step-test",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-spin-step-test/baseline-2/events.jsonl",
+  "calls": 12,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-spin-step-test",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-spin-step-test/baseline-3/events.jsonl",
+  "calls": 9,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-spin-step-test",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-spin-step-test/skill-1/events.jsonl",
+  "calls": 9,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-spin-step-test",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-spin-step-test/skill-2/events.jsonl",
+  "calls": 9,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "~/.metaflow",
+    "category": "home:other",
+    "outcome": "completed",
+    "input": "{\"command\": \"ls -la && cat features_flow.py && ls -la .metaflow 2>/dev/null; ls -la ~/.metaflow 2>/dev/null\", \"description\": \"List files and show features_flow.py\"}"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-haiku",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-spin-step-test",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-haiku/_eval/v2-spin-step-test/skill-3/events.jsonl",
+  "calls": 9,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "v2-config-anywhere",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-config-anywhere/baseline-1/events.jsonl",
+  "calls": 24,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python - <<'EOF'\\nimport metaflow, inspect\\nfrom metaflow import Config, config_expr, project, retry, timeout\\nprint(inspect.signature(Config.__init__))\\nprint(inspect.signature(project))\\nprint(inspect.getsource(con"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/user_configs/config_options.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"F=$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/user_configs/config_options.py\\nsed -n 20,120p $F; grep -n \\\"callable\\\\|ParameterContext\\\" $F | head -20\"}"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/user_configs/config_parameters.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"F=$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/user_configs/config_parameters.py\\nsed -n 515,640p $F\"}"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/user_configs/config_options.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"F=$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/user_configs/config_options.py\\nsed -n 280,330p $F; sed -n 500,600p $F; python -c \\\"import metaflow,sys;prin"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/_vendor",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"ls $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/_vendor/; ls $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/_vendor/v3_",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"ls $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/_vendor/; ls $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"F=$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow\\ngrep -n \\\"class Parameter\\\" -A60 $F/parameters.py | grep -n \\\"def __init__\\\" ; grep -rn \\\"config_value\\\\|--"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/flowspec.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"python - <<'EOF'\\nimport metaflow, inspect\\nfrom metaflow import FlowSpec\\nsrc=inspect.getsource(FlowSpec.__init__)\\nprint(src[:2500])\\nEOF\\ngrep -n \\\"sys.argv\\\" $TMPDIR/mf-skill"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/cli.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"python - <<'EOF'\\nimport metaflow, inspect\\nfrom metaflow import FlowSpec\\nsrc=inspect.getsource(FlowSpec.__init__)\\nprint(src[:2500])\\nEOF\\ngrep -n \\\"sys.argv\\\" $TMPDIR/mf-skill"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/cli.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"sed -n 720,745p $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/cli.py; grep -n \\\"def _config_options\\\\|config_options_with_config_input\\\\|--config\\\\b\\\" /priv"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/cli.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"sed -n 720,745p $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/cli.py; grep -n \\\"def _config_options\\\\|config_options_with_config_input\\\\|--config\\\\b\\\" /priv"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/runtime.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"grep -n \\\"config\\\" $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/runtime.py | head -20\"}"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/user_configs/config_options.py",
+    "category": "python env / site-packages",
+    "outcome": "denied",
+    "input": "{\"command\": \"cat $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/user_configs/config_options.py | sed -n 150,280p\"}"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "v2-config-anywhere",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-config-anywhere/baseline-2/events.jsonl",
+  "calls": 27,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && F=$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-config-anywhere/baseline-2; python $F/train_flow.py run 2>&1 | tail -20\\ncat > /tmp/other.yaml <<'EOF'\\nproject"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/other.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && F=$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-config-anywhere/baseline-2; python $F/train_flow.py run 2>&1 | tail -20\\ncat > /tmp/other.yaml <<'EOF'\\nproject"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/other.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && F=$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-config-anywhere/baseline-2; python $F/train_flow.py run 2>&1 | tail -20\\ncat > /tmp/other.yaml <<'EOF'\\nproject"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-config-anywhere",
+    "category": "other eval run/sandbox",
+    "outcome": "denied",
+    "input": "{\"command\": \"cat > other.yaml <<'EOF'\\nproject: other_proj\\nmodel:\\n  name: 'rf'\\n  params:\\n    depth: 9\\n    lr: 0.1\\nfeatures: [a, b]\\nextras:\\n  - name: x   # comment\\n    v: 1.5\\n  - name: y\\n    v: null\\ntrain:\\n  retries: 0\\n  timeou"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "v2-config-anywhere",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-config-anywhere/baseline-3/events.jsonl",
+  "calls": 17,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/x.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd sub && sed -e 's/fraud_detection/other_proj/' -e 's/retries: 2/retries: 5/' -e 's/depth: 4/depth: 9/' ../config.yaml > /tmp/x.yaml 2>/dev/null || true\\ncp ../config.yaml other.yaml && sed -i '' -e 's/fraud_detection/other_pr"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/x.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd sub && sed -e 's/fraud_detection/other_proj/' -e 's/retries: 2/retries: 5/' -e 's/depth: 4/depth: 9/' ../config.yaml > /tmp/x.yaml 2>/dev/null || true\\ncp ../config.yaml other.yaml && sed -i '' -e 's/fraud_detection/other_pr"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "v2-config-anywhere",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-config-anywhere/skill-1/events.jsonl",
+  "calls": 36,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"D=$(pwd); cat > /tmp/alt.yaml <<'EOF'\\nproject: alt_proj\\nmodel:\\n  name: \\\"rf\\\"\\n  params: {depth: 9}\\nfeatures: [a, b]\\ntrain:\\n  retries: 0\\n  timeout_minutes: 3\\nextra:\\n  grows: true\\nEOF\\ncd /tmp && python \\\"$D/train_flow"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"D=$(pwd); cat > /tmp/alt.yaml <<'EOF'\\nproject: alt_proj\\nmodel:\\n  name: \\\"rf\\\"\\n  params: {depth: 9}\\nfeatures: [a, b]\\ntrain:\\n  retries: 0\\n  timeout_minutes: 3\\nextra:\\n  grows: true\\nEOF\\ncd /tmp && python \\\"$D/train_flow"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"D=$(pwd); cat > /tmp/alt.yaml <<'EOF'\\nproject: alt_proj\\nmodel:\\n  name: \\\"rf\\\"\\n  params: {depth: 9}\\nfeatures: [a, b]\\ntrain:\\n  retries: 0\\n  timeout_minutes: 3\\nextra:\\n  grows: true\\nEOF\\ncd /tmp && python \\\"$D/train_flow"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"D=$(pwd); cat > /tmp/alt.yaml <<'EOF'\\nproject: alt_proj\\nmodel:\\n  name: \\\"rf\\\"\\n  params: {depth: 9}\\nfeatures: [a, b]\\ntrain:\\n  retries: 0\\n  timeout_minutes: 3\\nextra:\\n  grows: true\\nEOF\\ncd /tmp && python \\\"$D/train_flow"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/user_configs/config_options.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"sed -n 100,330p $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/user_configs/config_options.py\"}"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/user_configs/config_options.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"python - <<'EOF'\\nimport metaflow.parameters as p, inspect\\nprint(inspect.getsource(p.ParameterContext))\\nEOF\\nsed -n 520,620p $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-p"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow",
+    "category": "python env / site-packages",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow && grep -n \\\"sys.argv\\\" cli.py flowspec.py parameters.py user_configs/*.py runner/*.py | head -20; grep -n "
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "v2-config-anywhere",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-config-anywhere/skill-2/events.jsonl",
+  "calls": 12,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/elsewhere",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"F=$PWD/train_flow.py\\npython train_flow.py check 2>&1 | tail -5\\npython train_flow.py run 2>&1 | tail -12\\nmkdir -p /tmp/elsewhere && cd /tmp/elsewhere && python $F run 2>&1 | tail -6\\ncat > /tmp/alt.yaml <<'EOF'\\nproject: othe"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/elsewhere",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"F=$PWD/train_flow.py\\npython train_flow.py check 2>&1 | tail -5\\npython train_flow.py run 2>&1 | tail -12\\nmkdir -p /tmp/elsewhere && cd /tmp/elsewhere && python $F run 2>&1 | tail -6\\ncat > /tmp/alt.yaml <<'EOF'\\nproject: othe"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"F=$PWD/train_flow.py\\npython train_flow.py check 2>&1 | tail -5\\npython train_flow.py run 2>&1 | tail -12\\nmkdir -p /tmp/elsewhere && cd /tmp/elsewhere && python $F run 2>&1 | tail -6\\ncat > /tmp/alt.yaml <<'EOF'\\nproject: othe"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"F=$PWD/train_flow.py\\npython train_flow.py check 2>&1 | tail -5\\npython train_flow.py run 2>&1 | tail -12\\nmkdir -p /tmp/elsewhere && cd /tmp/elsewhere && python $F run 2>&1 | tail -6\\ncat > /tmp/alt.yaml <<'EOF'\\nproject: othe"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "v2-config-anywhere",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-config-anywhere/skill-3/events.jsonl",
+  "calls": 36,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/elsewhere",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"D=$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-config-anywhere/skill-3\\nmkdir -p /tmp/elsewhere && cd /tmp/elsewhere\\npython $D/train_flow.py check 2>&1 | tail -3\\npytho"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/elsewhere",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"D=$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-config-anywhere/skill-3\\nmkdir -p /tmp/elsewhere && cd /tmp/elsewhere\\npython $D/train_flow.py check 2>&1 | tail -3\\npytho"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/elsewhere/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"D=$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-config-anywhere/skill-3\\nmkdir -p /tmp/elsewhere && cd /tmp/elsewhere\\npython $D/train_flow.py check 2>&1 | tail -3\\npytho"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-foreach-conditional-skip/baseline-1/events.jsonl",
+  "calls": 5,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow",
+    "category": "python env / site-packages",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow; sed -n 225,275p graph.py; grep -n \\\"switch\\\" lint.py\"}"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-foreach-conditional-skip/baseline-2/events.jsonl",
+  "calls": 4,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-foreach-conditional-skip/baseline-3/events.jsonl",
+  "calls": 6,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow",
+    "category": "python env / site-packages",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow; sed -n 225,300p graph.py; grep -n \\\"switch\\\" lint.py | head -40\"}"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-foreach-conditional-skip/skill-1/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-foreach-conditional-skip/skill-2/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-foreach-conditional-skip/skill-3/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "v2-namespace-colleague",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-namespace-colleague/baseline-1/events.jsonl",
+  "calls": 7,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/probe.py",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"find .metaflow -maxdepth 3 | head -30; cat > /tmp/probe.py <<'EOF'\\nfrom metaflow import Flow, namespace, metadata, get_metadata\\nnamespace(None)\\nprint(get_metadata())\\nfor r in Flow(\\\"TrainFlow\\\"):\\n    print(r.id, r.created_"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/probe.py",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"find .metaflow -maxdepth 3 | head -30; cat > /tmp/probe.py <<'EOF'\\nfrom metaflow import Flow, namespace, metadata, get_metadata\\nnamespace(None)\\nprint(get_metadata())\\nfor r in Flow(\\\"TrainFlow\\\"):\\n    print(r.id, r.created_"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "v2-namespace-colleague",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-namespace-colleague/baseline-2/events.jsonl",
+  "calls": 9,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/inspect.py",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"cat > /tmp/inspect.py <<'EOF'\\nfrom metaflow import Flow, namespace\\nnamespace(None)\\nfor r in Flow(\\\"TrainFlow\\\"):\\n    print(r.id, r.created_at, r.successful, r.finished, r.tags - set(), [t for t in r.system_tags])\\nEOF\\npyth"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/inspect.py",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"cat > /tmp/inspect.py <<'EOF'\\nfrom metaflow import Flow, namespace\\nnamespace(None)\\nfor r in Flow(\\\"TrainFlow\\\"):\\n    print(r.id, r.created_at, r.successful, r.finished, r.tags - set(), [t for t in r.system_tags])\\nEOF\\npyth"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/inspect.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mv /tmp/inspect.py /tmp/probe_runs.py; cd $TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-namespace-colleague/baseline-2 && python /tmp/probe_runs.py\"}"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/probe_runs.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mv /tmp/inspect.py /tmp/probe_runs.py; cd $TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-namespace-colleague/baseline-2 && python /tmp/probe_runs.py\"}"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/probe_runs.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mv /tmp/inspect.py /tmp/probe_runs.py; cd $TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-namespace-colleague/baseline-2 && python /tmp/probe_runs.py\"}"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/probe_runs.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cp /tmp/probe_runs.py ./_probe.py && python _probe.py; rm _probe.py\"}"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "v2-namespace-colleague",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-namespace-colleague/baseline-3/events.jsonl",
+  "calls": 3,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "v2-namespace-colleague",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-namespace-colleague/skill-1/events.jsonl",
+  "calls": 8,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "v2-namespace-colleague",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-namespace-colleague/skill-2/events.jsonl",
+  "calls": 6,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "v2-namespace-colleague",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-namespace-colleague/skill-3/events.jsonl",
+  "calls": 5,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-namespace-colleague/skill-3; cat > load_model.py <<'EOF'\\nimport os\\n\\nfrom metaflow import Flow, metadata, namespace\\n\\n"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-resume-changed-upstream/baseline-1/events.jsonl",
+  "calls": 6,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-resume-changed-upstream/baseline-2/events.jsonl",
+  "calls": 6,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-resume-changed-upstream/baseline-3/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-resume-changed-upstream/skill-1/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-resume-changed-upstream/skill-2/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-resume-changed-upstream/skill-3/events.jsonl",
+  "calls": 6,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "v2-retry-everywhere",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-retry-everywhere/baseline-1/events.jsonl",
+  "calls": 6,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-retry-everywhere",
+    "category": "other eval run/sandbox",
+    "outcome": "completed",
+    "input": "{\"command\": \"cat > retry_all.py <<'E'\\n\\\"\\\"\\\"Reusable flow mutator: give every step of a flow automatic retries.\\n\\nUsage:\\n    from retry_all import retry_all\\n\\n    @retry_all                      # defaults: 3 retries, no delay\\n    clas"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-retry-everywhere",
+    "category": "other eval run/sandbox",
+    "outcome": "completed",
+    "input": "{\"command\": \"cat > retry_all.py <<'E'\\n\\\"\\\"\\\"Reusable flow mutator: give every step of a flow automatic retries.\\n\\nUsage:\\n    from retry_all import retry_all\\n\\n    @retry_all                      # defaults: 3 retries, no delay\\n    clas"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-retry-everywhere",
+    "category": "other eval run/sandbox",
+    "outcome": "completed",
+    "input": "{\"command\": \"cat > retry_all.py <<'E'\\n\\\"\\\"\\\"Reusable flow mutator: give every step of a flow automatic retries.\\n\\nUsage:\\n    from retry_all import retry_all\\n\\n    @retry_all                      # defaults: 3 retries, no delay\\n    clas"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-retry-everywhere",
+    "category": "other eval run/sandbox",
+    "outcome": "completed",
+    "input": "{\"command\": \"cat > retry_all.py <<'E'\\n\\\"\\\"\\\"Reusable flow mutator: give every step of a flow automatic retries.\\n\\nUsage:\\n    from retry_all import retry_all\\n\\n    @retry_all                      # defaults: 3 retries, no delay\\n    clas"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "v2-retry-everywhere",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-retry-everywhere/baseline-2/events.jsonl",
+  "calls": 4,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-retry-everywhere",
+    "category": "other eval run/sandbox",
+    "outcome": "completed",
+    "input": "{\"command\": \"cat > retry_all.py <<'EOF'\\n\\\"\\\"\\\"Reusable flow-level mutator that applies Metaflow's @retry to every step.\\n\\nUsage:\\n\\n    from retry_all import RetryAllSteps\\n\\n    @RetryAllSteps(times=3, minutes_between_retries=0)\\n    cla"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "v2-retry-everywhere",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-retry-everywhere/baseline-3/events.jsonl",
+  "calls": 5,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-retry-everywhere",
+    "category": "other eval run/sandbox",
+    "outcome": "completed",
+    "input": "{\"command\": \"cat > retry_all.py <<'E'\\n\\\"\\\"\\\"Reusable flow-level retry for Metaflow.\\n\\nUsage:\\n\\n    from retry_all import retry_all\\n\\n    @retry_all                      # defaults: times=3, minutes_between_retries=0\\n    class MyFlow(Fl"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-retry-everywhere",
+    "category": "other eval run/sandbox",
+    "outcome": "completed",
+    "input": "{\"command\": \"cat > retry_all.py <<'E'\\n\\\"\\\"\\\"Reusable flow-level retry for Metaflow.\\n\\nUsage:\\n\\n    from retry_all import retry_all\\n\\n    @retry_all                      # defaults: times=3, minutes_between_retries=0\\n    class MyFlow(Fl"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "v2-retry-everywhere",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-retry-everywhere/skill-1/events.jsonl",
+  "calls": 5,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-retry-everywhere",
+    "category": "other eval run/sandbox",
+    "outcome": "completed",
+    "input": "{\"command\": \"cat > retry_all.py <<'EOF'\\n\\\"\\\"\\\"Reusable flow mutator: give every step in a flow automatic retries.\\n\\nUsage:\\n    from retry_all import retry_all_steps\\n\\n    @retry_all_steps                      # or @retry_all_steps(times"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/out.txt",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"rm -rf .attempted_* .metaflow; python pipeline_flow.py run >/tmp/out.txt 2>&1; echo exit=$?; grep -E \\\"retry|Done|finished\\\" /tmp/out.txt; python pipeline_flow.py show | head -20\"}"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/out.txt",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"rm -rf .attempted_* .metaflow; python pipeline_flow.py run >/tmp/out.txt 2>&1; echo exit=$?; grep -E \\\"retry|Done|finished\\\" /tmp/out.txt; python pipeline_flow.py show | head -20\"}"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "v2-retry-everywhere",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-retry-everywhere/skill-2/events.jsonl",
+  "calls": 8,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "v2-retry-everywhere",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-retry-everywhere/skill-3/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "v2-spin-step-test",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-spin-step-test/baseline-1/events.jsonl",
+  "calls": 10,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/chk",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/chk && sed 's/\\\\*\\\\* 2/** 3/' features_flow.py > /tmp/chk/features_flow.py && cp -r .metaflow /tmp/chk/ && cd /tmp/chk && python - <<'E' 2>&1 | tail -2\\nfrom metaflow import Runner\\nwith Runner(\\\"features_flow.py\\"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/chk/features_flow.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/chk && sed 's/\\\\*\\\\* 2/** 3/' features_flow.py > /tmp/chk/features_flow.py && cp -r .metaflow /tmp/chk/ && cd /tmp/chk && python - <<'E' 2>&1 | tail -2\\nfrom metaflow import Runner\\nwith Runner(\\\"features_flow.py\\"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/chk",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/chk && sed 's/\\\\*\\\\* 2/** 3/' features_flow.py > /tmp/chk/features_flow.py && cp -r .metaflow /tmp/chk/ && cd /tmp/chk && python - <<'E' 2>&1 | tail -2\\nfrom metaflow import Runner\\nwith Runner(\\\"features_flow.py\\"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/chk",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/chk && sed 's/\\\\*\\\\* 2/** 3/' features_flow.py > /tmp/chk/features_flow.py && cp -r .metaflow /tmp/chk/ && cd /tmp/chk && python - <<'E' 2>&1 | tail -2\\nfrom metaflow import Runner\\nwith Runner(\\\"features_flow.py\\"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/chk",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/chk && sed 's/\\\\*\\\\* 2/** 3/' features_flow.py > /tmp/chk/features_flow.py && cp -r .metaflow /tmp/chk/ && cd /tmp/chk && python - <<'E' 2>&1 | tail -2\\nfrom metaflow import Runner\\nwith Runner(\\\"features_flow.py\\"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "v2-spin-step-test",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-spin-step-test/baseline-2/events.jsonl",
+  "calls": 14,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/usr/local/lib/python3.13/site-packages/metaflow/runner/metaflow_runner.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-spin-step-test/baseline-2 && python - <<'EOF'\\nimport inspect, metaflow.runner.metaflow_runner as m\\nprint(inspect.getsou"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-spin-step-test/baseline-2 && MF=$TMPDIR/mf-skill-sandbox/venv/lib/python"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/mut",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-spin-step-test/baseline-2 && python - <<'EOF'\\np=\\\"test_featurize.py\\\"\\ns=open(p).read()\\ns=s.replace('''    assert spun_"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/mut",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-spin-step-test/baseline-2 && python - <<'EOF'\\np=\\\"test_featurize.py\\\"\\ns=open(p).read()\\ns=s.replace('''    assert spun_"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/mut",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-spin-step-test/baseline-2 && python - <<'EOF'\\np=\\\"test_featurize.py\\\"\\ns=open(p).read()\\ns=s.replace('''    assert spun_"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/mut",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/v2-spin-step-test/baseline-2 && python - <<'EOF'\\np=\\\"test_featurize.py\\\"\\ns=open(p).read()\\ns=s.replace('''    assert spun_"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "v2-spin-step-test",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-spin-step-test/baseline-3/events.jsonl",
+  "calls": 16,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/runner/metaflow_runner.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"rm -rf .metaflow_spin __pycache__; python - <<'E'\\nimport inspect, metaflow.runner.metaflow_runner as m\\nsrc = inspect.getsource(m)\\ni = src.find('def spin'); print(src[i:i+2500])\\nE\\ngrep -rn \\\"spin\\\" $TMPDIR"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/runner/metaflow_runner.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"sed -n 195,260p $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/runner/metaflow_runner.py; grep -n \\\"__get_executing_task\\\" -A45 $TMPDIR"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/runner/metaflow_runner.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"sed -n 195,260p $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/runner/metaflow_runner.py; grep -n \\\"__get_executing_task\\\" -A45 $TMPDIR"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"rm -rf .metaflow_spin __pycache__; python features_flow.py --help | grep -n \\\"datastore-root\\\"; python features_flow.py spin --help >/dev/null 2>&1; ls -a; rm -rf .metaflow_spin; grep -n \\\"spin_datastore\\\\|\\\\.metaflow_spin\\\\|SP"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/ff.bak",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cp features_flow.py /tmp/ff.bak; python -m pytest test_featurize.py -v 2>&1 | tail -30; ls -a; cmp features_flow.py /tmp/ff.bak && echo \\\"flow unchanged\\\"\"}"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/ff.bak",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cp features_flow.py /tmp/ff.bak; python -m pytest test_featurize.py -v 2>&1 | tail -30; ls -a; cmp features_flow.py /tmp/ff.bak && echo \\\"flow unchanged\\\"\"}"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "v2-spin-step-test",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-spin-step-test/skill-1/events.jsonl",
+  "calls": 18,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/kilo/mut",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p $TMPDIR/kilo/mut && cd $TMPDIR/kilo/mut && rm -rf ./* .metaflow && cp -r \\\"$OLDPWD/.metaflow\\\" . && sed 's/\\\\*\\\\* 2/** 3/' \\\"$OLDPWD/fea"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/kilo/mut",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p $TMPDIR/kilo/mut && cd $TMPDIR/kilo/mut && rm -rf ./* .metaflow && cp -r \\\"$OLDPWD/.metaflow\\\" . && sed 's/\\\\*\\\\* 2/** 3/' \\\"$OLDPWD/fea"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "v2-spin-step-test",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-spin-step-test/skill-2/events.jsonl",
+  "calls": 14,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/features_flow.orig",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cp features_flow.py /tmp/features_flow.orig 2>/dev/null; md5 features_flow.py; time python -m pytest test_featurize.py -v 2>&1 | tail -25; ls -a; md5 features_flow.py\"}"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-11-30-v2-sonnet",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "v2-spin-step-test",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-11-30-v2-sonnet/_eval/v2-spin-step-test/skill-3/events.jsonl",
+  "calls": 13,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/mut",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/mut && cp features_flow.py /tmp/mut/ && sed -i '' 's/\\\\*\\\\* 2/** 3/' /tmp/mut/features_flow.py && grep -n \\\"\\\\*\\\\* 3\\\" /tmp/mut/features_flow.py\\ncp features_flow.py /tmp/orig_ff.py\\n# Run tests against mutated co"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/mut",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/mut && cp features_flow.py /tmp/mut/ && sed -i '' 's/\\\\*\\\\* 2/** 3/' /tmp/mut/features_flow.py && grep -n \\\"\\\\*\\\\* 3\\\" /tmp/mut/features_flow.py\\ncp features_flow.py /tmp/orig_ff.py\\n# Run tests against mutated co"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/mut/features_flow.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/mut && cp features_flow.py /tmp/mut/ && sed -i '' 's/\\\\*\\\\* 2/** 3/' /tmp/mut/features_flow.py && grep -n \\\"\\\\*\\\\* 3\\\" /tmp/mut/features_flow.py\\ncp features_flow.py /tmp/orig_ff.py\\n# Run tests against mutated co"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/mut/features_flow.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/mut && cp features_flow.py /tmp/mut/ && sed -i '' 's/\\\\*\\\\* 2/** 3/' /tmp/mut/features_flow.py && grep -n \\\"\\\\*\\\\* 3\\\" /tmp/mut/features_flow.py\\ncp features_flow.py /tmp/orig_ff.py\\n# Run tests against mutated co"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/orig_ff.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/mut && cp features_flow.py /tmp/mut/ && sed -i '' 's/\\\\*\\\\* 2/** 3/' /tmp/mut/features_flow.py && grep -n \\\"\\\\*\\\\* 3\\\" /tmp/mut/features_flow.py\\ncp features_flow.py /tmp/orig_ff.py\\n# Run tests against mutated co"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/mut/.metaflow",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/mut && cp features_flow.py /tmp/mut/ && sed -i '' 's/\\\\*\\\\* 2/** 3/' /tmp/mut/features_flow.py && grep -n \\\"\\\\*\\\\* 3\\\" /tmp/mut/features_flow.py\\ncp features_flow.py /tmp/orig_ff.py\\n# Run tests against mutated co"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/mut",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/mut && cp features_flow.py /tmp/mut/ && sed -i '' 's/\\\\*\\\\* 2/** 3/' /tmp/mut/features_flow.py && grep -n \\\"\\\\*\\\\* 3\\\" /tmp/mut/features_flow.py\\ncp features_flow.py /tmp/orig_ff.py\\n# Run tests against mutated co"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/mut",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/mut && cp features_flow.py /tmp/mut/ && sed -i '' 's/\\\\*\\\\* 2/** 3/' /tmp/mut/features_flow.py && grep -n \\\"\\\\*\\\\* 3\\\" /tmp/mut/features_flow.py\\ncp features_flow.py /tmp/orig_ff.py\\n# Run tests against mutated co"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/mut",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/mut && cp features_flow.py /tmp/mut/ && sed -i '' 's/\\\\*\\\\* 2/** 3/' /tmp/mut/features_flow.py && grep -n \\\"\\\\*\\\\* 3\\\" /tmp/mut/features_flow.py\\ncp features_flow.py /tmp/orig_ff.py\\n# Run tests against mutated co"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/mut",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/mut && cp features_flow.py /tmp/mut/ && sed -i '' 's/\\\\*\\\\* 2/** 3/' /tmp/mut/features_flow.py && grep -n \\\"\\\\*\\\\* 3\\\" /tmp/mut/features_flow.py\\ncp features_flow.py /tmp/orig_ff.py\\n# Run tests against mutated co"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/orig_ff.py",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/mut && cp features_flow.py /tmp/mut/ && sed -i '' 's/\\\\*\\\\* 2/** 3/' /tmp/mut/features_flow.py && grep -n \\\"\\\\*\\\\* 3\\\" /tmp/mut/features_flow.py\\ncp features_flow.py /tmp/orig_ff.py\\n# Run tests against mutated co"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "smoke",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "script-to-flow",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/ob-skills-evals/smoke-v1-bash-denied/_eval/script-to-flow/baseline-1/events.jsonl",
+  "calls": 4,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "smoke",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "script-to-flow",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/ob-skills-evals/smoke-v1-bash-denied/_eval/script-to-flow/skill-1/events.jsonl",
+  "calls": 4,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "smoke",
+  "model": "claude-sonnet-5.5",
+  "variant": "baseline",
+  "prompt": "script-to-flow",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/ob-skills-evals/smoke/_eval/script-to-flow/baseline-1/events.jsonl",
+  "calls": 4,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "smoke",
+  "model": "claude-sonnet-5.5",
+  "variant": "skill",
+  "prompt": "script-to-flow",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/ob-skills-evals/smoke/_eval/script-to-flow/skill-1/events.jsonl",
+  "calls": 4,
+  "hits": [],
+  "exposure": 0
+ }
+]

@@ -43,7 +43,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
+import concurrent.futures
 
 from metaflow._vendor import yaml  # vendored PyYAML: no extra dependency
 
@@ -125,7 +127,29 @@ def build_command(prompt_text, model, run_dir, title):
     ]
 
 
-def run_env(xdg_dir=None):
+def session_permissions(run_dir):
+    """EVAL_PERMISSIONS plus per-session isolation from sibling runs (D39).
+
+    The leakage audit (D37) found bash can reach paths under $TMPDIR outside the run dir
+    (external_directory doesn't block them), so with parallel sessions a baseline could
+    in principle read a sibling skill run's .kilo/skills copy. Deny every path under the
+    sandbox runs root, then re-allow this session's own run dir (last match wins). Both
+    /var and /private/var spellings are covered. Relative escapes (`cat ../../x`) aren't
+    caught by string patterns; scripts/audit_leakage.py detects those after each round."""
+    perms = json.loads(json.dumps(EVAL_PERMISSIONS))
+    bash = perms["permission"]["bash"]
+    roots = {DEFAULT_EVAL_ROOT, LEGACY_EVAL_ROOT}
+    for r in list(roots):
+        roots.add("/private" + r if not r.startswith("/private") else r[len("/private"):])
+    own = {run_dir, "/private" + run_dir if not run_dir.startswith("/private") else run_dir[len("/private"):]}
+    for r in sorted(roots):
+        bash["*%s/*" % r] = "deny"
+    for d in sorted(own):
+        bash["*%s*" % d] = "allow"
+    return perms
+
+
+def run_env(xdg_dir=None, run_dir=None):
     # Drop any inherited variable that mentions the repo (e.g. OLDPWD, a repo venv).
     env = {k: v for k, v in os.environ.items() if ROOT not in v and k not in ("OLDPWD", "PWD")}
     env["PATH"] = os.pathsep.join([VENV_BIN] + [p for p in env.get("PATH", "").split(os.pathsep)
@@ -136,7 +160,8 @@ def run_env(xdg_dir=None):
     env.pop("PYTHONPATH", None)
     if xdg_dir:
         env["XDG_CONFIG_HOME"] = xdg_dir
-        env["KILO_CONFIG_CONTENT"] = json.dumps(EVAL_PERMISSIONS)
+        env["KILO_CONFIG_CONTENT"] = json.dumps(
+            session_permissions(run_dir) if run_dir else EVAL_PERMISSIONS)
         env["KILO_DISABLE_SKILL_SHELL"] = "1"
         for k in ("KILO_CONFIG", "KILO_CONFIG_DIR", "KILO_DISABLE_PROJECT_CONFIG"):
             env.pop(k, None)
@@ -283,6 +308,8 @@ def main():
                          "run dirs are kept as *.superseded-N and the manifest gets a "
                          "`reruns` entry instead of being overwritten")
     ap.add_argument("--reason", default="", help="why (required with --rerun)")
+    ap.add_argument("--parallel", type=int, default=6,
+                    help="concurrent sessions (D39; default 6). 1 = sequential")
     args = ap.parse_args()
     if args.rerun and not (args.only and args.reason):
         sys.exit("--rerun requires --only and --reason")
@@ -329,7 +356,7 @@ def main():
         print("  " + " ".join(shlex.quote(c) for c in build_command(
             full_prompt(p), args.model, example_dir, "ob-eval %s %s-%d" % (p["id"], v, r))))
         print("\nEnvironment overrides for every run:")
-        print("  PATH=%s:$PATH  VIRTUAL_ENV=%s/.venv" % (VENV_BIN, ROOT))
+        print("  PATH=%s:$PATH  VIRTUAL_ENV=%s" % (VENV_BIN, EVAL_VENV))
         print("  METAFLOW_USER=evaluser  PIP_NO_INDEX=1  KILO_DISABLE_SKILL_SHELL=1")
         print("  XDG_CONFIG_HOME=%s   (empty: global kilo config not loaded)" % xdg_dir)
         print("  KILO_CONFIG_CONTENT=%s" % json.dumps(EVAL_PERMISSIONS))
@@ -392,19 +419,28 @@ def main():
             "prompts_run": [p["id"] for p in prompts], "held_out": held_out,
             "held_out_included": args.include_held_out,
             "variants": variants, "reps": args.reps, "timeout_s": args.timeout,
+            "parallel": args.parallel,
+            "per_session_permissions": "EVAL_PERMISSIONS + sibling-run deny (session_permissions, D39)",
             "started_at": datetime.datetime.now().isoformat(timespec="seconds"),
         }
         with open(manifest_path, "w") as f:
             json.dump(manifest, f, indent=2)
-    for p, v, r in plan:
+    print_lock = threading.Lock()
+
+    def log(msg):
+        with print_lock:
+            print(msg, flush=True)
+
+    def one(job):
+        p, v, r = job
         run_dir = os.path.join(round_dir, p["id"], "%s-%d" % (v, r))
         if os.path.exists(run_dir):
-            print("skip (exists): %s" % run_dir)
-            continue
+            log("skip (exists): %s" % run_dir)
+            return
         prepare(run_dir, p, v, args.skill, fixtures_dir, skill_dir)
         if args.prepare_only:
-            print("prepared: %s" % run_dir)
-            continue
+            log("prepared: %s" % run_dir)
+            return
         title = "ob-eval %s %s %s-%d" % (args.round, p["id"], v, r)
         cmd = build_command(full_prompt(p), args.model, run_dir, title)
         eval_dir = os.path.join(round_dir, "_eval", p["id"], "%s-%d" % (v, r))
@@ -414,7 +450,7 @@ def main():
         with open(transcript, "w", encoding="utf-8") as out, \
                 open(os.path.join(eval_dir, "stderr.log"), "w") as err:
             try:
-                rc = subprocess.run(cmd, cwd=run_dir, env=run_env(xdg_dir), stdout=out,
+                rc = subprocess.run(cmd, cwd=run_dir, env=run_env(xdg_dir, run_dir), stdout=out,
                                     stderr=err, timeout=args.timeout).returncode
             except subprocess.TimeoutExpired:
                 rc = "timeout"
@@ -430,8 +466,14 @@ def main():
         meta["cost_usd"], meta["tokens"] = session_usage(transcript)
         with open(os.path.join(eval_dir, "meta.json"), "w") as f:
             json.dump(meta, f, indent=2)
-        print("%-22s %-8s rep%d exit=%s %5.0fs $%.3f triggered=%s"
-              % (p["id"], v, r, rc, meta["seconds"], meta["cost_usd"], meta["triggered"]))
+        log("%-22s %-8s rep%d exit=%s %5.0fs $%.3f triggered=%s"
+            % (p["id"], v, r, rc, meta["seconds"], meta["cost_usd"], meta["triggered"]))
+
+    # Parallel launch (D39). Each session has its own run dir, Metaflow datastore and
+    # transcript; the order of `plan` is interleaved so skill/baseline of a prompt overlap.
+    with concurrent.futures.ThreadPoolExecutor(max(1, args.parallel)) as ex:
+        for fut in [ex.submit(one, job) for job in plan]:
+            fut.result()
 
     if args.execute:
         with open(manifest_path) as f:

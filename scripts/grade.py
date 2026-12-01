@@ -406,6 +406,14 @@ def render(manifest, grades, judge_model, judge_cost, args, review_path):
         ("Harness", "%s (`%s`)" % (manifest["harness"], manifest["kilo_bin"])),
         ("Agent model", "`%s`" % manifest["model"]),
         ("Judge model", "`%s`" % judge_model),
+        ("Graded with", "`%s` + `%s` (round ran with `%s`)" % (
+            manifest.get("_graded_with"), manifest.get("_rubric_file"),
+            manifest.get("prompts_file", "prompts.yaml"))),
+        ("Judge verdict reuse", "none (all judged fresh)" if not manifest.get("_reuse") else
+         "from `%s` for items with identical text in `%s` (%s); judged fresh: %s" % (
+             manifest["_reuse"]["from"], manifest["_reuse"]["rubric"],
+             ", ".join(manifest["_reuse"]["identical_items"]),
+             ", ".join(manifest["_reuse"]["changed_items"]) or "none")),
         ("Account", manifest["account"]),
         ("Prompts run (%d)" % len(manifest["prompts_run"]), ", ".join(manifest["prompts_run"])),
         ("Held out (%s)" % ("INCLUDED" if manifest["held_out_included"] else "excluded"),
@@ -579,12 +587,24 @@ def main():
     ap.add_argument("--report-only", action="store_true")
     ap.add_argument("--validate", action="store_true",
                     help="check that golden solutions pass and trap solutions fail")
-    ap.add_argument("--prompts", default="prompts.yaml", help="prompt file (for --validate)")
+    ap.add_argument("--prompts", default=None,
+                    help="prompt file in evals/<skill>/. With --validate: the set to validate "
+                         "(default prompts.yaml). With --round: grade the round under this set "
+                         "instead of the one recorded in its manifest (e.g. prompts-v2.1.yaml)")
+    ap.add_argument("--tag", default=None,
+                    help="write results as <round>.<tag>.md / .grades.json (keeps the canonical "
+                         "files untouched)")
+    ap.add_argument("--reuse-judge", metavar="GRADES_JSON", default=None,
+                    help="reuse rubric verdicts from this grades file for every item whose rubric "
+                         "text is identical in --reuse-rubric; only changed/new items are judged")
+    ap.add_argument("--reuse-rubric", default=None,
+                    help="rubric file the --reuse-judge verdicts were produced with")
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()
 
     evals_dir = os.path.join(ROOT, "evals", args.skill)
     if args.validate:
+        args.prompts = args.prompts or "prompts.yaml"
         validate(args, evals_dir)
         return
     if not args.round:
@@ -592,17 +612,34 @@ def main():
     round_dir = os.path.join(args.eval_root, args.round)
     results_dir = os.path.join(evals_dir, "results")
     os.makedirs(results_dir, exist_ok=True)
-    grades_path = os.path.join(results_dir, "%s.grades.json" % args.round)
+    stem = args.round + ("." + args.tag if args.tag else "")
+    grades_path = os.path.join(results_dir, "%s.grades.json" % stem)
     review_path = os.path.join(results_dir, "%s-review.yaml" % args.round)
     with open(os.path.join(round_dir, "_eval", "round.json")) as f:
         manifest = json.load(f)
     # The round's own prompt file (round 1 predates the field: prompts.yaml).
-    prompts_file = manifest.get("prompts_file", "prompts.yaml")
+    prompts_file = args.prompts or manifest.get("prompts_file", "prompts.yaml")
+    manifest["_graded_with"] = prompts_file
     with open(os.path.join(evals_dir, prompts_file)) as f:
         spec = yaml.safe_load(f)
     prompts = {p["id"]: p for p in spec["prompts"]}
     fixtures = os.path.join(evals_dir, spec.get("fixtures_dir", "fixtures"))
-    rubric = parse_rubric(os.path.join(evals_dir, spec.get("rubric_file", "rubric.md")))
+    rubric_file = spec.get("rubric_file", "rubric.md")
+    rubric = parse_rubric(os.path.join(evals_dir, rubric_file))
+    manifest["_rubric_file"] = rubric_file
+    reuse = {}
+    if args.reuse_judge:
+        with open(args.reuse_judge) as f:
+            prior = json.load(f)
+        prior_rubric = parse_rubric(os.path.join(evals_dir, args.reuse_rubric or rubric_file))
+        same = {k for k in rubric if prior_rubric.get(k) == rubric[k]}
+        for g in prior["grades"]:
+            reuse[(g["prompt"], g["variant"], g["rep"])] = {
+                k: dict(v, reused=True) for k, v in g["rubric"].items() if k in same}
+        manifest["_reuse"] = {"from": os.path.relpath(args.reuse_judge, ROOT),
+                              "rubric": args.reuse_rubric or rubric_file,
+                              "identical_items": sorted(same),
+                              "changed_items": sorted(set(rubric) - same)}
     superseded = []  # sessions replaced by eval-bug reruns: still real spend
     for rr in manifest.get("reruns", []):
         for run in rr["runs"]:
@@ -651,10 +688,18 @@ def main():
         if not args.no_judge:
             def job(g):
                 p = prompts[g["prompt"]]
+                kept = reuse.get((g["prompt"], g["variant"], g["rep"]), {})
+                todo = [i for i in p.get("rubric", []) if i not in kept]
+                if not todo:
+                    return g, (dict(kept), 0.0)
+                p = dict(p, rubric=todo)
                 ev = os.path.join(round_dir, "_eval", g["prompt"], "%s-%d" % (g["variant"], g["rep"]),
                                   "events.jsonl")
-                return g, judge(p, os.path.join(round_dir, g["prompt"], "%s-%d" % (g["variant"], g["rep"])),
-                                ev, rubric, fixtures, args.judge_model)
+                fresh, cost = judge(p, os.path.join(round_dir, g["prompt"], "%s-%d" % (g["variant"], g["rep"])),
+                                    ev, rubric, fixtures, args.judge_model)
+                merged = dict(kept)
+                merged.update(fresh)
+                return g, ({i: merged[i] for i in prompts[g["prompt"]]["rubric"] if i in merged}, cost)
             with concurrent.futures.ThreadPoolExecutor(args.workers) as ex:
                 for g, (verdicts, cost) in ex.map(job, [g for g in grades if prompts[g["prompt"]].get("rubric")]):
                     g["rubric"], g["judge_cost"] = verdicts, cost
@@ -662,6 +707,8 @@ def main():
                                                    " ".join("%s=%s" % (k, v["verdict"]) for k, v in verdicts.items())))
         # judge_cost = cumulative judge SPEND for the round (re-grades add to it).
         judge_cost = sum(g.get("judge_cost", 0) for g in grades)
+        if args.reuse_judge and not args.tag:
+            judge_cost += prior.get("judge_cost", 0)  # canonical record keeps prior judge spend
         if args.only and os.path.exists(grades_path):
             # Partial re-grade (e.g. after an eval-bug rerun): merge into existing grades.
             with open(grades_path) as f:
@@ -690,7 +737,7 @@ def main():
         json.dump(saved, f, indent=2)
     apply_review(grades, load_review(review_path))
     report = render(manifest, grades, judge_model, judge_cost, args, review_path)
-    out = os.path.join(results_dir, "%s.md" % args.round)
+    out = os.path.join(results_dir, "%s.md" % stem)
     with open(out, "w") as f:
         f.write(report)
     print("\nwrote %s" % out)

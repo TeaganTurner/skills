@@ -1,4 +1,8 @@
-# v2 review proposals (both v2 rounds), PENDING USER DECISION
+# v2 review proposals (both v2 rounds)
+
+**Status 2026-12-01 (decisions.md D38):** the user chose NOT to override verdicts. P1 (R07)
+and D34 are handled by `rubric-v2.1.md` + `prompts-v2.1.yaml` and a full re-grade; raw and
+corrected numbers are in `2026-11-30-v2-raw-vs-v2.1.md`. P2 confirmations remain pending.
 
 Nothing in this file is applied yet. Confirmed items move into `<round>-review.yaml`, and
 rubric changes need a dated decisions.md entry plus a re-grade (Eval rule 2).

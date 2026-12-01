@@ -104,6 +104,15 @@ Each change to these rules is logged in `research/metaflow-flows/decisions.md`.
    `claude-sonnet-5.5` and `claude-haiku-5.5`, one round per model. Before a set is
    frozen, every prompt in it must pass `grade.py --validate`: the golden solution passes
    and the trap solution fails.
+7. **Leakage audit after every round.** Run `scripts/audit_leakage.py`, and include the
+   per-variant counts in the round's results. Any completed sensitive-path access, or any
+   baseline exposure to skill content, invalidates the affected sessions (eval bug, re-run).
+8. **Parallel launch.** Rounds run with `run_evals.py --parallel N` (default 6), with
+   per-session sibling isolation (decisions.md D39).
+9. **Corrections are versioned, never overrides.** When a frozen check or rubric item is
+   wrong, add a new versioned file (for example `rubric-v2.1.md`) that documents why. Re-grade
+   every affected session under both versions, and report raw and corrected numbers side by
+   side.
 
 ## Tasks
 

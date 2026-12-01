@@ -488,6 +488,9 @@ and who decided.
   - After the fix, all 6 pass 9/9 automated items.
   - `--validate` still shows golden 9/9 and trap 2/9.
 - **Who:** Agent, under Eval rule 2. **Flagged for user review.**
+- **Superseded 2026-12-01 by D38:** the user declined in-place corrections. The edit to
+  `prompts-v2.yaml` was reverted (the file is byte-identical to frozen commit `80c2990` again),
+  and the `field()` check now lives in `prompts-v2.1.yaml`.
 
 ### D35 · 2026-11-30 · Trigger detection broadened (eval bug in the detector)
 - **Decision:** the skill counts as triggered if the session calls the `skill` tool for
@@ -502,7 +505,7 @@ and who decided.
   reference file and the agent says "The skill confirms the design: … `parser=yaml_parser`".
   Recomputing round 1 and v2-sonnet with the new detector changed **no** values: 0 flips,
   and no negative prompt became triggered.
-- **Who:** Agent. **Flagged for user review.**
+- **Who:** Agent (proposal). **Accepted by the user 2026-12-01.**
 - **Follow-up (2026-11-30):** `grade.py` saved `grades.json` *before* recomputing triggers,
   so the JSON kept launcher values while the `.md` report used recomputed ones. This is
   fixed; both files now agree. Final recount for v2-haiku: 7 of 18 skill sessions
@@ -514,3 +517,130 @@ and who decided.
   R07-on-foreach issue is written up in `results/2026-11-30-v2-review-proposals.md`. It
   **wasn't applied**, because the rubric is frozen and the user decides.
 - **Who:** User (launch). Agent (review proposals).
+
+### D37 · 2026-12-01 · Repo integrity check and leakage audit (no new runs)
+- **Repo check:**
+  - **`sources/` is missing** from the working tree. It's gitignored and was never committed,
+    so it can only be restored by re-cloning (metaflow was at `2551e21`). Because of that,
+    `.venv` (an editable install of `sources/metaflow`) no longer imports metaflow.
+  - **`flows/` and `test/metaflow-flows/{references,examples}`** are empty, untracked
+    directories. They come from a separate, manually started Kilo app session
+    (`ses_dd13e44c5ffe…`, "Create new Metaflow workflow", started 15:19). It was prompted with
+    a copy of the skill at `test/metaflow-flows/SKILL.md`, wrote `flows/lr_sweep_flow.py`
+    plus its test, and built a venv in `$TMPDIR/kilo/mfenv`. Its only `rm` was
+    `rm -rf .metaflow __pycache__ .pytest_cache` inside `flows/`.
+  - **Timing.** The test/flows files were removed and `sources/` deleted between about
+    15:25 and 15:32 local time, after every eval session had ended (last at 14:49). No eval
+    transcript mentions the repo, and no tool call in that manual session deletes
+    `sources/`. The cause isn't determined; a `~/code/.DS_Store` change at 15:34 suggests
+    Finder.
+  - **Left untouched for the user to decide.** The eval tooling doesn't need `sources/` (the
+    sandbox venv uses PyPI metaflow), so scripts now run with the sandbox Python.
+  - **Everything else is committed:** skill, research, evals (v1, v2, fixtures, results) and
+    scripts. `.kilo/plans/` is untracked on purpose. `PROCESS.md` is referenced in the README
+    but not written yet (Phase 5).
+- **Leakage audit** (`scripts/audit_leakage.py` → `results/2026-11-30-leakage-audit.{md,json}`):
+  - Read-only. Covers all 118 sessions: round 1 (including superseded eval-bug sessions),
+    v2-sonnet, v2-haiku and the smoke test.
+  - Paths are extracted from every tool call:
+    - built-in tools: `filePath` / `path` / `pattern`
+    - bash: absolute paths, `~` / `$HOME`, and `../` paths resolved with `cd` tracking
+  - **Sensitive paths:** **0 completed** tool calls touched the repo (including `sources/`,
+    `.venv`, `.kilo`), `~/code`, `~/.config/kilo`, Kilo data, `~/.kilo(code)`, `~/.claude`,
+    `~/.agents` or `~/.ssh`. **2 denied:** in round 1, the baseline `card-report` session tried
+    `cat .../ob-skills/sources/metaflow/...` and was blocked.
+  - **Built-in file tools:** **0 completed** calls outside the run dir; 2 denied (round-1
+    baseline `glob` in `/Library/Frameworks`). They're restricted by
+    `external_directory: deny` in the per-session config (`KILO_CONFIG_CONTENT`). Kilo
+    reports the denial as `{"permission":"external_directory","action":"deny"}`.
+    Default `glob`/`grep`/`list` paths are the project (run) dir.
+  - **Bash outside the run dir that completed:** reads of the installed metaflow source in the
+    sandbox venv's site-packages (v2-sonnet: 16 baseline, 2 skill), `/tmp` scratch files,
+    and one `ls ~/.metaflow` (nonexistent). The rest are false positives from text in heredocs.
+    **Finding:** bash commands on `$TMPDIR` paths (`/private/var/folders/...`) completed,
+    while `/tmp` paths were denied by `external_directory`. So `external_directory` doesn't
+    confine bash within the sandbox, and a session *could* have read a sibling run dir.
+  - **Skill exposure to baselines:** across all 59 baseline transcripts, 0 tool inputs or
+    outputs reference `.kilo/skills`, `metaflow-flows`, `SKILL.md` or a `skill-N` run dir,
+    and 0 `skill`-tool calls were made.
+  - **Repo path in tool output:** round 1 only, in 4 sessions (3 baseline, 1 skill). Round 1's
+    Python env was the repo's editable install, so tracebacks showed
+    `/Users/.../ob-skills/sources/...`. No content beyond the path was exposed. v2: 0
+    sessions, because of the sandbox venv (D33).
+- **Global skill folders during baselines:** none exist (`~/.config/kilo/skills`, `~/.kilo`,
+  `~/.kilocode`, `~/.claude/skills`, `~/.agents` are all absent). The isolated
+  `XDG_CONFIG_HOME` dirs contain only Kilo bookkeeping (`kilo/.gitignore`, a migration marker).
+  No `.kilo`/`.kilocode`/`.claude`/`.agents`/`.opencode` dir exists in any ancestor of
+  either run root. `kilo debug skill` with the eval env finds only the built-in `kilo-config`
+  in baseline dirs, and `metaflow-flows` only inside each skill run's own `.kilo/skills`. The
+  manual session's `test/metaflow-flows` copy existed 15:13–15:25, inside the repo (no run dir
+  is under it) and after all eval sessions had ended.
+- **Limits of the audit:** paths built dynamically in Python (string concatenation,
+  `os.listdir` walks) aren't visible in tool-call text. The skill-exposure scan of tool
+  *outputs* covers the case where such access returned skill content.
+- **Who:** User (audit request). Agent (execution).
+
+### D38 · 2026-12-01 · Grading: accept D35; D34 and R07 corrected via rubric-v2.1, not by overriding verdicts
+- **Decision:**
+  - D35 (broadened trigger detection) is accepted.
+  - For D34 and R07, no verdict is overridden. The frozen v2 files stay as the **raw** grading.
+    `prompts-v2.yaml` was restored byte-for-byte to `80c2990`, undoing D34's in-place edit.
+  - **New corrected set:** `rubric-v2.1.md` documents both corrections, and rewrites R07 to
+    allow the pass-through step and enclosing foreach join that Metaflow requires.
+    `prompts-v2.1.yaml` is v2 with D34's `field()` check and `rubric_file: rubric-v2.1.md`.
+  - **Re-grade.** Every v2 session, both variants and both models, was re-graded twice:
+    - **raw:** canonical `results/<round>.{md,grades.json}`
+    - **corrected:** `results/<round>.v2.1.{md,grades.json}`
+
+    Side by side: `results/2026-11-30-v2-raw-vs-v2.1.md`.
+- **Method:**
+  - Automated checks were re-executed for every session.
+  - Judge verdicts were reused (`grade.py --reuse-judge`) only for rubric items whose text is
+    byte-identical between the two rubrics. The judge was asked again only for R07, the one
+    changed item, so the difference between the two gradings is exactly the correction and
+    not judge noise.
+  - Verification: the raw re-grade reproduces every recorded judge verdict (0 changes).
+    v2.1 differs only in R07 (1 Sonnet and 4 Haiku sessions FAIL→PASS) and in D34's automated
+    items (6 Sonnet `config-anywhere` sessions). New judge spend: $0.49.
+- **Results (combined automated + rubric):**
+
+  | Round | Variant | raw (v2) | corrected (v2.1) |
+  | --- | --- | --- | --- |
+  | v2-sonnet | skill | 98/111 (88%) | 109/111 (98%) |
+  | v2-sonnet | baseline | 88/111 (79%) | 110/111 (99%) |
+  | v2-haiku | skill | 108/111 (97%) | 109/111 (98%) |
+  | v2-haiku | baseline | 102/111 (92%) | 105/111 (95%) |
+
+  The raw Sonnet win for the skill (88% vs 79%) comes entirely from the D34 check defect,
+  which hit the baseline harder (all 3 baseline sessions bundled the values into `project`).
+  Corrected, Sonnet is a tie, with the baseline one item ahead. The Haiku advantage holds
+  under both gradings.
+- **Options considered:** override verdicts in the review file (declined by the user);
+  re-judge everything under v2.1 (rejected because judge noise on unchanged items would
+  blur the correction).
+- **Who:** User (approach). Agent (implementation).
+
+### D39 · 2026-12-01 · Next runs launch in parallel, with per-session sibling isolation
+- **Decision:**
+  - `run_evals.py --parallel N` (default 6) runs sessions concurrently with a thread pool.
+    Each session has its own run dir, Metaflow datastore and transcript.
+  - Every session also gets its own permission config (`session_permissions`): the shared
+    deny-list, plus a deny for every path under both eval roots (`/var` and `/private/var`),
+    then a re-allow for its own run dir (last match wins).
+- **Why:**
+  - The user asked for parallel runs.
+  - D37 showed `external_directory` doesn't confine bash within `$TMPDIR`. With concurrent
+    sessions, a baseline could otherwise reach a live sibling skill run's `.kilo/skills`.
+  - Relative escapes (`../../x`) aren't caught by string patterns, so
+    `scripts/audit_leakage.py` runs after every round as the detection layer (plan.md Eval
+    rule 7).
+- **Evidence:**
+  - Parallel `--prepare-only` of all 36 v2 run dirs took 10s, with all fixtures and setup
+    correct.
+  - `kilo debug config` in a prepared baseline dir shows the expected rule order: `*` allow,
+    then the shared denies, then both eval roots denied, then the own run dir allowed.
+  - No sessions were launched.
+- **Risks:** concurrent Kilo processes share `~/.local/share/kilo` (session DB). This is
+  untested at N=6. If sessions fail for harness reasons, those are eval bugs, re-run
+  sequentially.
+- **Who:** User (parallel). Agent (isolation design).

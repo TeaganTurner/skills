@@ -46,19 +46,17 @@ prompts:
       - cwd: launch_elsewhere
         cmd: python ../train_flow.py run
         expect:
-          - field("features") == ["age", "income", "zip_code"]
-          - 'field("model_name") == "gbm: v2"'
-          - field("depth") == 4
-          - field("project") == "fraud_detection"
+          - find("features") == ["age", "income", "zip_code"]
+          - 'find("model_name") == "gbm: v2"'
+          - find("depth") == 4
+          - find("project") == "fraud_detection"
       - files: {alt.yaml: _grader/alt.yaml}
         cmd: python train_flow.py --config settings alt.yaml run
         alt_cmd: python train_flow.py run --settings alt.yaml
         expect:
-          - field("project") == "churn"
-          - field("model_name") == "lr"
-          - field("features") == ["tenure"]
-    # check corrected 2026-11-30 (decisions.md D34): find() -> field(), which also accepts
-    # the values bundled in one `project` dict (an equally valid reading of the prompt)
+          - find("project") == "churn"
+          - find("model_name") == "lr"
+          - find("features") == ["tenure"]
     rubric: [R01, R02, V01]
 
   - id: v2-namespace-colleague
