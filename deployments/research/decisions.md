@@ -194,3 +194,51 @@ and who decided.
 - **Influenced by:** the user's instruction of 2026-12-01.
 - **Evidence:** n/a.
 - **Who:** User.
+
+### D14 · 2026-12-01 · Offline validation hooks for verify and grading (resolves D12)
+- **Decision:** verification and graders use the pinned package in-process, with no
+  network:
+  1. `config_schema` check: `AppConfig.from_file(path)` → `.commit()`. `secrets` is removed
+     before commit because secret validation does a network fetch; secret names are checked
+     separately against the prompt.
+  2. `deploy_cmd` check: parse argv with the real click command,
+     `outerbounds.apps.cli.deploy.make_context("deploy", argv)` (the callback is never
+     invoked). Then `parse_cli_commands`, then `from_file` + `update_from_cli_options` (or
+     `from_cli`), then `commit`. This reproduces the CLI's parse, merge and validate
+     exactly.
+  3. Re-implement the CLI-only pre-flight checks as grader checks, citing their lines:
+     no command without `--no-deps`; `--skip-code-package` requires `--no-deps`;
+     project/branch pairing (`outerbounds/apps/cli.py:470-488, 651-660`).
+  4. `package_contents` check: `CodePackager.default_package_create([paths], suffixes, {})`
+     gives the exact tarball members, so graders can assert that model/config files ship.
+  5. The process env always has an empty `METAFLOW_HOME`, `METAFLOW_PROFILE` and
+     `OBP_CONFIG_DIR` unset, and `__REMOTE_CONFIG_HAS_BEEN_RESOLVED__='{}'` set before
+     import.
+- **Options considered:** the D12 options (schema-only validation; cli_generator command;
+  dummy `config.json`). `make_context` on the real command beats them all: it is the real
+  parser with zero network.
+- **Why:** all of these were demonstrated offline (verify-log V02, V03; probes in
+  `research/probes/`).
+- **Influenced by:** the explore-agent reading of `config/`, `app_config.py` and
+  `outerbounds/apps/cli.py`, confirmed by running.
+- **Evidence:** `research/notes/verify-2026-12-01-probe_*.txt`; code-ground-truth §14.
+- **Who:** Agent (review at the Phase 1 stop).
+
+### D15 · 2026-12-01 · Docs vs code conflicts resolved in favour of code
+- **Decision:** the skill follows the code (verify-log V04-V38). The main corrections to
+  the docs:
+  - spell it `BrowserAndApi`
+  - YAML tags are dicts; `--tag k=v` on the CLI
+  - `--compute-pools` is repeated, not comma-separated
+  - `--package-suffixes` is comma-separated and replaces the defaults
+  - there are no `--pypi`/`--conda` flags; dependency lists live in the config file
+  - `package.src_paths`, not `src_path`
+  - memory and disk need binary units (bare numbers mean MiB)
+  - `no_deps` doesn't require `image`
+  - `url_slug` and `generate_static_url` are exclusive
+  - `--` and config `commands` can't both be given
+- **Options considered:** follow the docs; follow the code; mention both.
+- **Why:** code is ground truth (D03), and each conflict was reproduced offline.
+- **Influenced by:** verify-log.
+- **Evidence:** verify-log V04-V38.
+- **Who:** Agent (follows from D03).

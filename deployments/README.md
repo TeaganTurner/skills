@@ -10,7 +10,7 @@ not cover Metaflow flow deployment to schedulers (see `plan.md`, Terminology).
 
 ## Status
 
-Phase 1 (Gather). The plan is approved (D13). No skill content, examples or
+Phase 1 (Gather) done, awaiting inventory review: see `research/task-inventory.md`. No skill content, examples or
 evals exist yet.
 
 ## Where to start

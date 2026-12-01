@@ -1,0 +1,8 @@
+default:             ['app.py', 'config.yaml', 'requirements.txt', 'sub/util.py']
+suffixes .sql,.txt:  ['query.sql', 'requirements.txt']
+suffixes .py,.sh,.yaml (tutorial-5): ['app.py', 'config.yaml', 'start.sh', 'sub/util.py']
+src_path '.'      -> ['apppy', 'configyaml', 'requirementstxt', 'sub/utilpy']
+src_path './'     -> ['app.py', 'config.yaml', 'requirements.txt', 'sub/util.py']
+src_path '<abs>'  -> ['app.py', 'config.yaml', 'requirements.txt', 'sub/util.py']
+bake_deployment_image pin merge: path="python" ) pinned_conda_libs = get_pinned_conda_libs(python_version, DEFAULT_DATASTORE) if len(conda_packages) > 0: conda_packages.update(pinned_conda_libs) else: pypi_packages.u
+env marshalled: [{'name': 'DEBUG', 'value': 'True'}, {'name': 'N', 'value': '5'}, {'name': 'NONE', 'value': 'None'}, {'name': 'OBJ', 'value': '{"a": 1}'}, {'name': 'S', 'value': 'true'}]

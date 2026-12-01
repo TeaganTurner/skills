@@ -1,0 +1,14 @@
+== parse_cli_commands (argv after --) ==
+  'python main.py --arg1 "value with space"'       -> ["python main.py --arg1 'value with space'"]
+  '"python a.py && python b.py"'                   -> ["'python a.py && python b.py'"]
+  'bash -c "python a.py && python b.py"'           -> ["bash -c 'python a.py && python b.py'"]
+  'streamlit run app.py --server.port 8501'        -> ['streamlit run app.py --server.port 8501']
+== deploy without -- : option swallowing ==
+  '--name a --port 8000 python app.py --port 9000': port=9000 command=('python', 'app.py')
+  '--name a --port 8000 streamlit run app.py --server.port 8501': NoSuchOption: No such option: --server.port
+== code packager defaults ==
+  DEFAULT_FILE_SUFFIXES = ['.css', '.html', '.js', '.json', '.jsx', '.md', '.py', '.rst', '.ts', '.tsx', '.txt', '.yaml', '.yml']
+  CodePackager methods: ['_add_tar_file', 'default_package_create', 'directory_walker', 'get_content_addressed_store', 'get_download_cmd', 'get_package_commands', 'load', 'package_directory', 'store']
+  has directory_walker (root, exclude_hidden=True, suffixes=None, normalized_rel_path=False) -> List[Tuple[str, str]]
+== env stringification (capsule) ==
+  first ref at char 17016
