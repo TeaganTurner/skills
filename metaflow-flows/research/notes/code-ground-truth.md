@@ -1,7 +1,7 @@
 # Code and tests ground truth (raw research)
 
-Source: research agent pass over `sources/metaflow` @ `2551e21` (2.19.41), 2026-11-30, plus
-direct checks marked "(verified)". Paths are relative to `sources/metaflow/`.
+Source: research agent pass over `metaflow-flows/sources/metaflow` @ `2551e21` (2.19.41), 2026-11-30, plus
+direct checks marked "(verified)". Paths are relative to `metaflow-flows/sources/metaflow/`.
 **Code wins over docs.**
 
 ## Headline corrections to old training data

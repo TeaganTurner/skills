@@ -56,7 +56,7 @@ Results: `metaflow-flows/evals/results/`. Start with
 
 ## Known limitations
 
-See the README "Known limitations" section.
+See "Known limitations" in `metaflow-flows/README.md`.
 - `description` not tuned for triggering
 - `@user_step_decorator` guidance is reference-only
 - agents sometimes document a nonexistent `--<config-name>` flag
@@ -69,7 +69,7 @@ See the README "Known limitations" section.
 ## Review guide
 
 1. `skills/metaflow-flows/SKILL.md`, especially the `description` and the hard rules.
-2. `README.md` (results and limitations) and `PROCESS.md`.
+2. `metaflow-flows/README.md` (status, results, limitations, how to rerun), the root `README.md` (repo overview) and `PROCESS.md` (general checklist; skill specifics in `metaflow-flows/plan.md`).
 3. `metaflow-flows/research/decisions.md`. Entries marked "Agent" were the agent's own calls.
 4. Optional: `metaflow-flows/evals/rubric*.md`, `prompts*.yaml`, and the results files.
 

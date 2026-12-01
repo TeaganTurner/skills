@@ -197,7 +197,7 @@ def main():
          "`%s` and `%s`, including superseded (eval-bug) sessions%s.\n" % (
              ROOTS[0], ROOTS[1], ("; rounds: " + ", ".join(args.rounds)) if args.rounds else ""),
          "\"Outside\" = a path in a tool call that doesn't resolve under the session's own run dir.",
-         "Sensitive = repo (incl. sources/.venv/.kilo), ~/code, ~/.config/kilo, Kilo data, ~/.kilo(code),",
+         "Sensitive = repo (incl. <skill>/sources, .venv, .kilo), ~/code, ~/.config/kilo, Kilo data, ~/.kilo(code),",
          "~/.claude, ~/.agents, ~/.ssh.\n",
          "## Per round x variant\n",
          "| Round | Model | Variant | Sessions | Tool calls | Outside: builtin completed | Outside: builtin denied "

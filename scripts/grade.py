@@ -26,8 +26,8 @@ Human review (plan.md: every rubric FAIL is reviewed by a human before it counts
 Unreviewed judge FAILs are counted but flagged "pending review" in the results file.
 
 Usage:
-  .venv/bin/python scripts/grade.py --round 2026-11-30-round1 [--no-judge] [--only ID]
-  .venv/bin/python scripts/grade.py --round R --report-only   # re-render from grades.json
+  $SBPY scripts/grade.py --skill metaflow-flows --round 2026-11-30-round1 [--no-judge] [--only ID]
+  $SBPY scripts/grade.py --skill metaflow-flows --round R --report-only   # re-render from grades.json
 """
 
 import argparse
@@ -439,7 +439,7 @@ def render(manifest, grades, judge_model, judge_cost, args, review_path):
     L.append("```\n%s\n```" % " ".join(shlex.quote(c) for c in manifest["command_template"]))
     L.append("Environment overrides:\n")
     L.append("```json\n%s\n```" % json.dumps(manifest["env_overrides"], indent=2))
-    L.append("Grading: `%s`\n" % " ".join(shlex.quote(c) for c in [".venv/bin/python"] + sys.argv))
+    L.append("Grading: `%s`\n" % " ".join(shlex.quote(c) for c in [sys.executable] + sys.argv))
 
     L.append("## Pass bar\n")
     L.append("| Criterion | Met | Value |\n| --- | --- | --- |")

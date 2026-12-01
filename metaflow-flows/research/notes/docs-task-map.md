@@ -1,7 +1,7 @@
 # Docs and tutorials → user tasks (raw research)
 
-Source: research agent pass over `sources/metaflow-docs/docs` (paths relative to
-`sources/metaflow-docs/`) and `sources/metaflow/metaflow/tutorials` (00-08), 2026-11-30.
+Source: research agent pass over `metaflow-flows/sources/metaflow-docs/docs` (paths relative to
+`metaflow-flows/sources/metaflow-docs/`) and `metaflow-flows/sources/metaflow/metaflow/tutorials` (00-08), 2026-11-30.
 Tutorial notebooks (`.ipynb`) weren't opened. Tutorials 06-08 are described from their READMEs.
 Not yet cross-checked against the code; see `code-ground-truth.md` (code wins).
 

@@ -917,3 +917,60 @@ and who decided.
 - **Not changed:** the skill content (the committed tree hash `e46d1197b868` is unchanged).
 - **Left for the user:** the untracked, empty `test/` dir (from the manual session, D37).
 - **Who:** User (layout, scope). Agent (implementation, `.DS_Store` fix, validation).
+
+### D50 · 2026-12-01 · Per-skill sources and venv, per-skill README, general PROCESS.md
+- **Decision:** each top-level folder is independent, so the repo can hold several skills
+  (next: deployments).
+  - **Sources:** `sources/` → `metaflow-flows/sources/`, with a plain `mv` because it's
+    untracked. The clones are unchanged: metaflow @ `2551e21`, metaflow-docs @ `1d02321`.
+    The next skill gets its own `<skill>/sources/`.
+  - **Venv:** the root `.venv` was an editable install of `sources/metaflow`, which broke when
+    sources moved. It was rebuilt as `metaflow-flows/.venv` (uv, editable
+    `metaflow-flows/sources/metaflow` + pytest, metaflow 2.19.41) and the root `.venv`
+    removed. It belongs to this skill.
+  - **`.gitignore`:** `/sources/*/` became `/*/sources/` (every skill's sources), and `/.venv/`
+    became `.venv/`.
+  - **`metaflow-flows/README.md` (new):** what's in the folder, where to start, status,
+    coverage, results, known limitations, and how to rerun (clone, venv, verify, sandbox,
+    validate, launch, grade, audit). The skill-specific sections moved here verbatim from the
+    root README, with links made relative to the folder.
+  - **Root `README.md`:** now a repo overview: the skills table with purposes (deployments
+    listed as planned), install, folder layout and its independence contract, shared
+    tooling, and how to build a new skill.
+  - **`PROCESS.md`:** now skill-neutral. It gained a "Folder contract" section, and every
+    script reference uses `--skill <skill>`. The metaflow-specific content moved into
+    `metaflow-flows/plan.md` → new **"Process adaptations"** table: sources, ground-truth
+    files, Kilo harness flags and isolation details, models, costs, and all D-number
+    lessons. PROCESS.md says skill-specific differences go in each skill's plan.
+- **Updated paths:**
+  - `metaflow-flows/plan.md`
+  - `research/notes/{code-ground-truth,docs-task-map,environment}.md`
+  - `pr-description.md`, which now points to `metaflow-flows/README.md` for limitations
+  - comments in `run_evals.py` and `audit_leakage.py`, plus the audit report's
+    "Sensitive" header line
+  - `grade.py` usage text, whose "Grading:" line now records the real interpreter
+    (`sys.executable`) instead of a hard-coded `.venv/bin/python`
+
+  Historical records (results, verify logs, earlier decisions, frozen eval files) are
+  unchanged, per D49. `metaflow-flows/README.md` notes the old paths.
+- **Validation** (no agent sessions, no judge calls, $0):
+  - `verify_examples.py --skill metaflow-flows --docs`: 15/15 with the rebuilt
+    `metaflow-flows/.venv` (editable install of the moved clone) and 15/15 with the
+    sandbox PyPI venv.
+  - `--validate`: v2 and v2.1 both show "all checks discriminate".
+  - **Automated checks re-run:** 0 differences against committed grades across 21 sessions
+    and 153 items (refine2-config under v2.1, heldout-sonnet under v1).
+  - **Regenerated reports:**
+    - `compare_grades`, and `skill_load_report` for 3 rounds: byte-identical
+    - `audit_leakage`: JSON identical. The `.md` differs only in the intentionally updated
+      header line.
+  - **Audit categories:** the audit still classifies `metaflow-flows/sources/...` and
+    `metaflow-flows/.venv/...` as sensitive repo paths.
+  - **Launcher:** prepare-only for all 3 variants works.
+  - The skill hash is still `e46d1197b868`.
+  - The tutorial runs from the new sources path. Its empty `.metaflow/` was removed.
+  - A grep of the living docs and scripts finds no remaining reference to the old root
+    `sources/` or the root `.venv`.
+- **Not changed:** the skill, prompts, rubrics, fixtures, results.
+- **Who:** User (layout, README split, general PROCESS.md). Agent (venv relocation, the
+  Process adaptations table, validation).

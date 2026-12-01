@@ -1,8 +1,7 @@
-# Upstream source clones used for research (shared by all skills; re-clone, never commit)
-/sources/*/
-
-# Local Python environment (editable install of sources/metaflow)
-/.venv/
+# Each skill's working folder keeps its own upstream source clones (<skill>/sources/) and
+# verification venv (<skill>/.venv/). Re-clone / rebuild; never commit.
+/*/sources/
+.venv/
 
 # Kilo local data (plans, agent-manager state)
 .kilo/

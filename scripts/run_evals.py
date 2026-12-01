@@ -54,7 +54,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.expanduser("~")
 # Isolated sandbox (decisions.md D33): run dirs AND the Python env the agents use live
 # outside the repo. The sandbox venv has metaflow from PyPI (not the editable
-# sources/metaflow clone), so nothing an agent runs points back into the repo. The name
+# <skill>/sources/metaflow clone), so nothing an agent runs points back into the repo. The name
 # deliberately doesn't contain "ob-skills", which the bash deny-list blocks.
 SANDBOX = os.path.join(tempfile.gettempdir(), "mf-skill-sandbox")
 EVAL_VENV = os.environ.get("EVAL_VENV") or os.path.join(SANDBOX, "venv")

@@ -9,15 +9,15 @@ eval in a fresh session, refine), documented so later Outerbounds skills can reu
 ## Context (verified)
 
 - Repo `ob-skills` contains only LICENSE (BSD-2, Outerbounds), `.gitignore` and `.kilo/`.
-  `sources/*/`, `.venv/` and `.metaflow/` are gitignored.
-- `sources/metaflow` is Metaflow `2.19.41` (Apache-2.0). Knowledge sources:
+  `metaflow-flows/sources/`, `.venv/` and `.metaflow/` are gitignored.
+- `metaflow-flows/sources/metaflow` is Metaflow `2.19.41` (Apache-2.0). Knowledge sources:
   `metaflow/tutorials/00-08`, `test/core/graphs` + `test/core/tests` (supported DAG shapes),
   `test/unit` (configs, mutators, spin, serializers, conditionals), `flowspec.py`,
   `parameters.py`, `user_configs/`, `user_decorators/`, `runner/`, `client/`.
-- `sources/metaflow-docs/docs` covers `metaflow/` (basics incl. conditionals and recursion,
+- `metaflow-flows/sources/metaflow-docs/docs` covers `metaflow/` (basics incl. conditionals and recursion,
   spin, composing-flows, configuring-flows), `scaling/`, `production/`, and `api/`
   (decorator, Client, Runner and Deployer reference). The docs repo has no LICENSE file.
-- `sources/metaflow/AGENTS.md` is contributor PR policy. It doesn't apply because we
+- `metaflow-flows/sources/metaflow/AGENTS.md` is contributor PR policy. It doesn't apply because we
   only read the sources.
 - Tooling: `uv`, `conda`, python3 3.13, and `claude` CLI at `~/.local/bin`. The `kilo` CLI
   isn't on PATH.
@@ -43,7 +43,7 @@ eval in a fresh session, refine), documented so later Outerbounds skills can reu
    scripts/{verify_examples.*, run_evals.*, grade.*}
    PROCESS.md  README.md
    ```
-4. **Verification env**: gitignored `.venv` via `uv venv` + `uv pip install -e sources/metaflow`.
+4. **Verification env**: gitignored `metaflow-flows/.venv` via `uv venv` + `uv pip install -e metaflow-flows/sources/metaflow`.
    Local examples run end to end, with artifacts asserted via the Client API on the local
    metadata/datastore. @pypi/@conda examples run with `--environment=pypi` if micromamba
    is available, and are lint-only (`show`/`check`) otherwise. Remote and deploy snippets
@@ -115,13 +115,31 @@ Each change to these rules is logged in `metaflow-flows/research/decisions.md`.
    every affected session under both versions, and report raw and corrected numbers side by
    side.
 
+## Process adaptations
+
+How this skill applies the repo-wide `PROCESS.md`. Moved here from `PROCESS.md` in D50 so
+the general checklist stays skill-neutral. Decision numbers refer to `research/decisions.md`.
+
+| PROCESS phase | Adaptation for `metaflow-flows` |
+| --- | --- |
+| 0 Setup | **Sources:** `metaflow-flows/sources/metaflow` (Netflix/metaflow @ `2551e21`, 2.19.41) and `metaflow-flows/sources/metaflow-docs` (@ `1d02321`). **Venv:** `metaflow-flows/.venv`, an editable install of that clone plus pytest. |
+| 1 Gather | **Ground truth:** `metaflow/lint.py` and `graph.py` (graph rules, exact linter messages), `test/core/graphs` (supported shapes), `test/unit` (configs, mutators, spin, inheritance). **Issues:** read-only `gh search` on Netflix/metaflow; most Q&A happens on Slack, so counts are a lower bound. |
+| 2 Draft | **`SKILL.md` contents:** a minimal flow, 10 hard rules, a graph-shape table and the "Settings from a config file" section. **Brief only, never executed:** remote compute and production. **Lessons:** put must-do guidance in `SKILL.md` (D42, D47); placeholder names plus a rename note (D44, D45). |
+| 3 Verify | **Examples:** each flow is run with `run` and its expectations are checked through the Client API. **`@pypi`:** really resolved via `--environment=pypi` (micromamba auto-installs). **Doc snippets:** linted with `show`. NBRunner snippets are skipped because they need Jupyter (D14). |
+| 4 Eval design | **Sets:** v1 (`prompts.yaml`) has 15 tasks + 4 negatives + 3 held-out. v2 (`prompts-v2.yaml`) has 6 silent-failure prompts. v2.1 corrects the v2 grading (D38). **Origin of v2:** v1 didn't discriminate on Sonnet (100% vs 98%, D28/D29). **Rubric lesson:** v2's R07 penalized the pass-through step that Metaflow requires (D38). |
+| 5 Harness | **Harness:** Kilo CLI `kilo run --pure --auto --format json`. **Isolation:** empty `XDG_CONFIG_HOME`; permissions via `KILO_CONFIG_CONTENT`; a bash deny-list (D32/D33); `external_directory` allowing both `/var` and `/private/var` spellings with launch at `realpath` (D45); a sibling-run deny (D39). **Skill delivery:** copied to `<run>/.kilo/skills/metaflow-flows/`, checked with `kilo debug skill`. **Sandbox:** `$TMPDIR/mf-skill-sandbox` with a PyPI `metaflow==2.19.41` venv. **Junk:** `.DS_Store` is excluded from the copy and the hash (D49). |
+| 6 Rounds | **Models:** `claude-sonnet-5.5` and `claude-haiku-5.5` (D30), judged by `claude-opus-5.5`. **Account:** the Kilo Gateway account in `--account`. **Concurrency:** sequential (`--parallel 1`) for comparable before/after rounds; parallel for the held-out runs (D39). |
+| 7 Refine | **Refinement 1:** config guidance (D43). **Refinement 2:** rename note (D45). One change per round, compared on Haiku under identical conditions. |
+| 8 Final check | **Held-out:** run once on Haiku and Sonnet (D47); now spent. |
+| Costs | **Per session:** Haiku about $0.008, Sonnet about $0.10–0.25, Opus judge about $0.03. **Per round:** a 90-session Haiku round costs about $3.30 judged. **Total:** about $27. |
+
 ## Tasks
 
 ### Phase 0: Setup
 1. Create the layout dirs and a `README.md` stub covering purpose, install (copy or
    symlink `skills/metaflow-flows` into `~/.claude/skills/` or `.kilo/skills/`), and
    license.
-2. Build `.venv` (uv, editable `sources/metaflow`). Run `python sources/metaflow/metaflow/tutorials/00-helloworld/helloworld.py run`
+2. Build `metaflow-flows/.venv` (uv, editable `metaflow-flows/sources/metaflow`). Run `python metaflow-flows/sources/metaflow/metaflow/tutorials/00-helloworld/helloworld.py run`
    to smoke-test it. Record whether micromamba is available.
 
 ### Phase 1: Gather
@@ -182,5 +200,5 @@ Each change to these rules is logged in `metaflow-flows/research/decisions.md`.
 
 ## Out of scope
 - Deep remote compute and production deployment (a future skill).
-- Changes to `sources/` or upstream contributions.
+- Changes to `metaflow-flows/sources/` or upstream contributions.
 - Outerbounds-platform-specific features.

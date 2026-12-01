@@ -6,14 +6,14 @@ Recorded 2026-11-30.
 
 | Source | Version |
 | --- | --- |
-| `sources/metaflow` | Metaflow `2.19.41` (`metaflow/version.py`) |
-| `sources/metaflow-docs` | local clone, no version file; treat as "docs as of 2026-11" |
+| `metaflow-flows/sources/metaflow` | Metaflow `2.19.41` (`metaflow/version.py`) |
+| `metaflow-flows/sources/metaflow-docs` | local clone, no version file; treat as "docs as of 2026-11" |
 
 ## venv
 
 ```bash
-uv venv .venv --python 3.13
-uv pip install --python .venv/bin/python -e sources/metaflow
+uv venv metaflow-flows/.venv --python 3.13
+uv pip install --python metaflow-flows/.venv/bin/python -e metaflow-flows/sources/metaflow pytest
 ```
 
 Installs `metaflow==2.19.41` (editable) plus boto3/botocore/requests. No pylint, so
@@ -42,9 +42,9 @@ and the local datastore (`.metaflow/` created in the cwd).
 
 ## Verifier
 
-`.venv/bin/python scripts/verify_examples.py --skill metaflow-flows [--no-pypi] [--docs] [--only F]`. Copies
+`metaflow-flows/.venv/bin/python scripts/verify_examples.py --skill metaflow-flows [--no-pypi] [--docs] [--only F]`. Copies
 examples to a temp dir, so no `.metaflow/` lands in the repo. Requires `pytest` in the venv
-(`uv pip install --python .venv/bin/python pytest`).
+(`uv pip install --python metaflow-flows/.venv/bin/python pytest`).
 
 Found while writing examples: the order of `inputs` in a **static** branch join isn't the
 order of the `self.next(...)` arguments ("mean+max" came back as "max+mean"). Never depend
