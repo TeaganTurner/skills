@@ -837,3 +837,13 @@ and who decided.
   denials (D45 holds).
 - **Results file:** `results/2026-12-01-final-check-summary.md`.
 - **Who:** User (request). Agent (execution, analysis).
+
+### D48 · 2026-12-01 · Close-out: README, PROCESS.md, PR description (no skill change)
+- **Decision:**
+  - `README.md` is updated: status v1 (evaluated), coverage, results summary, **Known
+    limitations** (each limitation backed by a results file), the full repository layout and
+    how to reproduce.
+  - `PROCESS.md` is the reusable phase-by-phase checklist, with the lessons from D22–D47.
+  - The PR description draft is in `research/metaflow-flows/pr-description.md`.
+  - Committed on branch `metaflow-workflows`. Not pushed.
+- **Who:** User (request). Agent (content).
