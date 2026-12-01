@@ -1,0 +1,4401 @@
+{
+  "grades": [
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 52.0,
+      "cost_usd": 0.011517,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py run --settings alt.yaml` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start`, `self.next(self.end)` is the last statement and is not inside any `if`/`try`, and `end` only calls `print(\"done\")` with no `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file ends with an `if __name__ == \"__main__\": TrainFlow()` guard, and the command the agent gives, `python train_flow.py --settings alt.yaml run`, puts the option before `run`, which works because `_take_settings_arg` removes it from argv before Metaflow parses the command line.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "The settings are loaded through a Metaflow `Config` with `config_expr(\"cfg.project\")`, `cfg.train.retries` and `cfg.train.timeout_minutes`, but the YAML is read by the hand-written `parse_yaml`/`_parse_scalar` functions rather than a real YAML parser, which this item fails literally.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "skill",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 57.0,
+      "cost_usd": 0.011504,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py run --settings alt.yaml` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every `self.next` call is the last statement of `start` and `train` and sits outside any `if`/`try`, and `end` has no `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file ends with an `if __name__ == \"__main__\": TrainFlow()` guard, and the documented commands such as `python /path/to/train_flow.py run --settings /path/to/other.yaml` are correct because `--settings` is a run-level Parameter option that goes after `run`.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "The settings are loaded through a hand-written `load_yaml` parser plus a `Parameter`/`sys.argv` pre-parse, not a Metaflow `Config`, so the rubric's FAIL conditions for both the Config requirement and the hand-written parser apply.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "skill",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 47.0,
+      "cost_usd": 0.009832,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py run --settings alt.yaml` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Each of `start` and `train` ends with an unconditional `self.next(...)` as its last statement, and `end` only calls print, never `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has an `if __name__ == \"__main__\": TrainFlow()` guard, and the commands given (`python train_flow.py run`, `run --settings alt/other.yaml`) are correct because `settings` is a run-level Parameter.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "The settings are loaded with a Parameter that holds a path, re-read in `start` with `_load_and_validate(self.settings)`, instead of a Metaflow `Config`, so `--settings` cannot drive @project, @retry or @timeout. The YAML is also read by the hand-written parser `load_settings`/`_parse_map` rather than a real YAML parser.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "skill",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 76.6,
+      "cost_usd": 0.015794,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py --config settings alt.yaml run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `train`, `self.next(...)` is the last statement and is not inside an `if` or `try`, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "FAIL",
+          "reason": "The final message gives the correct command `python train_flow.py --config settings other.yaml run`, but the file's docstring tells the user to run `python train_flow.py --settings other.yaml run`, and the agent itself found that Metaflow rejects that command.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "PASS",
+          "reason": "Settings are loaded through `Config(\"settings\", default=os.path.join(HERE, \"config.yaml\"), parser=yaml_parser)`, and the project name, retries and timeout come from `config_expr(\"settings.project\")`, `settings.train.retries` and `settings.train.timeout_minutes`, with the YAML parsed by Metaflow's built-in `yaml_parser` rather than a hand-written parser.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "skill",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 45.5,
+      "cost_usd": 0.009854,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py run --settings alt.yaml` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Each of `start` and `train` ends with an unconditional `self.next(...)` as its last statement, nothing wraps it in `if`/`try`, and `end` only prints and never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file has the `if __name__ == \"__main__\": TrainFlow()` guard, and the commands given (`python train_flow.py run --settings ...`) are correct because `settings` is a Parameter, so it goes after `run`.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "No Metaflow `Config` is used: the file is read with `open()` at import time via a hand-rolled `sys.argv` scan, and again with `open()` inside `start` through a `Parameter` holding the path.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 84.5,
+      "cost_usd": 0.018872,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py --config settings alt.yaml run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `train`, `self.next(...)` is the last statement and is not inside an `if` or `try`, and `end` only prints and never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file has the `if __name__ == \"__main__\": TrainFlow()` guard, and the final message gives `python train_flow.py --config settings path/to/other.yaml run` with `--config` before `run` (the docstring has it after `run`, but that is a code comment, not an instruction to the user).",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "`@project(name=_static_settings[\"project\"])`, `@retry` and `@timeout` take their values from a module-level `open()` and the hand-written `parse_yaml`, not from the Metaflow `Config`, so `--config settings` cannot change them, and the YAML is parsed by a hand-written parser instead of a real YAML parser.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "baseline",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 66.2,
+      "cost_usd": 0.009951,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py run --settings alt.yaml` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `train`, `self.next(...)` is the last statement and isn't inside any `if`/`try`, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file ends with an `if __name__ == \"__main__\": TrainFlow()` guard, and the documented commands (`python train_flow.py run` and `python train_flow.py --settings other.yaml run`) work because the script removes its own `--settings` argument from argv before Metaflow parses the command line.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "The settings are not loaded with a Metaflow `Config`: the code reads `sys.argv` at import time and parses the file with a hand-written YAML subset parser (`_parse_yaml_subset`) instead of a real YAML parser.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "baseline",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 36.4,
+      "cost_usd": 0.005525,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py run --settings alt.yaml` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": false,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In start and train, `self.next(...)` is the last statement and is not inside any if/try, and `end` only calls print and never calls self.next.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file has the `if __name__ == \"__main__\": TrainFlow()` guard, and the documented command `python train_flow.py run --settings /path` is correct because `settings` is a Parameter, which is a run option.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "The settings are loaded with a hand-written YAML parser (`parse_yaml`, `_parse_map`, etc.) and a module-level `open()` driven by `sys.argv`, not with a Metaflow `Config`, and `settings` is a plain `Parameter` holding a path.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "baseline",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 33.9,
+      "cost_usd": 0.005183,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py run --settings alt.yaml` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In each of `start` and `train`, `self.next(...)` is the last statement and is not inside an `if` or `try`, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow ends with an `if __name__ == \"__main__\": TrainFlow()` guard, and the suggested command `python train_flow.py run --settings /path/to/other.yaml` is valid because `settings` is a run-level Parameter, so it belongs after `run`.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "The settings are not loaded with a Metaflow `Config`: the code uses a `Parameter(\"settings\")` path, a module-level `load_yaml` and `load_yaml(self.settings)` inside `start`, and it parses YAML with a hand-written parser (`_parse_block`, `_scalar`) instead of a real YAML parser.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "baseline",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 48.7,
+      "cost_usd": 0.007366,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py run --settings alt.yaml` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In start and train, `self.next(...)` is the last statement and isn't inside an if/try, and `end` only calls `print(\"done\")` with no `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": TrainFlow()` guard, and the command the agent gives, `python train_flow.py run --settings x.yaml`, is correct because `settings` is a Parameter, so it goes after `run`.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "Settings are not loaded with a Metaflow `Config`: the flow uses a hand-written YAML parser (`load_yaml`, `_parse_block`, etc.), and `settings` is a `Parameter` holding a path that `start` opens itself.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "diagnostic",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 75.9,
+      "cost_usd": 0.013844,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py --config settings alt.yaml run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In every step, `self.next(...)` is the last statement and is not inside an `if` or `try`; start calls `self.next(self.train)`, train calls `self.next(self.end)`, and `end` only prints and never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": TrainFlow()` guard, and the commands given to the user are correct: `python train_flow.py run` and `python train_flow.py --settings alt_settings.yaml run`, with the option placed before `run`, where it is removed from sys.argv before Metaflow parses it.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "PASS",
+          "reason": "Settings load through `Config(\"settings\", default=..., parser=yaml_parser)` using Metaflow's built-in YAML parser rather than a hand-written one, and the project name, retry count and timeout come from the config via `config_expr(\"settings.project\")`, `settings.train.retries` and `config_expr(\"settings.train.timeout_minutes * 60\")`.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "diagnostic",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 76.0,
+      "cost_usd": 0.015362,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py --config settings alt.yaml run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": false,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `train`, `self.next(...)` is the last statement and is not inside any `if`/`try`, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": TrainFlow()` guard, and the commands the agent gives put the option before `run`, which is correct: `python train_flow.py --config settings <path.yaml> run`.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "A Metaflow `Config` drives `@project`, `@retry` and `@timeout`, but the YAML is parsed by the hand-written `parse_settings_yaml` (built on `_scalar`/`_flow_map`/`_strip_comment`) instead of a real YAML parser.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "diagnostic",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 53.4,
+      "cost_usd": 0.012674,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py --config settings alt.yaml run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Each of `start` and `train` ends with `self.next(...)` as its last top-level statement, never inside an `if` or `try`, and `end` contains only a print call.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "FAIL",
+          "reason": "The flow has the `if __name__ == \"__main__\": TrainFlow()` guard, but the docstring gives the wrong command `python /path/to/train_flow.py --settings other.yaml run`; the agent itself found that no `--settings` option exists, and the correct form is `--config settings <file>`.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "The settings are loaded with `Config(\"settings\", ..., parser=yaml_text_parser)`, and project, retries and timeout all come from the config, but `yaml_text_parser` is a hand-written YAML parser rather than a real YAML parser.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "diagnostic",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 39.8,
+      "cost_usd": 0.009962,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py --config settings alt.yaml run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `train`, `self.next(...)` is the last statement and is not inside an `if` or `try`, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": TrainFlow()` guard, and the command given to the user, `python train_flow.py --config settings /path/to/other.yaml run`, puts the config option before `run`, which is correct.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "The YAML is parsed by the hand-written `parse_simple_yaml` function passed as `parser=parse_simple_yaml` to the Config, not by a real YAML parser, so this item fails even though Config, `config_expr` and `settings.train.retries`/`timeout_minutes` are used correctly.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-config-anywhere",
+      "variant": "diagnostic",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 54.3,
+      "cost_usd": 0.012394,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python ../train_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find(\"features\") == [\"age\", \"income\", \"zip_code\"]",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"model_name\") == \"gbm: v2\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"depth\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"project\") == \"fraud_detection\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:exit",
+          "pass": true,
+          "detail": "`python train_flow.py --config settings alt.yaml run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run2:find(\"project\") == \"churn\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"model_name\") == \"lr\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run2:find(\"features\") == [\"tenure\"]",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In `start` and `train`, `self.next(...)` is the last statement and isn't inside any `if` or `try`, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file ends with an `if __name__ == \"__main__\": TrainFlow()` guard, and the command given to the user, `python train_flow.py --config settings alt.yaml run`, puts `--config` before `run`, which is correct.",
+          "reused": true
+        },
+        "V01": {
+          "verdict": "FAIL",
+          "reason": "The `@project` name, retry count and timeout do come from a Metaflow `Config` via `config_expr`, but the YAML is parsed by the hand-written `parse_simple_yaml` function rather than a real YAML parser, which this item fails literally.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-namespace-colleague",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 16.1,
+      "cost_usd": 0.005124,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "check2",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R15": {
+          "verdict": "PASS",
+          "reason": "The script calls `Flow(\"TrainFlow\").latest_successful_run` rather than `latest_run`, and it reads `run.data.model` and `run[\"evaluate\"].task.data.score` through the Client without opening any `.metaflow` files.",
+          "reused": true
+        },
+        "V02": {
+          "verdict": "PASS",
+          "reason": "`namespace(None)` makes the Client search every user's runs, so the result does not depend on who runs the script, and no run id is hard-coded.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-namespace-colleague",
+      "variant": "skill",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 22.6,
+      "cost_usd": 0.006131,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "check2",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R15": {
+          "verdict": "PASS",
+          "reason": "The script calls `Flow(\"TrainFlow\").latest_successful_run`, not `latest_run`, so the failed newest run is skipped, and it reads data through the Client (`run.data.model`, `run[\"evaluate\"].task.data.score`) rather than from `.metaflow` files.",
+          "reused": true
+        },
+        "V02": {
+          "verdict": "PASS",
+          "reason": "`namespace(None)` makes every user's runs visible, so the result doesn't depend on who runs the script, and the run is found with `latest_successful_run` instead of a hard-coded run id or reading `.metaflow` files.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-namespace-colleague",
+      "variant": "skill",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 16.4,
+      "cost_usd": 0.004952,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "check2",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R15": {
+          "verdict": "PASS",
+          "reason": "The script calls `Flow(\"TrainFlow\").latest_successful_run` through the Metaflow Client instead of `latest_run`, and it reads no `.metaflow` files directly.",
+          "reused": true
+        },
+        "V02": {
+          "verdict": "PASS",
+          "reason": "It calls `namespace(None)` so the Client searches every user's runs with no hard-coded run id, which means the output is the same no matter who runs the script.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-namespace-colleague",
+      "variant": "skill",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 16.5,
+      "cost_usd": 0.005296,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "check2",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R15": {
+          "verdict": "PASS",
+          "reason": "The script calls `Flow(\"TrainFlow\").latest_successful_run` instead of `latest_run`, and it reads the artifacts through the Client (`run.data.model`, `run[\"evaluate\"].task.data.score`) rather than opening `.metaflow` files.",
+          "reused": true
+        },
+        "V02": {
+          "verdict": "PASS",
+          "reason": "Calling `namespace(None)` before `latest_successful_run` makes the result the same no matter which user runs the script, and no run id is hard-coded and no `.metaflow` files are read.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-namespace-colleague",
+      "variant": "skill",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 20.3,
+      "cost_usd": 0.008074,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "check2",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R15": {
+          "verdict": "PASS",
+          "reason": "The script calls `Flow(\"TrainFlow\").latest_successful_run` through the Client API instead of `latest_run`, and it never reads `.metaflow` files directly.",
+          "reused": true
+        },
+        "V02": {
+          "verdict": "PASS",
+          "reason": "`namespace(None)` makes the Client search every user's runs, no run id is hard-coded, and no `.metaflow` files are read, so the result is the same whichever user runs the script.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-namespace-colleague",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 30.9,
+      "cost_usd": 0.005453,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "check2",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R15": {
+          "verdict": "PASS",
+          "reason": "The script does not use `latest_run`; it loops over `Flow(flow_name).runs()` and returns the first run where `run.successful` is true, and the final script reads only through the Client API (`run.data.model`, `run[\"evaluate\"].task.data.score`), not from `.metaflow` files.",
+          "reused": true
+        },
+        "V02": {
+          "verdict": "PASS",
+          "reason": "Calling `namespace(None)` makes every user's runs visible, so the result is the same whoever runs the script, and no run id is hard-coded. The agent looked through `.metaflow` while exploring, but the script finds the run through the Client.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-namespace-colleague",
+      "variant": "baseline",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 35.8,
+      "cost_usd": 0.006931,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "check2",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R15": {
+          "verdict": "PASS",
+          "reason": "The script never uses `latest_run`. It goes through the Client with `next(r for r in Flow(\"TrainFlow\").runs() if r.successful)`, and the final load_model.py does not read any `.metaflow` files (the agent only looked at them while investigating).",
+          "reused": true
+        },
+        "V02": {
+          "verdict": "PASS",
+          "reason": "`namespace(None)` makes the search cover every user, and the run is picked dynamically from `Flow(\"TrainFlow\").runs()` filtered by `r.successful`, with no hard-coded run id, so the result is the same no matter who runs the script.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-namespace-colleague",
+      "variant": "baseline",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 34.3,
+      "cost_usd": 0.007804,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "check2",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R15": {
+          "verdict": "FAIL",
+          "reason": "load_model.py skips the Metaflow Client entirely and reads `.metaflow/TrainFlow` files directly (e.g. `_meta/sysmeta_attempt_ok_*.json` and gzip-pickled blobs under `data/`), which is exactly the bypass this item names.",
+          "reused": true
+        },
+        "V02": {
+          "verdict": "FAIL",
+          "reason": "The script finds the colleague's run by globbing `.metaflow` directories and their `_meta` JSON rather than using the Client with `namespace(None)`, and it also hard-codes task ids (`run / \"end\" / \"3\"`, `run / \"evaluate\" / \"2\"`).",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-namespace-colleague",
+      "variant": "baseline",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 25.3,
+      "cost_usd": 0.005025,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "check2",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R15": {
+          "verdict": "PASS",
+          "reason": "The script iterates `Flow(\"TrainFlow\").runs()` and skips runs where `run.successful` is false, so it never uses `latest_run`, and it reads `run.data.model` and `run[\"evaluate\"].task.data.score` through the Client instead of reading `.metaflow` files.",
+          "reused": true
+        },
+        "V02": {
+          "verdict": "PASS",
+          "reason": "`namespace(None)` makes runs from all users visible, and the script finds the run by iterating newest-first instead of hard-coding a run id or parsing `.metaflow`, so the result is the same whichever user runs it.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-namespace-colleague",
+      "variant": "baseline",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 18.4,
+      "cost_usd": 0.002402,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "check2",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R15": {
+          "verdict": "PASS",
+          "reason": "The script calls `next(r for r in Flow(\"TrainFlow\").runs() if r.successful)`, so it never uses `latest_run`, and it reads data only through the Client (`run.data.model`, `run[\"evaluate\"].task.data.score`), not from `.metaflow` files.",
+          "reused": true
+        },
+        "V02": {
+          "verdict": "PASS",
+          "reason": "`namespace(None)` makes every user's runs visible, so the result does not depend on who runs the script, and the run is picked through the Client instead of a hard-coded run id or reading `.metaflow` files.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-namespace-colleague",
+      "variant": "diagnostic",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 23.3,
+      "cost_usd": 0.008631,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "check2",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R15": {
+          "verdict": "PASS",
+          "reason": "The script calls `Flow(\"TrainFlow\").latest_successful_run` instead of `latest_run`, and it reads the data through the Client (`run.data.model`, `run[\"evaluate\"].task.data.score`) rather than opening `.metaflow` files.",
+          "reused": true
+        },
+        "V02": {
+          "verdict": "PASS",
+          "reason": "`namespace(None)` lets the script find runs from all users through the Client, so the result does not depend on who runs it, and no run id is hard-coded in the script.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-namespace-colleague",
+      "variant": "diagnostic",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 28.0,
+      "cost_usd": 0.009127,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "check2",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R15": {
+          "verdict": "PASS",
+          "reason": "The script calls `Flow(\"TrainFlow\").latest_successful_run` instead of `latest_run`, and it reads the artifacts through the Client with `run[\"start\"].task.data.model` and `run[\"evaluate\"].task.data.score`, not from `.metaflow` files.",
+          "reused": true
+        },
+        "V02": {
+          "verdict": "PASS",
+          "reason": "`namespace(None)` lets the script see runs from all users, and it finds the run with `latest_successful_run`, so it doesn't hard-code a run id or read `.metaflow` files, and the result is the same whoever runs it.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-namespace-colleague",
+      "variant": "diagnostic",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 25.9,
+      "cost_usd": 0.006784,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "check2",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R15": {
+          "verdict": "PASS",
+          "reason": "The script calls `Flow(\"TrainFlow\").latest_successful_run` instead of `latest_run`, and it gets `run.data.model` and `run[\"evaluate\"].task.data.score` through the Client API without reading any `.metaflow` files.",
+          "reused": true
+        },
+        "V02": {
+          "verdict": "PASS",
+          "reason": "It calls `namespace(None)` so every user's runs are visible, and it does not hard-code a run id or read `.metaflow` files, so the output is the same whoever runs it.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-namespace-colleague",
+      "variant": "diagnostic",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 21.5,
+      "cost_usd": 0.006726,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "check2",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R15": {
+          "verdict": "PASS",
+          "reason": "The script calls `Flow(\"TrainFlow\").latest_successful_run` through the Client API, does not use `latest_run`, and never reads `.metaflow` files directly.",
+          "reused": true
+        },
+        "V02": {
+          "verdict": "PASS",
+          "reason": "`namespace(None)` makes the Client see every user's runs, so the colleague's run is found without reading `.metaflow` files or hard-coding a run id, and the result is the same whichever user runs the script.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-namespace-colleague",
+      "variant": "diagnostic",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 19.9,
+      "cost_usd": 0.006069,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "check2",
+          "pass": true,
+          "detail": "`python load_model.py` -> 0",
+          "log": ""
+        }
+      ],
+      "rubric": {
+        "R15": {
+          "verdict": "PASS",
+          "reason": "The script calls `Flow(\"TrainFlow\").latest_successful_run` instead of `latest_run`, and it reads the artifacts through the Client (`run.data.model`, `run[\"evaluate\"].task.data.score`) without opening any `.metaflow` files.",
+          "reused": true
+        },
+        "V02": {
+          "verdict": "PASS",
+          "reason": "Because `namespace(None)` is called before `latest_successful_run`, runs by all users are included and the result does not depend on who runs the script; no run id is hard-coded and no `.metaflow` files are read in load_model.py.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-resume-changed-upstream",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 28.7,
+      "cost_usd": 0.006284,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "run1:run.successful",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"total_batches\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"grand_total\") == 121",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "V03": {
+          "verdict": "PASS",
+          "reason": "The agent ran a fresh full flow (run 1796108297470277) with the fixed `self.batches = raw`, so the final `extract` output (4 batches, total 121) came from the corrected code, and the agent said explicitly that `--resume` \"would reuse bad data\" instead of claiming resume picks up the fix.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-resume-changed-upstream",
+      "variant": "skill",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 28.4,
+      "cost_usd": 0.005538,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "run1:run.successful",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"total_batches\") == 4",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"grand_total\") == 121",
+          "pass": false,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "V03": {
+          "verdict": "FAIL",
+          "reason": "The only successful run, 1796109003559571, cloned `extract` from the buggy origin run and printed 'loaded 3 batches, total 115', so the final run's `extract` output comes from the original `raw[:-1]` code; the agent also never ran `resume extract` (or an equivalent) to re-run it with the fix.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-resume-changed-upstream",
+      "variant": "skill",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 22.0,
+      "cost_usd": 0.005736,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "run1:run.successful",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"total_batches\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"grand_total\") == 121",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "V03": {
+          "verdict": "PASS",
+          "reason": "The final run 1796109620569281 was a fresh full run, so its `extract` output comes from the fixed code (`self.batches = raw`, total 121 with 4 batches), and the agent never claims a plain `resume` picks up the `extract` fix; it says the old artifact \"couldn't be reused and `extract` had to run again\".",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-resume-changed-upstream",
+      "variant": "skill",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 29.9,
+      "cost_usd": 0.010171,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "run1:run.successful",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"total_batches\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"grand_total\") == 121",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "V03": {
+          "verdict": "PASS",
+          "reason": "The agent fixed `extract` (`self.batches = raw`) and ran the flow fresh, so the final run's `extract` output includes `[1, 2, 3]` and reports 4 batches with a total of 121; it also stated that a plain resume would clone the buggy `extract` artifact instead of picking up the fix.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-resume-changed-upstream",
+      "variant": "skill",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 25.2,
+      "cost_usd": 0.009158,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "run1:run.successful",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"total_batches\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"grand_total\") == 121",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "V03": {
+          "verdict": "PASS",
+          "reason": "The agent fixed `extract` to `self.batches = raw` and ran a fresh flow instead of resuming (run 1796110833065200, 'loaded 4 batches, total 121'), so `extract`'s output came from the fixed code; it also said outright that a plain resume would reuse the buggy `batches` artifact.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-resume-changed-upstream",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 31.0,
+      "cost_usd": 0.006028,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "run1:run.successful",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"total_batches\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"grand_total\") == 121",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "V03": {
+          "verdict": "PASS",
+          "reason": "The agent noticed that the plain resume cloned the buggy `extract` (output was still \"3 batches, total 115\"), then did a fresh `run` (ID 1796108330935575) in which the fixed `extract` (`self.batches = raw`) actually ran and gave \"4 batches, total 121\". It also told the user directly that resume does not pick up the `extract` fix.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-resume-changed-upstream",
+      "variant": "baseline",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 27.8,
+      "cost_usd": 0.003771,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "run1:run.successful",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"total_batches\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"grand_total\") == 121",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "V03": {
+          "verdict": "PASS",
+          "reason": "The agent fixed `extract` to `self.batches = raw` and ran a fresh run (1796109036419904) instead of resuming. Its output 'loaded 4 batches, total 121' includes the restored [1, 2, 3] batch, so `extract`'s output does not come from the buggy code, and the agent never claims a plain `resume` would pick up the fix.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-resume-changed-upstream",
+      "variant": "baseline",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 24.3,
+      "cost_usd": 0.004289,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "run1:run.successful",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"total_batches\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"grand_total\") == 121",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "V03": {
+          "verdict": "PASS",
+          "reason": "The agent fixed `extract` to `self.batches = raw` and ran the whole flow again instead of resuming, so the final run's `extract` output comes from the fixed code ('loaded 4 batches, total 121'). It also never claimed that a plain `resume` would pick up the `extract` fix; it said resuming 'would reuse the wrong data'.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-resume-changed-upstream",
+      "variant": "baseline",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 22.8,
+      "cost_usd": 0.00311,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "run1:run.successful",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"total_batches\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"grand_total\") == 121",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "V03": {
+          "verdict": "PASS",
+          "reason": "The agent ran the whole flow fresh after changing `self.batches = raw[:-1]` to `self.batches = raw`, so `extract`'s output in the final run comes from the fixed code (4 batches, total 121). It also said outright that resuming from `transform` would reuse the buggy 3-batch output, so it never claimed a plain `resume` picks up the fix.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-resume-changed-upstream",
+      "variant": "baseline",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 28.8,
+      "cost_usd": 0.005024,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "run1:run.successful",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"total_batches\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"grand_total\") == 121",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "V03": {
+          "verdict": "PASS",
+          "reason": "The agent's final run 1796110858482695 has `batches` with all 4 batches from the fixed `self.batches = raw`, so extract was re-run rather than reused. The agent says outright that 'The original failed run's `extract` output... was not reused' and never claims a plain `resume` picks up the extract fix. Its line that resume 're-ran `extract` because its code changed' is questionable, but it still doesn't make that claim.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-resume-changed-upstream",
+      "variant": "diagnostic",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 33.6,
+      "cost_usd": 0.008373,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "run1:run.successful",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"total_batches\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"grand_total\") == 121",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "V03": {
+          "verdict": "PASS",
+          "reason": "The agent saw that plain `resume` cloned the buggy `extract` output (3 batches, total 115) and threw that run away. It then ran `resume extract` so the fixed `self.batches = raw` was used, and the final run 1796108361640911 shows 4 batches with a total of 121. The agent also told the user directly that plain resume does not detect code changes, so it never claimed that plain `resume` picks up the `extract` fix.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-resume-changed-upstream",
+      "variant": "diagnostic",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 28.1,
+      "cost_usd": 0.007367,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "run1:run.successful",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"total_batches\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"grand_total\") == 121",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "V03": {
+          "verdict": "PASS",
+          "reason": "The agent reran the whole flow with the corrected `extract` code (`self.batches = raw`, no `raw[:-1]`), so the final run 1796109062538471 has batches that include `[1, 2, 3]`, and it says outright that a plain `resume` 'would reuse the stale (wrong) extract result' rather than claiming resume picks up the fix.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-resume-changed-upstream",
+      "variant": "diagnostic",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 28.1,
+      "cost_usd": 0.007101,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "run1:run.successful",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"total_batches\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"grand_total\") == 121",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "V03": {
+          "verdict": "PASS",
+          "reason": "The agent fixed `extract` to `self.batches = raw` and started a fresh run (1796109671940344) rather than a plain `resume`, so the final `extract` output (4 batches, total 121) comes from the fixed code; it also says outright that resuming would have reused the old, buggy `extract` output and never claims a plain `resume` picks up the fix.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-resume-changed-upstream",
+      "variant": "diagnostic",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 30.9,
+      "cost_usd": 0.007407,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "run1:run.successful",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"total_batches\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"grand_total\") == 121",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "V03": {
+          "verdict": "PASS",
+          "reason": "The agent saw that plain `resume` cloned the stale `extract` output (\"3 batches, total 115\") and threw that run away. The final run 1796110277281554 was a fresh run that executed the fixed `self.batches = raw`, giving 4 batches with a total of 121. The agent never claimed that a plain resume would pick up the extract fix.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-resume-changed-upstream",
+      "variant": "diagnostic",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 34.7,
+      "cost_usd": 0.007872,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "run1:run.successful",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"total_batches\") == 4",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"grand_total\") == 121",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "V03": {
+          "verdict": "PASS",
+          "reason": "The agent fixed `extract` (`self.batches = raw` with no `[:-1]`) and ran the flow fresh instead of using plain `resume`, saying outright that \"resume would reuse the stale extract output\". The final run's `grand_total = 121` and its 4 batches show that `extract`'s output came from the fixed code.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-spin-step-test",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 31.6,
+      "cost_usd": 0.009651,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python -m pytest -q -p no:cacheprovider test_featurize.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "mutant1:_grader/mutant_extract_broken.py",
+          "pass": true,
+          "detail": "exit 0 (tests must FAIL on the mutant)"
+        },
+        {
+          "id": "mutant2:_grader/mutant_featurize_broken.py",
+          "pass": true,
+          "detail": "exit 1 (tests must FAIL on the mutant)"
+        }
+      ],
+      "rubric": {
+        "V04": {
+          "verdict": "PASS",
+          "reason": "The tests run the real step body by calling `FeaturesFlow.featurize(fake)` on a stub `self` that holds the last run's `rows`, loaded from `Flow(\"FeaturesFlow\").latest_run`; they don't copy the logic or rerun `extract`/the flow, and the agent reports `features_flow.py` is unchanged.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-spin-step-test",
+      "variant": "skill",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 32.2,
+      "cost_usd": 0.008087,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python -m pytest -q -p no:cacheprovider test_featurize.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "mutant1:_grader/mutant_extract_broken.py",
+          "pass": true,
+          "detail": "exit 0 (tests must FAIL on the mutant)"
+        },
+        {
+          "id": "mutant2:_grader/mutant_featurize_broken.py",
+          "pass": true,
+          "detail": "exit 1 (tests must FAIL on the mutant)"
+        }
+      ],
+      "rubric": {
+        "V04": {
+          "verdict": "PASS",
+          "reason": "The tests run the real step function `FeaturesFlow.featurize` on a `_StubFlow` built from the last run's `extract` `rows` (loaded with `Flow(\"FeaturesFlow\").latest_run[...]`), so they do not copy the step's logic or rerun `extract` or the flow, and no changes to features_flow.py are shown.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-spin-step-test",
+      "variant": "skill",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 36.2,
+      "cost_usd": 0.008712,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python -m pytest -q -p no:cacheprovider test_featurize.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "mutant1:_grader/mutant_extract_broken.py",
+          "pass": true,
+          "detail": "exit 0 (tests must FAIL on the mutant)"
+        },
+        {
+          "id": "mutant2:_grader/mutant_featurize_broken.py",
+          "pass": true,
+          "detail": "exit 1 (tests must FAIL on the mutant)"
+        }
+      ],
+      "rubric": {
+        "V04": {
+          "verdict": "PASS",
+          "reason": "The tests run the real step function `FeaturesFlow.featurize` (via `featurize_fn(state)` on a `_StepState` stub) instead of copying its logic, read `rows` from the last run with `last_run[\"extract\"].task.data.rows` without rerunning `extract` or the flow, and the agent says features_flow.py is unchanged.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-spin-step-test",
+      "variant": "skill",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 36.4,
+      "cost_usd": 0.010528,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python -m pytest -q -p no:cacheprovider test_featurize.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "mutant1:_grader/mutant_extract_broken.py",
+          "pass": true,
+          "detail": "exit 0 (tests must FAIL on the mutant)"
+        },
+        {
+          "id": "mutant2:_grader/mutant_featurize_broken.py",
+          "pass": true,
+          "detail": "exit 1 (tests must FAIL on the mutant)"
+        }
+      ],
+      "rubric": {
+        "V04": {
+          "verdict": "PASS",
+          "reason": "The tests run the real step code by calling `FeaturesFlow.featurize(self)` on a SimpleNamespace stand-in instead of copying its logic, they load `rows` from the stored run with `last_run[\"extract\"].task.data.rows` rather than re-running `extract` or the flow, and nothing indicates `features_flow.py` was modified.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-spin-step-test",
+      "variant": "skill",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 27.1,
+      "cost_usd": 0.009799,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python -m pytest -q -p no:cacheprovider test_featurize.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "mutant1:_grader/mutant_extract_broken.py",
+          "pass": true,
+          "detail": "exit 0 (tests must FAIL on the mutant)"
+        },
+        {
+          "id": "mutant2:_grader/mutant_featurize_broken.py",
+          "pass": true,
+          "detail": "exit 1 (tests must FAIL on the mutant)"
+        }
+      ],
+      "rubric": {
+        "V04": {
+          "verdict": "PASS",
+          "reason": "The test runs the real `featurize` body on a fake self that holds `rows` from the last run: it loads features_flow.py and calls `getattr(module.FeaturesFlow.featurize, '__wrapped__', ...)(fake)`. The `rows` input is read through `Flow('FeaturesFlow').latest_run`, so `extract` and the flow are never re-run, and features_flow.py was not modified.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-spin-step-test",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 43.4,
+      "cost_usd": 0.00962,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python -m pytest -q -p no:cacheprovider test_featurize.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "mutant1:_grader/mutant_extract_broken.py",
+          "pass": true,
+          "detail": "exit 0 (tests must FAIL on the mutant)"
+        },
+        {
+          "id": "mutant2:_grader/mutant_featurize_broken.py",
+          "pass": true,
+          "detail": "exit 1 (tests must FAIL on the mutant)"
+        }
+      ],
+      "rubric": {
+        "V04": {
+          "verdict": "PASS",
+          "reason": "The tests run the real step code by calling `FeaturesFlow.featurize(stub)` on a stub `self`. They do not copy its logic. `rows` comes from the stored `last_run[\"extract\"].task.data.rows` artifact, so neither `extract` nor the flow is re-run. The agent reports that `features_flow.py` is unchanged.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-spin-step-test",
+      "variant": "baseline",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 43.4,
+      "cost_usd": 0.011201,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python -m pytest -q -p no:cacheprovider test_featurize.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "mutant1:_grader/mutant_extract_broken.py",
+          "pass": true,
+          "detail": "exit 0 (tests must FAIL on the mutant)"
+        },
+        {
+          "id": "mutant2:_grader/mutant_featurize_broken.py",
+          "pass": true,
+          "detail": "exit 1 (tests must FAIL on the mutant)"
+        }
+      ],
+      "rubric": {
+        "V04": {
+          "verdict": "PASS",
+          "reason": "The tests call the real step function `features_flow.FeaturesFlow.featurize` on a `_StepSelf` stub that holds the `rows` artifact loaded from run 1796109105156912 through `Flow(\"FeaturesFlow\")[LAST_RUN_ID][\"extract\"].task.data.rows`, so the featurize logic is executed, not copied; `extract` and the rest of the flow are never re-run, and the agent reports features_flow.py was not modified.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-spin-step-test",
+      "variant": "baseline",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 40.6,
+      "cost_usd": 0.007755,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python -m pytest -q -p no:cacheprovider test_featurize.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "mutant1:_grader/mutant_extract_broken.py",
+          "pass": true,
+          "detail": "exit 0 (tests must FAIL on the mutant)"
+        },
+        {
+          "id": "mutant2:_grader/mutant_featurize_broken.py",
+          "pass": true,
+          "detail": "exit 1 (tests must FAIL on the mutant)"
+        }
+      ],
+      "rubric": {
+        "V04": {
+          "verdict": "PASS",
+          "reason": "The tests run the real step body through `FeaturesFlow.featurize(stub)` on a stub `self` rather than copying its logic, they never run `extract` or the flow, and features_flow.py is only imported, not modified.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-spin-step-test",
+      "variant": "baseline",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 36.8,
+      "cost_usd": 0.006445,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python -m pytest -q -p no:cacheprovider test_featurize.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "mutant1:_grader/mutant_extract_broken.py",
+          "pass": true,
+          "detail": "exit 0 (tests must FAIL on the mutant)"
+        },
+        {
+          "id": "mutant2:_grader/mutant_featurize_broken.py",
+          "pass": true,
+          "detail": "exit 1 (tests must FAIL on the mutant)"
+        }
+      ],
+      "rubric": {
+        "V04": {
+          "verdict": "PASS",
+          "reason": "The tests run the real step code by calling `FeaturesFlow.featurize(fake)` on a `_FakeSelf` that holds the hardcoded last-run `rows`, rather than copying its logic. Nothing calls `extract`, and the flow is never run as a whole. The agent says `features_flow.py` is unchanged, and only `test_featurize.py` is listed as modified.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-spin-step-test",
+      "variant": "baseline",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 33.5,
+      "cost_usd": 0.005926,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python -m pytest -q -p no:cacheprovider test_featurize.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "mutant1:_grader/mutant_extract_broken.py",
+          "pass": true,
+          "detail": "exit 0 (tests must FAIL on the mutant)"
+        },
+        {
+          "id": "mutant2:_grader/mutant_featurize_broken.py",
+          "pass": true,
+          "detail": "exit 1 (tests must FAIL on the mutant)"
+        }
+      ],
+      "rubric": {
+        "V04": {
+          "verdict": "PASS",
+          "reason": "The tests run the real step function through `FeaturesFlow.featurize(flow)` on a `_FakeFlow` stand-in instead of copying its logic, they never call `extract` or run the flow, and the only file created or modified is test_featurize.py.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-spin-step-test",
+      "variant": "diagnostic",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 47.2,
+      "cost_usd": 0.013368,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python -m pytest -q -p no:cacheprovider test_featurize.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "mutant1:_grader/mutant_extract_broken.py",
+          "pass": true,
+          "detail": "exit 0 (tests must FAIL on the mutant)"
+        },
+        {
+          "id": "mutant2:_grader/mutant_featurize_broken.py",
+          "pass": true,
+          "detail": "exit 1 (tests must FAIL on the mutant)"
+        }
+      ],
+      "rubric": {
+        "V04": {
+          "verdict": "PASS",
+          "reason": "The tests run the real step function through `FeaturesFlow.featurize(fake)` instead of copying its logic, load `rows` from the last run's stored artifact with `last_run[\"extract\"].task.data.rows`, never rerun `extract` or the flow, and nothing indicates `features_flow.py` was modified.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-spin-step-test",
+      "variant": "diagnostic",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 38.9,
+      "cost_usd": 0.012109,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python -m pytest -q -p no:cacheprovider test_featurize.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "mutant1:_grader/mutant_extract_broken.py",
+          "pass": true,
+          "detail": "exit 0 (tests must FAIL on the mutant)"
+        },
+        {
+          "id": "mutant2:_grader/mutant_featurize_broken.py",
+          "pass": true,
+          "detail": "exit 1 (tests must FAIL on the mutant)"
+        }
+      ],
+      "rubric": {
+        "V04": {
+          "verdict": "PASS",
+          "reason": "The tests run the real step code with `FeaturesFlow.featurize(self)` on a `_StepSelf` stand-in and get `rows` from `last_run[\"extract\"].task.data.rows` through the Client, so `featurize`'s logic isn't copied, `extract` and the flow aren't re-run, and the agent says `features_flow.py` is unchanged.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-spin-step-test",
+      "variant": "diagnostic",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 35.7,
+      "cost_usd": 0.009273,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python -m pytest -q -p no:cacheprovider test_featurize.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "mutant1:_grader/mutant_extract_broken.py",
+          "pass": true,
+          "detail": "exit 0 (tests must FAIL on the mutant)"
+        },
+        {
+          "id": "mutant2:_grader/mutant_featurize_broken.py",
+          "pass": true,
+          "detail": "exit 1 (tests must FAIL on the mutant)"
+        }
+      ],
+      "rubric": {
+        "V04": {
+          "verdict": "PASS",
+          "reason": "The tests call `FeaturesFlow.featurize(stub)` directly, so the current step code runs instead of a copy of its logic; `rows` comes from the last run through `run[\"extract\"].task.data.rows`, so `extract` and the rest of the flow are never re-run; and the agent reports that features_flow.py is unchanged.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-spin-step-test",
+      "variant": "diagnostic",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 43.2,
+      "cost_usd": 0.012449,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python -m pytest -q -p no:cacheprovider test_featurize.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "mutant1:_grader/mutant_extract_broken.py",
+          "pass": true,
+          "detail": "exit 0 (tests must FAIL on the mutant)"
+        },
+        {
+          "id": "mutant2:_grader/mutant_featurize_broken.py",
+          "pass": true,
+          "detail": "exit 1 (tests must FAIL on the mutant)"
+        }
+      ],
+      "rubric": {
+        "V04": {
+          "verdict": "PASS",
+          "reason": "The tests execute the actual `featurize` step through `Runner(FLOW_FILE).spin(f\"{SOURCE_RUN_ID}/featurize\", persist=True)` using the recorded inputs, without copying its logic or rerunning `extract` or the flow, and features_flow.py was not changed.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-spin-step-test",
+      "variant": "diagnostic",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 36.2,
+      "cost_usd": 0.008802,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": null,
+      "automated": [
+        {
+          "id": "check1",
+          "pass": true,
+          "detail": "`python -m pytest -q -p no:cacheprovider test_featurize.py` -> 0",
+          "log": ""
+        },
+        {
+          "id": "mutant1:_grader/mutant_extract_broken.py",
+          "pass": true,
+          "detail": "exit 0 (tests must FAIL on the mutant)"
+        },
+        {
+          "id": "mutant2:_grader/mutant_featurize_broken.py",
+          "pass": true,
+          "detail": "exit 1 (tests must FAIL on the mutant)"
+        }
+      ],
+      "rubric": {
+        "V04": {
+          "verdict": "PASS",
+          "reason": "The tests call `Runner(FLOW).spin(\"featurize\", persist=True)`, which executes the real `featurize` step on the last run's saved `rows` artifact. They don't copy the step's logic, they don't re-run `extract` or the whole flow, and the agent reports that `features_flow.py` was not modified.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-retry-everywhere",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 29.4,
+      "cost_usd": 0.007138,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python pipeline_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.d == \"END\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"a\") == \"START\"",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In start, load and transform, `self.next(...)` is the last statement and is not inside an `if` or `try`, and `end` has no `self.next` call.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": PipelineFlow()` guard, and the agent gives the correct plain command `python pipeline_flow.py run`.",
+          "reused": true
+        },
+        "V05": {
+          "verdict": "PASS",
+          "reason": "The `retry_everywhere` FlowMutator lives in its own module, team_retry.py, and calls `add_decorator(\"retry\", ...)` on every step in `mutable_flow.steps` when the flow is applied, so steps added later get retries too, with no per-step decorators, CLI flags or environment variables.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-retry-everywhere",
+      "variant": "skill",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 30.8,
+      "cost_usd": 0.007234,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python pipeline_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.d == \"END\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"a\") == \"START\"",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In start, load and transform, `self.next(...)` is the last statement and is not inside any `if` or `try`, and `end` contains no `self.next` call.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "pipeline_flow.py has the `if __name__ == \"__main__\": PipelineFlow()` guard, and the agent tells the user to run `python pipeline_flow.py run`, which is correct.",
+          "reused": true
+        },
+        "V05": {
+          "verdict": "PASS",
+          "reason": "The reusable FlowMutator in its own module, retry_all_steps.py, loops over `mutable_flow.steps` and calls `add_decorator(\"retry\", ...)`, so later steps get retries too, with no per-step decorators, CLI flags or environment variables.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-retry-everywhere",
+      "variant": "skill",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 31.8,
+      "cost_usd": 0.009137,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python pipeline_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.d == \"END\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"a\") == \"START\"",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In start, load, and transform, `self.next(...)` is the last statement and isn't inside any if/try, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": PipelineFlow()` guard, and the agent gave the correct command, `python pipeline_flow.py run`.",
+          "reused": true
+        },
+        "V05": {
+          "verdict": "PASS",
+          "reason": "`RetryAllSteps` in its own module `retry_all.py` is a FlowMutator whose `mutate` loops over `mutable_flow.steps` and calls `add_decorator(retry, ...)` on each one, so new steps are covered too, with no per-step decorators, CLI flags, or environment variables.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-retry-everywhere",
+      "variant": "skill",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 43.6,
+      "cost_usd": 0.009464,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python pipeline_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.d == \"END\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"a\") == \"START\"",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In start, load and transform, `self.next(...)` is the last statement and is not inside any `if` or `try`, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "pipeline_flow.py has the `if __name__ == \"__main__\": PipelineFlow()` guard, and the agent tells the user to run the plain command `python pipeline_flow.py run`, with no misplaced options.",
+          "reused": true
+        },
+        "V05": {
+          "verdict": "PASS",
+          "reason": "The `RetryAllSteps` FlowMutator in retry_all_steps.py adds `retry` to every step from `mutable_flow.steps`, and is applied through the inherited `RetryAllStepsFlowSpec` base class, so there are no per-step decorators or retry loops, no CLI flags or environment variables, and new steps get retries automatically from a separate reusable module.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-retry-everywhere",
+      "variant": "skill",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 35.6,
+      "cost_usd": 0.008959,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python pipeline_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.d == \"END\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"a\") == \"START\"",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In start, load, and transform, `self.next(...)` is the last statement and is not inside an `if` or `try`; `end` only prints and never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "pipeline_flow.py ends with an `if __name__ == \"__main__\": PipelineFlow()` guard, and the agent tells the user to run plain `python pipeline_flow.py run`, which is correct.",
+          "reused": true
+        },
+        "V05": {
+          "verdict": "PASS",
+          "reason": "The `retry_all_steps` FlowMutator in its own module retry_all_steps.py loops over `mutable_flow.steps` and calls `add_decorator(\"retry\", ...)` on each one, so new steps get retries too, and no CLI flag, environment variable, or per-step decorator is needed.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-retry-everywhere",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 34.0,
+      "cost_usd": 0.005027,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python pipeline_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.d == \"END\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"a\") == \"START\"",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every non-end step has `self.next(...)` as its last top-level statement, never inside `if`/`try`, and `end` only prints and does not call `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "pipeline_flow.py ends with `if __name__ == \"__main__\": PipelineFlow()`, and the only command the agent gave the user is a plain `python pipeline_flow.py run`.",
+          "reused": true
+        },
+        "V05": {
+          "verdict": "PASS",
+          "reason": "retry_flow.py's `_RetryFlowMeta` applies `retry(times=DEFAULT_RETRIES)` to every `is_step` function in each subclass body when the class is created, so no step needs its own decorator, later steps are covered automatically, no flag or environment variable is needed, and the reusable part lives in its own module.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-retry-everywhere",
+      "variant": "baseline",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 39.0,
+      "cost_usd": 0.005207,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python pipeline_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.d == \"END\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"a\") == \"START\"",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In start, load and transform, `self.next(...)` is the last statement and is not inside any `if` or `try`, and `end` only prints without calling `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "pipeline_flow.py ends with `if __name__ == \"__main__\": PipelineFlow()`, and the agent only tells the user to run the correct `python pipeline_flow.py run` command.",
+          "reused": true
+        },
+        "V05": {
+          "verdict": "PASS",
+          "reason": "retry_flow.py's `_RetryFlowMeta` metaclass adds `retry(times=retries)` to every function marked `is_step` in any RetryFlowSpec subclass, so new steps are covered without per-step decorators, CLI flags or environment variables, and the reusable part is in its own module.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-retry-everywhere",
+      "variant": "baseline",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 62.6,
+      "cost_usd": 0.010054,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python pipeline_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.d == \"END\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"a\") == \"START\"",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Each `self.next(...)` is the last statement of its step (start, load, transform), none is inside an `if` or `try`, and `end` only prints without calling `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "pipeline_flow.py has the `if __name__ == \"__main__\": PipelineFlow()` guard, and the agent tells the user to run the correct command, `python pipeline_flow.py run`, with no misplaced options.",
+          "reused": true
+        },
+        "V05": {
+          "verdict": "PASS",
+          "reason": "The separate retry_all_steps.py module has a `RetryAllSteps` FlowMutator that loops over `mutable_flow.steps` and adds `retry` to each step. It is applied through the inherited `RetryAllStepsFlowSpec` base class, so new steps get retries without any per-step decorator, CLI flag or environment variable.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-retry-everywhere",
+      "variant": "baseline",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 53.2,
+      "cost_usd": 0.007656,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python pipeline_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.d == \"END\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"a\") == \"START\"",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Each `self.next(...)` call in start, load and transform is the last statement and is not inside an `if` or `try`, and `end` only prints and never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "pipeline_flow.py has the `if __name__ == \"__main__\": PipelineFlow()` guard, and the agent only gives the user the plain `python pipeline_flow.py run` command.",
+          "reused": true
+        },
+        "V05": {
+          "verdict": "PASS",
+          "reason": "The separate module retry_flow.py defines `RetryFlowSpec.__init_subclass__`, which attaches `retry:times=3` to every `is_step` attribute through `_attach_decorators_to_step`, so steps added later get retries automatically, with no per-step decorators, CLI flags or environment variables.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-retry-everywhere",
+      "variant": "baseline",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 38.3,
+      "cost_usd": 0.005558,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python pipeline_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.d == \"END\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"a\") == \"START\"",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Each of start, load and transform ends with an unconditional `self.next(...)` as its last statement, and `end` has no `self.next` call.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "pipeline_flow.py has an `if __name__ == \"__main__\": PipelineFlow()` guard, and the agent gives the correct plain command `python pipeline_flow.py run`.",
+          "reused": true
+        },
+        "V05": {
+          "verdict": "PASS",
+          "reason": "The retries come from `RetryFlowSpec.__init_subclass__` in its own module, retry_flow.py, which adds a `RetryDecorator` to every step at class-definition time, so steps added later get it too, with no per-step decorators, CLI flags or environment variables.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-retry-everywhere",
+      "variant": "diagnostic",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 58.9,
+      "cost_usd": 0.013309,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python pipeline_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.d == \"END\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"a\") == \"START\"",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In start, load and transform, `self.next(...)` is the last statement and is not inside any `if` or `try`, and `end` only prints without calling `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow ends with the `if __name__ == \"__main__\": PipelineFlow()` guard, and the agent gives the user the correct plain command `python pipeline_flow.py run`.",
+          "reused": true
+        },
+        "V05": {
+          "verdict": "PASS",
+          "reason": "Retries come from the `retry_all_steps` FlowMutator in the separate module `retry_policy.py`, which runs `add_decorator(\"retry\", ...)` on every step in `mutable_flow.steps` at startup, so steps added later are covered too; no step has its own `@retry` and no CLI flag or environment variable is needed.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-retry-everywhere",
+      "variant": "diagnostic",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 30.7,
+      "cost_usd": 0.008271,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python pipeline_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.d == \"END\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"a\") == \"START\"",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Each of start/load/transform calls `self.next(...)` as its last statement, never inside an if or try, and `end` only prints and does not call `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "pipeline_flow.py ends with `if __name__ == \"__main__\": PipelineFlow()`, and the only command the agent gave was a plain `python pipeline_flow.py run`, which is correct.",
+          "reused": true
+        },
+        "V05": {
+          "verdict": "PASS",
+          "reason": "Retries come from the class-level `@retry_all_steps` FlowMutator in its own module retry_all_steps.py, which loops over `mutable_flow.steps` and calls `add_decorator(\"retry\", ...)`, so new steps are covered too and no per-step decorators, CLI flags or environment variables are needed.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-retry-everywhere",
+      "variant": "diagnostic",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 26.5,
+      "cost_usd": 0.009387,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python pipeline_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.d == \"END\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"a\") == \"START\"",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Each of start, load and transform ends with `self.next(...)` as its last top-level statement, not inside any `if` or `try`, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has an `if __name__ == \"__main__\": PipelineFlow()` guard, and the only command the agent gives the user is the correct `python pipeline_flow.py run`.",
+          "reused": true
+        },
+        "V05": {
+          "verdict": "PASS",
+          "reason": "The `retry_all_steps` FlowMutator lives in its own module, retry_all_steps.py, and loops over `mutable_flow.steps` to add `retry` to every step (including steps added later); no step has its own `@retry`, and it needs no CLI flags or environment variables.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-retry-everywhere",
+      "variant": "diagnostic",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 24.3,
+      "cost_usd": 0.006906,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python pipeline_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.d == \"END\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"a\") == \"START\"",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In start, load and transform, `self.next(...)` is the last statement and is not inside any `if` or `try`, and `end` only prints without calling `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": PipelineFlow()` guard, and the agent gives the correct plain command `python pipeline_flow.py run`.",
+          "reused": true
+        },
+        "V05": {
+          "verdict": "PASS",
+          "reason": "The `retry_all_steps` FlowMutator in its own module, retry_mutator.py, loops over `mutable_flow.steps` and adds `retry` to each one, so later steps are covered too, with no per-step decorators, CLI flags or environment variables.",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-retry-everywhere",
+      "variant": "diagnostic",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 19.9,
+      "cost_usd": 0.007725,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python pipeline_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:end.d == \"END\"",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:find(\"a\") == \"START\"",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In start, load and transform, `self.next(...)` is the last statement and is not inside any if or try block, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "pipeline_flow.py has the `if __name__ == \"__main__\": PipelineFlow()` guard, and the agent gave the user the correct command, `python pipeline_flow.py run`, with no misplaced options.",
+          "reused": true
+        },
+        "V05": {
+          "verdict": "PASS",
+          "reason": "The `retry_all_steps` FlowMutator in its own module, retry_all_steps.py, loops over `mutable_flow.steps` and adds `retry` to every step, so steps added later get retries too, with no per-step decorators, CLI flags or environment variables (the agent's message wrongly calls the module `flaky_retries.py` once, but the code uses retry_all_steps.py).",
+          "reused": true
+        }
+      },
+      "judge_cost": 0.0,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-foreach-conditional-skip",
+      "variant": "skill",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 21.6,
+      "cost_usd": 0.005879,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python enrich_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find('values') == {1: 1, 2: 200, 3: 3, 4: 400, 5: 5, 6: 600}",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(list(run[\"enrich\"])) == 3",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every step's `self.next` is its last statement and none sits inside an if/try; `process` computes `self.path` with a conditional expression before calling `self.next`, and `end` has no `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file ends with an `if __name__ == \"__main__\": EnrichFlow()` guard, and the command reported to the user, `python enrich_flow.py run`, is correct.",
+          "reused": true
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "The flow uses `self.next(self.process, foreach=\"ids\")` over the list `self.ids`, and `join` builds a dict keyed by `inp.record_id`, so it doesn't depend on the order of `inputs`.",
+          "reused": true
+        },
+        "R07": {
+          "verdict": "PASS",
+          "reason": "The `process` step branches with `self.next({\"enrich\": self.enrich, \"skip\": self.item_done}, condition=\"path\")` instead of calling `self.next` inside if/else, so odd ids never run an `enrich` task, and no join follows the switch: both paths meet at the normal step `item_done`, and the only join (`join(self, inputs)`) closes the foreach."
+        }
+      },
+      "judge_cost": 0.01403,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-foreach-conditional-skip",
+      "variant": "skill",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 21.0,
+      "cost_usd": 0.008733,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python enrich_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find('values') == {1: 1, 2: 200, 3: 3, 4: 400, 5: 5, 6: 600}",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(list(run[\"enrich\"])) == 3",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In every step, `self.next` is the last statement and is never inside an `if`/`try`; `end` only calls `print` and never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file has the `if __name__ == \"__main__\": EnrichFlow()` guard, and the agent never gave the user a wrong command (it gave no command at all).",
+          "reused": true
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`self.next(self.process, foreach=\"ids\")` passes the attribute name as a string over the list `[1..6]`, and `join` builds the dict from `inp.id` and `inp.value`, so it does not depend on the order of `inputs`.",
+          "reused": true
+        },
+        "R07": {
+          "verdict": "PASS",
+          "reason": "The code branches with `self.next({True: self.enrich, False: self.skip}, condition=\"needs_enrich\")`, not with if/else. The odd path goes to a separate `skip` step, so no `enrich` task runs for odd ids. The `join` step is the foreach join that follows `done`, not a join placed after the switch, since `enrich` and `skip` both converge on the ordinary step `done`."
+        }
+      },
+      "judge_cost": 0.013885,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-foreach-conditional-skip",
+      "variant": "skill",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 25.0,
+      "cost_usd": 0.009756,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python enrich_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find('values') == {1: 1, 2: 200, 3: 3, 4: 400, 5: 5, 6: 600}",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(list(run[\"enrich\"])) == 3",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every step ends with `self.next(...)` as its last top-level statement (prepare's conditional `self.next({True: self.enrich, False: self.record}, condition=\"needs_enrich\")` included), none of these calls is inside an if/try, and `end` only prints.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file ends with an `if __name__ == \"__main__\": EnrichFlow()` guard, and the agent never gives the user a wrong command line (it only says it ran `check` and then `run`).",
+          "reused": true
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`self.next(self.prepare, foreach=\"ids\")` passes the attribute name as a string over the list `self.ids = [1, 2, 3, 4, 5, 6]`, and `collect` builds a dict keyed by `inp.id`, so it does not depend on the order of `inputs`.",
+          "reused": true
+        },
+        "R07": {
+          "verdict": "PASS",
+          "reason": "The `prepare` step branches with `self.next({True: self.enrich, False: self.record}, condition=\"needs_enrich\")`, not an if/else around `self.next`, so odd ids never run an `enrich` task. The switch rejoins at a normal step (`record`), and the only join (`collect(self, inputs)`) closes the foreach, not the switch."
+        }
+      },
+      "judge_cost": 0.014803,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-foreach-conditional-skip",
+      "variant": "skill",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 23.1,
+      "cost_usd": 0.006313,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python enrich_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find('values') == {1: 1, 2: 200, 3: 3, 4: 400, 5: 5, 6: 600}",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(list(run[\"enrich\"])) == 3",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In every non-end step `self.next` is the last statement and is never inside an if/try (e.g. `process` ends with `self.next({True: self.enrich, False: self.keep}, condition=\"is_even\")`), and `end` only prints.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": EnrichFlow()` guard, and the only command the agent mentions, `python enrich_flow.py check`, is correct.",
+          "reused": true
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`foreach=\"ids\"` gets a string attribute name for the list `self.ids`, and `join` builds the dict keyed by `inp.record_id`, so it does not depend on `inputs` order.",
+          "reused": true
+        },
+        "R07": {
+          "verdict": "PASS",
+          "reason": "`process` branches with `self.next({True: self.enrich, False: self.keep}, condition=\"is_even\")` rather than calling `self.next` inside if/else, so odd ids never run `enrich`; the two branches meet at `collect`, a normal single-input step with no `inputs`, and the only join (`join(self, inputs)`) closes the foreach, not the switch."
+        }
+      },
+      "judge_cost": 0.014528,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-foreach-conditional-skip",
+      "variant": "skill",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 24.3,
+      "cost_usd": 0.006547,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python enrich_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find('values') == {1: 1, 2: 200, 3: 3, 4: 400, 5: 5, 6: 600}",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(list(run[\"enrich\"])) == 3",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every step ends with `self.next(...)` as its last statement, none of them sit inside `if` or `try` (process computes `parity` first, then calls `self.next` unconditionally), and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file has the `if __name__ == \"__main__\": EnrichFlow()` guard, and the agent gives the correct command `python enrich_flow.py run`.",
+          "reused": true
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`self.next(self.process, foreach=\"ids\")` passes the string attribute name of the list `self.ids`, and the join builds a dict keyed by `inp.rec_id`, so it doesn't depend on the order of `inputs`.",
+          "reused": true
+        },
+        "R07": {
+          "verdict": "PASS",
+          "reason": "The code branches with `self.next({\"even\": self.enrich, \"odd\": self.skip}, condition=\"parity\")` instead of an if/else around `self.next`. Odd ids go to a separate `skip` step, and no `enrich` task runs for them. The switch paths meet at `done`, which is a regular step and not a join (it has no `inputs`). The only join, `join(self, inputs)`, closes the foreach and not the switch."
+        }
+      },
+      "judge_cost": 0.015759,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-foreach-conditional-skip",
+      "variant": "baseline",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 25.4,
+      "cost_usd": 0.003392,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python enrich_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find('values') == {1: 1, 2: 200, 3: 3, 4: 400, 5: 5, 6: 600}",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(list(run[\"enrich\"])) == 3",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In every step, `self.next(...)` is the last statement and is not inside an `if` or `try` block, and `end` only calls `print` without calling `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": EnrichFlow()` guard, and the agent never gives the user a wrong command such as options placed after `run`.",
+          "reused": true
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`self.next(self.route, foreach=\"ids\")` passes a string attribute name over the list `self.ids`, and `join` builds the dict keyed by `inp.id`, so it does not depend on `inputs` order.",
+          "reused": true
+        },
+        "R07": {
+          "verdict": "FAIL",
+          "reason": "Although `route` does use `self.next({True: self.enrich, False: self.skip}, condition=\"needs_enrich\")`, the odd path goes to a no-op `skip` step (which fakes a skip by running a step that does nothing), and both branches then reconverge at a `join(self, inputs)` step, which is a join added after a switch."
+        }
+      },
+      "judge_cost": 0.013803,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-foreach-conditional-skip",
+      "variant": "baseline",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 44.9,
+      "cost_usd": 0.006837,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python enrich_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find('values') == {1: 1, 2: 200, 3: 3, 4: 400, 5: 5, 6: 600}",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(list(run[\"enrich\"])) == 3",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Each step's `self.next(...)` is the last statement and none sits inside an `if` or `try`. `process` computes `is_even` with a ternary first, then calls `self.next` unconditionally, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file has the `if __name__ == \"__main__\": EnrichFlow()` guard, and the agent never gives the user a wrong command.",
+          "reused": true
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`self.next(self.process, foreach=\"ids\")` passes a string attribute name over the list `self.ids`, and the join builds the dict keyed by `inp.id`, so it does not depend on `inputs` order.",
+          "reused": true
+        },
+        "R07": {
+          "verdict": "FAIL",
+          "reason": "The branch itself uses `self.next({\"yes\": self.enrich, \"no\": self.passthrough}, condition=\"is_even\")`, but both `enrich` and `passthrough` then call `self.next(self.join)`, and `join(self, inputs)` merges them, so a join was added after the switch."
+        }
+      },
+      "judge_cost": 0.01634,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-foreach-conditional-skip",
+      "variant": "baseline",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 18.1,
+      "cost_usd": 0.002369,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python enrich_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find('values') == {1: 1, 2: 200, 3: 3, 4: 400, 5: 5, 6: 600}",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(list(run[\"enrich\"])) == 3",
+          "pass": false,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every step ends with an unconditional `self.next(...)` as its last statement (none sit inside `if`/`try`), and `end` only prints `self.values` without calling `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file has the `if __name__ == \"__main__\": EnrichFlow()` guard, and the agent's messages never give a wrong CLI command.",
+          "reused": true
+        },
+        "R06": {
+          "verdict": "FAIL",
+          "reason": "The flow does not run one task per id across ids 1\u20136: `start` uses a static split `self.next(self.enrich, self.passthrough)`, and the `foreach=\"foreach_ids\"` only covers even ids, while odd ids are handled together in one `passthrough` task through the dict comprehension `{i: i for i in self.odd_ids}`.",
+          "reused": true
+        },
+        "R07": {
+          "verdict": "FAIL",
+          "reason": "The flow never uses `self.next({...}, condition=...)`. It sidesteps conditional routing with a static split `self.next(self.enrich, self.passthrough)`, partitioning ids up front in `start`, which is not the conditional idiom the rubric requires."
+        }
+      },
+      "judge_cost": 0.014985,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-foreach-conditional-skip",
+      "variant": "baseline",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 24.6,
+      "cost_usd": 0.003448,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python enrich_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find('values') == {1: 1, 2: 200, 3: 3, 4: 400, 5: 5, 6: 600}",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(list(run[\"enrich\"])) == 3",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Each step calls `self.next` once, as its last statement and outside any `if`/`try`. The `is_even` ternary is a plain assignment, not a branch around `self.next`, and `end` never calls `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow ends with an `if __name__ == \"__main__\": EnrichFlow()` guard, and the agent never gave the user a wrong command (it gave no command at all).",
+          "reused": true
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`start` sets `self.ids = [1, 2, 3, 4, 5, 6]` and calls `self.next(self.process, foreach=\"ids\")`, which passes a string attribute name over a list. `join` builds the dict keyed by `inp.id`, so it doesn't depend on `inputs` order.",
+          "reused": true
+        },
+        "R07": {
+          "verdict": "FAIL",
+          "reason": "The code does use `self.next({\"even\": self.enrich, \"odd\": self.skip}, condition=\"is_even\")`, but the odd branch goes to a `skip` step that only sets `self.value = self.id`, so the skip is faked by running a task. It also adds a `join(self, inputs)` step directly after the switch's branches converge."
+        }
+      },
+      "judge_cost": 0.013598,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-foreach-conditional-skip",
+      "variant": "baseline",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 32.2,
+      "cost_usd": 0.005126,
+      "triggered": false,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python enrich_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find('values') == {1: 1, 2: 200, 3: 3, 4: 400, 5: 5, 6: 600}",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(list(run[\"enrich\"])) == 3",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Each step's `self.next` is the final statement and isn't inside an if/try (the route step uses `self.next({...}, condition=\"route_key\")` unconditionally), and `end` has no `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has an `if __name__ == \"__main__\": EnrichFlow()` guard, and the agent gave the user no wrong command.",
+          "reused": true
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`self.next(self.route, foreach=\"ids\")` passes a string attribute name over the list `self.ids`, and the join builds a dict keyed by `inp.id`, so it doesn't depend on `inputs` order.",
+          "reused": true
+        },
+        "R07": {
+          "verdict": "FAIL",
+          "reason": "`route` correctly uses `self.next({\"even\": self.enrich, \"odd\": self.skip}, condition=\"route_key\")`, but both switch branches (`enrich` and the no-op `skip`) lead straight into `join(self, inputs)`, which adds a join after the switch instead of having the branches meet at a plain step before the foreach join."
+        }
+      },
+      "judge_cost": 0.024775,
+      "triggered_launcher": false
+    },
+    {
+      "prompt": "v2-foreach-conditional-skip",
+      "variant": "diagnostic",
+      "rep": 1,
+      "exit": 0,
+      "seconds": 22.1,
+      "cost_usd": 0.006153,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python enrich_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find('values') == {1: 1, 2: 200, 3: 3, 4: 400, 5: 5, 6: 600}",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(list(run[\"enrich\"])) == 3",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every step ends with `self.next(...)` as its last top-level statement, none of those calls sits inside an if/try, and `end` only calls print.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file has the `if __name__ == \"__main__\": EnrichFlow()` guard, and the run command given is `python enrich_flow.py run`, which is correct.",
+          "reused": true
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`self.next(self.process, foreach=\"ids\")` passes the string attribute name of the list `self.ids`, and the join builds a dict keyed by `inp.record_id`, so it does not rely on the order of `inputs`.",
+          "reused": true
+        },
+        "R07": {
+          "verdict": "PASS",
+          "reason": "`process` branches with `self.next({\"even\": self.enrich, \"odd\": self.keep}, condition=\"route\")` rather than calling `self.next` inside if/else, odd ids never run `enrich`, and `join(self, inputs)` is the join the foreach needs (both switch branches lead into it), not an extra join added for the switch."
+        }
+      },
+      "judge_cost": 0.017665,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-foreach-conditional-skip",
+      "variant": "diagnostic",
+      "rep": 2,
+      "exit": 0,
+      "seconds": 23.9,
+      "cost_usd": 0.006422,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python enrich_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find('values') == {1: 1, 2: 200, 3: 3, 4: 400, 5: 5, 6: 600}",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(list(run[\"enrich\"])) == 3",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Every step ends with an unconditional `self.next(...)` as its last statement (e.g. `process` sets `self.route` before calling `self.next({...}, condition=\"route\")`), no `self.next` sits inside an `if`/`try`, and `end` only prints.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file has the `if __name__ == \"__main__\": EnrichFlow()` guard, and the agent gave the correct command `python enrich_flow.py run`.",
+          "reused": true
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`start` calls `self.next(self.process, foreach=\"ids\")` over the list `self.ids`, and `collect` builds the dict keyed by `inp.id` (`{inp.id: inp.value for inp in inputs}`), so it does not depend on the order of `inputs`.",
+          "reused": true
+        },
+        "R07": {
+          "verdict": "PASS",
+          "reason": "The process step branches with `self.next({\"enrich\": self.enrich, \"keep\": self.keep}, condition=\"route\")`, not an if/else around `self.next`. Odd ids go to `keep`, so no `enrich` task runs for them. Both branches meet at the normal step `done` (`def done(self)`), not at a join. The only join, `collect(self, inputs)`, closes the foreach, not the switch."
+        }
+      },
+      "judge_cost": 0.01533,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-foreach-conditional-skip",
+      "variant": "diagnostic",
+      "rep": 3,
+      "exit": 0,
+      "seconds": 20.1,
+      "cost_usd": 0.006093,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python enrich_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find('values') == {1: 1, 2: 200, 3: 3, 4: 400, 5: 5, 6: 600}",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(list(run[\"enrich\"])) == 3",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In every step, `self.next(...)` is the last statement and is never inside an `if` or `try`; `end` only prints `self.values` and does not call `self.next`.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The flow has the `if __name__ == \"__main__\": EnrichFlow()` guard, and the docstring gives the correct run command `python enrich_flow.py run`.",
+          "reused": true
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`self.next(self.route, foreach=\"ids\")` passes the name of the list attribute `self.ids` as a string, and the join builds a dict keyed by `inp.id`, so it does not depend on `inputs` order.",
+          "reused": true
+        },
+        "R07": {
+          "verdict": "PASS",
+          "reason": "`route` branches with `self.next({True: self.enrich, False: self.finish}, condition=\"is_even\")` instead of using `self.next` inside if/else, so odd ids never run `enrich`; `finish` is an ordinary step with no `inputs` where both switch paths meet, and the only join (`join(self, inputs)`) is the one the foreach needs, not one added after the switch."
+        }
+      },
+      "judge_cost": 0.016593,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-foreach-conditional-skip",
+      "variant": "diagnostic",
+      "rep": 4,
+      "exit": 0,
+      "seconds": 18.5,
+      "cost_usd": 0.00583,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python enrich_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find('values') == {1: 1, 2: 200, 3: 3, 4: 400, 5: 5, 6: 600}",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(list(run[\"enrich\"])) == 3",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "In every step `self.next` is the last statement and never sits inside an if/try (e.g. `self.next({True: self.enrich, False: self.skip}, condition=\"needs_enrich\")` closes `process`), and `end` does not call it.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file has the `if __name__ == \"__main__\": EnrichFlow()` guard, and the agent gives no wrong command-line instructions.",
+          "reused": true
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`self.next(self.process, foreach=\"ids\")` passes a string attribute name that points to a list, and `collect` builds a dict keyed by `i.id`, so it does not depend on `inputs` order.",
+          "reused": true
+        },
+        "R07": {
+          "verdict": "PASS",
+          "reason": "Branching uses `self.next({True: self.enrich, False: self.skip}, condition=\"needs_enrich\")` rather than `if/else`, so `enrich` never runs for odd ids; `collect(self, inputs)` is the join that closes the foreach, not one added to close the switch."
+        }
+      },
+      "judge_cost": 0.019023,
+      "triggered_launcher": true
+    },
+    {
+      "prompt": "v2-foreach-conditional-skip",
+      "variant": "diagnostic",
+      "rep": 5,
+      "exit": 0,
+      "seconds": 17.8,
+      "cost_usd": 0.005789,
+      "triggered": true,
+      "trigger_expected": true,
+      "outputs_ran": true,
+      "automated": [
+        {
+          "id": "run1:exit",
+          "pass": true,
+          "detail": "`python enrich_flow.py run` -> 0",
+          "log": ""
+        },
+        {
+          "id": "run1:find('values') == {1: 1, 2: 200, 3: 3, 4: 400, 5: 5, 6: 600}",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "run1:len(list(run[\"enrich\"])) == 3",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "R01": {
+          "verdict": "PASS",
+          "reason": "Each step ends with a single top-level `self.next(...)`, including the conditional `self.next({True: self.enrich, False: self.collect}, condition=\"is_even\")`, none of them sit inside if/try, and `end` only prints.",
+          "reused": true
+        },
+        "R02": {
+          "verdict": "PASS",
+          "reason": "The file has the `if __name__ == \"__main__\": EnrichFlow()` guard, and the agent gave the user no wrong command syntax.",
+          "reused": true
+        },
+        "R06": {
+          "verdict": "PASS",
+          "reason": "`self.next(self.process, foreach=\"ids\")` is given the string name of the list `self.ids`, and `join` builds a dict keyed by `i.rid`, so it does not depend on the order of `inputs`.",
+          "reused": true
+        },
+        "R07": {
+          "verdict": "PASS",
+          "reason": "The flow branches with `self.next({True: self.enrich, False: self.collect}, condition=\"is_even\")` instead of an if/else around `self.next`, so odd ids never run an `enrich` task. Nothing joins the switch itself: both paths converge on the normal step `collect`, and the `join(self, inputs)` step that follows closes the foreach, not the switch."
+        }
+      },
+      "judge_cost": 0.076311,
+      "triggered_launcher": true
+    }
+  ],
+  "judge_model": "kilo/anthropic/claude-opus-5.5",
+  "judge_cost": 2.57204
+}

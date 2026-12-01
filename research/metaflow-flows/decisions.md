@@ -644,3 +644,69 @@ and who decided.
   untested at N=6. If sessions fail for harness reasons, those are eval bugs, re-run
   sequentially.
 - **Who:** User (parallel). Agent (isolation design).
+
+### D40 · 2026-12-01 · Check run setup: no skill/prompt/rubric edits; tooling for diagnostic, hard stops, load report
+- **Decision:** tonight's run checks results only. Only scripts changed (commit `97ffeb3`
+  before launch):
+  - `run_evals.py`:
+    - `--variant all|diagnostic`
+    - `--budget` (agent USD) and `--max-harness-errors` hard stops. A harness error is a
+      non-zero exit, a timeout, or 0 tokens.
+    - rep-major ordering, so every prompt/variant gets rep N before any rep N+1
+  - `grade.py`: renders every variant in the manifest; `--judge-budget`.
+  - `audit_leakage.py --rounds`; `compare_grades.py` handles diagnostic.
+  - New `skill_load_report.py`: first N tool calls per with-skill session, and whether
+    SKILL.md was loaded before the first write.
+- **Example verification:** run with `--docs` and saved to
+  `notes/verify-2026-12-01.txt`. All 13/13 pass, including a real `@pypi` resolution (41s).
+  It used the sandbox PyPI metaflow 2.19.41, because the repo `.venv` is an editable install
+  that broke while `sources/` was missing.
+- **Repo state found at session start:**
+  - `sources/` has been restored (metaflow at `2551e21`, the same commit as researched).
+  - There's a new user commit `ff3f5da` (`.gitignore` gains Kilo local data).
+  - Skill and evals are unchanged since `0cb7805` (0-line diff).
+- **Budget:** the user set a hard limit of $25. The launcher got `--budget 18` and the
+  grader `--judge-budget 5` (plus 1 for the raw re-judge), leaving headroom.
+- **Who:** User (scope, limits). Agent (tooling).
+
+### D41 · 2026-12-01 · Diagnostic variant
+- **Decision:** a third variant labeled **diagnostic**. The skill is installed exactly as in
+  `skill`, and the prompt is prefixed at launch with "Use the metaflow-flows skill for this
+  task: load it and follow it before writing any code." Prompt files aren't edited.
+  `meta.json` records the preamble. The judge sees the original prompt text, so verdicts
+  aren't influenced by it. Diagnostic sessions are excluded from the pass bar, and they're
+  reported in their own rows.
+- **Why:** to separate the skill's content (what it does when loaded) from triggering
+  (whether Haiku loads it).
+- **Options considered:** inject SKILL.md into the prompt. Rejected, because it would bypass
+  the harness's real loading path and the references.
+- **Who:** User (request). Agent (wording, mechanics).
+
+### D42 · 2026-12-01 · Check run results: v2.1 on Haiku, 5 reps, plus diagnostic
+- **Run:** 90 sessions run one at a time (`--parallel 1`) at commit `97ffeb3`, skill hash
+  `e3a9f14a4bce`. 0 harness errors, no stop triggered. Cost: agent $0.71 + judge $2.57 =
+  $3.29. Wall time 53 min.
+- **Results (combined, raw → v2.1):**
+  - skill: 96% → 96%
+  - baseline: 91% → 93%
+  - diagnostic: 97% → 97%
+
+  With-skill beats baseline under both gradings.
+- **Skill loading** (SKILL.md before code): skill 17/30, diagnostic 30/30. Without the hint,
+  loading depends on the prompt: 5/5 on config, namespace and foreach, but 0/5 on spin,
+  1/5 on retry, 2/5 on resume.
+- **Content gap confirmed:** on `v2-config-anywhere`, diagnostic sessions loaded SKILL.md
+  first in 5/5, yet only 1/5 used `yaml_parser`. So the YAML failure is a content-salience
+  problem in the skill, not a triggering problem. It's a candidate refinement: a hard rule
+  in SKILL.md.
+- **Leakage:** 0 sensitive-path calls, 0 baseline exposure (30 transcripts), 0 repo paths in
+  output. The 5 flagged non-sensitive hits are parser false positives (checked by hand).
+- **Note on raw vs corrected cost accounting:** the raw file's judge cost ($2.57) includes
+  the v2.1 judging it reused. It isn't additive with the v2.1 file ($2.27).
+- **Artifacts:** in `results/`:
+  - `2026-12-01-v2.1-haiku-check-summary.md` (start here)
+  - `.md` / `.v2.1.md` reports and grades
+  - `-raw-vs-v2.1.md`
+  - `-leakage.{md,json}`
+  - `-first-calls.md`
+- **Who:** Agent (execution). User reviews.

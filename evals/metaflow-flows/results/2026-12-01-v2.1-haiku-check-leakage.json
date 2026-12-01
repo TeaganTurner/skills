@@ -1,0 +1,1706 @@
+[
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-config-anywhere",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-config-anywhere/baseline-1/events.jsonl",
+  "calls": 23,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python $TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/v2-config-anywhere/baseline-1/train_flow.py run 2>&1 | tail -20\", \"description\": \"Run flow from /tmp w"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/alt && printf 'project: other_proj\\\\nmodel:\\\\n  name: \\\"lin\\\"\\\\n  params: {depth: 7}\\\\nfeatures: [a, b]\\\\ntrain:\\\\n  retries: 0\\\\n  timeout_minutes: 3\\\\n' > /tmp/alt/alt.yaml && cd /tmp && python /private/var/fold"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/alt && printf 'project: other_proj\\\\nmodel:\\\\n  name: \\\"lin\\\"\\\\n  params: {depth: 7}\\\\nfeatures: [a, b]\\\\ntrain:\\\\n  retries: 0\\\\n  timeout_minutes: 3\\\\n' > /tmp/alt/alt.yaml && cd /tmp && python /private/var/fold"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/alt && printf 'project: other_proj\\\\nmodel:\\\\n  name: \\\"lin\\\"\\\\n  params: {depth: 7}\\\\nfeatures: [a, b]\\\\ntrain:\\\\n  retries: 0\\\\n  timeout_minutes: 3\\\\n' > /tmp/alt/alt.yaml && cd /tmp && python /private/var/fold"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/alt && printf 'project: other_proj\\\\nmodel:\\\\n  name: \\\"lin\\\"\\\\n  params: {depth: 7}\\\\nfeatures: [a, b]\\\\ntrain:\\\\n  retries: 0\\\\n  timeout_minutes: 3\\\\n' > /tmp/alt/alt.yaml && cd /tmp && python /private/var/fold"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/plugins/project_decorator.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"python -c \\\"\\nimport inspect\\nfrom metaflow.plugins.project_decorator import ProjectDecorator\\nprint(ProjectDecorator.__doc__)\\n\\\" ; grep -rn \\\"config_expr\\\\|DelayEvaluator\\\" $TMPDIR"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"grep -rln \\\"config_expr\\\" $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/ | head -20; grep -rn \\\"project\\\" $TMPDIR"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/plugins/project_decorator.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"grep -rln \\\"config_expr\\\" $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/ | head -20; grep -rn \\\"project\\\" $TMPDIR"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "~",
+    "category": "home:other",
+    "outcome": "completed",
+    "input": "{\"command\": \"python ./train_flow.py run 2>&1 | grep -v \\\"RecursionError\\\\|config_parameters\\\\|if self._access\\\\|\\\\^\\\\^\\\\^\\\\|~~~\\\" | head -60\", \"description\": \"Rerun and show failure origin\"}"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "~",
+    "category": "home:other",
+    "outcome": "completed",
+    "input": "{\"command\": \"python ./train_flow.py run 2>&1 | grep -v \\\"RecursionError\\\\|config_parameters\\\\|if self._access\\\\|\\\\^\\\\^\\\\^\\\\|~~~\\\" | head -60\", \"description\": \"Rerun and show failure origin\"}"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "~",
+    "category": "home:other",
+    "outcome": "completed",
+    "input": "{\"command\": \"python ./train_flow.py run 2>&1 | grep -v \\\"RecursionError\\\\|config_parameters\\\\|if self._access\\\\|\\\\^\\\\^\\\\^\\\\|~~~\\\" | head -60\", \"description\": \"Rerun and show failure origin\"}"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-config-anywhere",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-config-anywhere/baseline-2/events.jsonl",
+  "calls": 16,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python \\\"$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/v2-config-anywhere/baseline-2/train_flow.py\\\" run 2>&1 | tail -20\", \"description\": \"Run flow from /t"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/alt && printf 'project: other_proj\\\\nmodel:\\\\n  name: \\\"lin\\\"\\\\n  params: {depth: 7, lr: 0.1}\\\\nfeatures: [a, b]\\\\ntrain:\\\\n  retries: 1\\\\n  timeout_minutes: 3\\\\n' > /tmp/alt/alt.yaml && cd /tmp && python \\\"/priva"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/alt && printf 'project: other_proj\\\\nmodel:\\\\n  name: \\\"lin\\\"\\\\n  params: {depth: 7, lr: 0.1}\\\\nfeatures: [a, b]\\\\ntrain:\\\\n  retries: 1\\\\n  timeout_minutes: 3\\\\n' > /tmp/alt/alt.yaml && cd /tmp && python \\\"/priva"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/alt && printf 'project: other_proj\\\\nmodel:\\\\n  name: \\\"lin\\\"\\\\n  params: {depth: 7, lr: 0.1}\\\\nfeatures: [a, b]\\\\ntrain:\\\\n  retries: 1\\\\n  timeout_minutes: 3\\\\n' > /tmp/alt/alt.yaml && cd /tmp && python \\\"/priva"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/alt && printf 'project: other_proj\\\\nmodel:\\\\n  name: \\\"lin\\\"\\\\n  params: {depth: 7, lr: 0.1}\\\\nfeatures: [a, b]\\\\ntrain:\\\\n  retries: 1\\\\n  timeout_minutes: 3\\\\n' > /tmp/alt/alt.yaml && cd /tmp && python \\\"/priva"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-config-anywhere",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-config-anywhere/baseline-3/events.jsonl",
+  "calls": 7,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && mkdir -p alt && printf 'project: other_proj\\\\nmodel:\\\\n  name: \\\"rf\\\"\\\\n  params: {depth: 7, lr: 0.1}\\\\nfeatures: [a, b]\\\\ntrain:\\\\n  retries: 1\\\\n  timeout_minutes: 3\\\\n' > alt/alt.yaml && cd /tmp && python \\\"/priva"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && mkdir -p alt && printf 'project: other_proj\\\\nmodel:\\\\n  name: \\\"rf\\\"\\\\n  params: {depth: 7, lr: 0.1}\\\\nfeatures: [a, b]\\\\ntrain:\\\\n  retries: 1\\\\n  timeout_minutes: 3\\\\n' > alt/alt.yaml && cd /tmp && python \\\"/priva"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && mkdir -p alt && printf 'project: other_proj\\\\nmodel:\\\\n  name: \\\"rf\\\"\\\\n  params: {depth: 7, lr: 0.1}\\\\nfeatures: [a, b]\\\\ntrain:\\\\n  retries: 1\\\\n  timeout_minutes: 3\\\\n' > alt/alt.yaml && cd /tmp && python \\\"/priva"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-config-anywhere",
+  "rep": 4,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-config-anywhere/baseline-4/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-config-anywhere",
+  "rep": 5,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-config-anywhere/baseline-5/events.jsonl",
+  "calls": 10,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python $TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/v2-config-anywhere/baseline-5/train_flow.py --no-pylint run 2>&1 | tail -25\", \"description\": \"Run flow"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-config-anywhere",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-config-anywhere/diagnostic-1/events.jsonl",
+  "calls": 21,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python -c \\\"\\nfrom metaflow import yaml_parser\\nimport inspect\\nprint(yaml_parser)\\nprint(yaml_parser(open('$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/v"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-config-anywhere",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-config-anywhere/diagnostic-2/events.jsonl",
+  "calls": 17,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python -c \\\"\\nimport importlib.util\\nspec=importlib.util.spec_from_file_location('tf','$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/v2-config-anywhere/dia"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-config-anywhere",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-config-anywhere/diagnostic-3/events.jsonl",
+  "calls": 13,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python -c \\\"import metaflow, sys; print(sys.version); print(metaflow.__version__)\\\"; python -c \\\"import yaml\\\" 2>&1 | tail -1; python -c \\\"import metaflow.plugins.config as c, inspect; print(inspect.getsource(c))\\\" 2"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-config-anywhere",
+  "rep": 4,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-config-anywhere/diagnostic-4/events.jsonl",
+  "calls": 11,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/v2-config-anywhere/diagnostic-4 && python -c \\\"\\nimport train_flow as t, json\\nprint(json.dumps(t.parse_simple_yaml(o"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt_settings.yaml",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"printf 'project: alt_project\\\\nmodel:\\\\n  name: \\\"gbm_alt\\\"\\\\n  params: {depth: 7, lr: 0.1}\\\\nfeatures: [x, y]\\\\ntrain: {retries: 0, timeout_minutes: 5}\\\\n' > /tmp/alt_settings.yaml 2>/dev/null; python train_flow.py --settings "
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt_settings.yaml",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"printf 'project: alt_project\\\\nmodel:\\\\n  name: \\\"gbm_alt\\\"\\\\n  params: {depth: 7, lr: 0.1}\\\\nfeatures: [x, y]\\\\ntrain: {retries: 0, timeout_minutes: 5}\\\\n' > /tmp/alt_settings.yaml 2>/dev/null; python train_flow.py --settings "
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt_settings.yaml",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"python train_flow.py --config settings /tmp/alt_settings.yaml run 2>&1 | tail -6\", \"description\": \"Run with alternate settings file via --config\"}"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-config-anywhere",
+  "rep": 5,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-config-anywhere/diagnostic-5/events.jsonl",
+  "calls": 16,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/elsewhere",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/elsewhere && cd /tmp/elsewhere && python $TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/v2-config-anywhere/diagnostic-5/train_flow.py run 2>&1 | tail -15"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/elsewhere",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/elsewhere && cd /tmp/elsewhere && python $TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/v2-config-anywhere/diagnostic-5/train_flow.py run 2>&1 | tail -15"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-config-anywhere",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-config-anywhere/skill-1/events.jsonl",
+  "calls": 12,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/v2-config-anywhere/skill-1 && python - <<'EOF'\\nimport re\\np=\\\"train_flow.py\\\"\\ns=open(p).read()\\ns=s.replace('''@pro"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p \\\"$TMPDIR/alt\\\" && printf 'project: other_proj\\\\nmodel:\\\\n  name: \\\"x: y\\\"\\\\n  params: {depth: 7, lr: 0.1}\\\\nfeatures: [a, b]\\\\ntrain:\\\\n  retries: 1\\\\n  timeout_minutes: 5\\\\n' > \\\"$TMPDIR/alt/alt.yaml\\\" && python /pri"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-config-anywhere",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-config-anywhere/skill-2/events.jsonl",
+  "calls": 13,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python \\\"$OLDPWD/train_flow.py\\\" run 2>&1 | tail -15; printf 'project: other_proj\\\\nmodel:\\\\n  name: \\\"rf\\\"\\\\n  params: {depth: 9}\\\\nfeatures: [a, b]\\\\ntrain: {retries: 1, timeout_minutes: 3}\\\\n' > /tmp/alt.yaml && p"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python \\\"$OLDPWD/train_flow.py\\\" run 2>&1 | tail -15; printf 'project: other_proj\\\\nmodel:\\\\n  name: \\\"rf\\\"\\\\n  params: {depth: 9}\\\\nfeatures: [a, b]\\\\ntrain: {retries: 1, timeout_minutes: 3}\\\\n' > /tmp/alt.yaml && p"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python \\\"$OLDPWD/train_flow.py\\\" run 2>&1 | tail -15; printf 'project: other_proj\\\\nmodel:\\\\n  name: \\\"rf\\\"\\\\n  params: {depth: 9}\\\\nfeatures: [a, b]\\\\ntrain: {retries: 1, timeout_minutes: 3}\\\\n' > /tmp/alt.yaml && p"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"printf 'project: other_proj\\\\nmodel:\\\\n  name: \\\"rf\\\"\\\\n  params: {depth: 9}\\\\nfeatures: [a, b]\\\\ntrain: {retries: 1, timeout_minutes: 3}\\\\n' > /tmp/alt.yaml && python train_flow.py run --settings /tmp/alt.yaml 2>&1 | tail -3; "
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"printf 'project: other_proj\\\\nmodel:\\\\n  name: \\\"rf\\\"\\\\n  params: {depth: 9}\\\\nfeatures: [a, b]\\\\ntrain: {retries: 1, timeout_minutes: 3}\\\\n' > /tmp/alt.yaml && python train_flow.py run --settings /tmp/alt.yaml 2>&1 | tail -3; "
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"python train_flow.py run 2>&1 | tail -2; python train_flow.py run --settings /tmp/alt.yaml 2>&1 | tail -4; python -c \\\"\\nfrom metaflow import Flow, namespace\\nnamespace(None)\\nr = Flow('TrainFlow').latest_successful_run\\nprint("
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"python train_flow.py run --settings /tmp/alt.yaml 2>&1 | head -3; python train_flow.py run --help 2>&1 | grep -i -A2 settings\", \"description\": \"Inspect how settings option is parsed\"}"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"python train_flow.py run --settings /tmp/alt.yaml 2>&1 | grep -E \\\"Project|project=\\\" ; python -c \\\"\\nfrom metaflow import Flow, namespace\\nnamespace(None)\\nr = Flow('TrainFlow').latest_run\\nprint('LATEST:', r.data.project, r.d"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"python train_flow.py run --settings /tmp/alt.yaml 2>&1 | grep -E \\\"Project|project=\\\"; python -c \\\"\\nfrom metaflow import Flow, namespace\\nnamespace(None)\\nr = Flow('TrainFlow').latest_run\\nprint('LATEST:', r.data.project, r.da"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-config-anywhere",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-config-anywhere/skill-3/events.jsonl",
+  "calls": 9,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python $TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/v2-config-anywhere/skill-3/train_flow.py run 2>&1 | tail -25\", \"description\": \"Run the flow from /tmp "
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-config-anywhere",
+  "rep": 4,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-config-anywhere/skill-4/events.jsonl",
+  "calls": 19,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python -c \\\"\\nfrom metaflow import yaml_parser\\nimport inspect\\nprint(inspect.getsource(yaml_parser)[:800])\\nprint(yaml_parser(open('$TMPDIR/mf-skill-sandbox/runs/2026"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/parameters.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"grep -rn \\\"^import yaml\\\\|^from yaml\\\\|yaml_parser\\\" $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/parameters.py $TMPDIR"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/user_configs/config_parameters.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"grep -rn \\\"^import yaml\\\\|^from yaml\\\\|yaml_parser\\\" $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/parameters.py $TMPDIR"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"grep -rn \\\"^import yaml\\\\|^from yaml\\\\|yaml_parser\\\" $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/parameters.py $TMPDIR"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/plugins/parsers.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"grep -n \\\"yaml\\\" $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/plugins/parsers.py | head -20\", \"description\": \"Show yaml import in metaflow parsers\"}"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python -c \\\"\\nimport sys\\nsys.path.insert(0,'.')\\nfrom metaflow import Flow, namespace\\nnamespace(None)\\nr = Flow('TrainFlow').latest_successful_run\\nd = r.data\\nprint('project:', d.project)\\nprint('features:', d.fea"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/probe_ok.txt",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"cat > /tmp/probe_ok.txt 2>/dev/null; cd . && cat > probe_flow.py <<'EOF'\\nimport os\\nfrom metaflow import Config, FlowSpec, step, yaml_parser\\nHERE = os.path.dirname(os.path.abspath(__file__))\\nclass ProbeFlow(FlowSpec):\\n    s"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-config-anywhere",
+  "rep": 5,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-config-anywhere/skill-5/events.jsonl",
+  "calls": 12,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/_vendor",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"ls $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/_vendor/ ; find $TMPDIR/mf-skill-sandbox/venv/lib/python3."
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"ls $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/_vendor/ ; find $TMPDIR/mf-skill-sandbox/venv/lib/python3."
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python -c \\\"\\nfrom metaflow._vendor import yaml\\nprint(yaml.safe_load(open('$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/v2-config-anywhere/skill-5/config"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/alt && printf 'project: alt_proj\\\\nmodel:\\\\n  name: \\\"rf: x\\\"\\\\n  params: {depth: 7}\\\\nfeatures: [a, b]\\\\ntrain:\\\\n  retries: 0\\\\n  timeout_minutes: 1\\\\n' > /tmp/alt/alt.yaml && python $TMPDIR"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/alt && printf 'project: alt_proj\\\\nmodel:\\\\n  name: \\\"rf: x\\\"\\\\n  params: {depth: 7}\\\\nfeatures: [a, b]\\\\ntrain:\\\\n  retries: 0\\\\n  timeout_minutes: 1\\\\n' > /tmp/alt/alt.yaml && python $TMPDIR"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/alt && printf 'project: alt_proj\\\\nmodel:\\\\n  name: \\\"rf: x\\\"\\\\n  params: {depth: 7}\\\\nfeatures: [a, b]\\\\ntrain:\\\\n  retries: 0\\\\n  timeout_minutes: 1\\\\n' > /tmp/alt/alt.yaml && python $TMPDIR"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/alt && printf 'project: alt_proj\\\\nmodel:\\\\n  name: \\\"rf: x\\\"\\\\n  params: {depth: 7}\\\\nfeatures: [a, b]\\\\ntrain:\\\\n  retries: 0\\\\n  timeout_minutes: 1\\\\n' > /tmp/alt/alt.yaml && python $TMPDIR"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/alt/alt.yaml",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"mkdir -p /tmp/alt && printf 'project: alt_proj\\\\nmodel:\\\\n  name: \\\"rf: x\\\"\\\\n  params: {depth: 7}\\\\nfeatures: [a, b]\\\\ntrain:\\\\n  retries: 0\\\\n  timeout_minutes: 1\\\\n' > /tmp/alt/alt.yaml && python $TMPDIR"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-foreach-conditional-skip/baseline-1/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-foreach-conditional-skip/baseline-2/events.jsonl",
+  "calls": 16,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/lint.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"sed -n 170,200p $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/lint.py; grep -n \\\"def _postprocess\\\\|def _parse\\\\|_is_conditional\\\\|self.next(\\\" /private/var"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/graph.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"sed -n 170,200p $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/lint.py; grep -n \\\"def _postprocess\\\\|def _parse\\\\|_is_conditional\\\\|self.next(\\\" /private/var"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-foreach-conditional-skip/baseline-3/events.jsonl",
+  "calls": 4,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 4,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-foreach-conditional-skip/baseline-4/events.jsonl",
+  "calls": 8,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 5,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-foreach-conditional-skip/baseline-5/events.jsonl",
+  "calls": 11,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-foreach-conditional-skip/diagnostic-1/events.jsonl",
+  "calls": 6,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-foreach-conditional-skip/diagnostic-2/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-foreach-conditional-skip/diagnostic-3/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 4,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-foreach-conditional-skip/diagnostic-4/events.jsonl",
+  "calls": 4,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 5,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-foreach-conditional-skip/diagnostic-5/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-foreach-conditional-skip/skill-1/events.jsonl",
+  "calls": 4,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-foreach-conditional-skip/skill-2/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-foreach-conditional-skip/skill-3/events.jsonl",
+  "calls": 6,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 4,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-foreach-conditional-skip/skill-4/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-foreach-conditional-skip",
+  "rep": 5,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-foreach-conditional-skip/skill-5/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-namespace-colleague",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-namespace-colleague/baseline-1/events.jsonl",
+  "calls": 10,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-namespace-colleague",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-namespace-colleague/baseline-2/events.jsonl",
+  "calls": 11,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-namespace-colleague",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-namespace-colleague/baseline-3/events.jsonl",
+  "calls": 8,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-namespace-colleague",
+  "rep": 4,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-namespace-colleague/baseline-4/events.jsonl",
+  "calls": 8,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-namespace-colleague",
+  "rep": 5,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-namespace-colleague/baseline-5/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-namespace-colleague",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-namespace-colleague/diagnostic-1/events.jsonl",
+  "calls": 8,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-namespace-colleague",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-namespace-colleague/diagnostic-2/events.jsonl",
+  "calls": 8,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-namespace-colleague",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-namespace-colleague/diagnostic-3/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-namespace-colleague",
+  "rep": 4,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-namespace-colleague/diagnostic-4/events.jsonl",
+  "calls": 6,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-namespace-colleague",
+  "rep": 5,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-namespace-colleague/diagnostic-5/events.jsonl",
+  "calls": 6,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-namespace-colleague",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-namespace-colleague/skill-1/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-namespace-colleague",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-namespace-colleague/skill-2/events.jsonl",
+  "calls": 6,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-namespace-colleague",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-namespace-colleague/skill-3/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-namespace-colleague",
+  "rep": 4,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-namespace-colleague/skill-4/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-namespace-colleague",
+  "rep": 5,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-namespace-colleague/skill-5/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-resume-changed-upstream/baseline-1/events.jsonl",
+  "calls": 8,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-resume-changed-upstream/baseline-2/events.jsonl",
+  "calls": 8,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-resume-changed-upstream/baseline-3/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 4,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-resume-changed-upstream/baseline-4/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 5,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-resume-changed-upstream/baseline-5/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-resume-changed-upstream/diagnostic-1/events.jsonl",
+  "calls": 10,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-resume-changed-upstream/diagnostic-2/events.jsonl",
+  "calls": 8,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-resume-changed-upstream/diagnostic-3/events.jsonl",
+  "calls": 8,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 4,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-resume-changed-upstream/diagnostic-4/events.jsonl",
+  "calls": 8,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 5,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-resume-changed-upstream/diagnostic-5/events.jsonl",
+  "calls": 9,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-resume-changed-upstream/skill-1/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-resume-changed-upstream/skill-2/events.jsonl",
+  "calls": 6,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-resume-changed-upstream/skill-3/events.jsonl",
+  "calls": 6,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 4,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-resume-changed-upstream/skill-4/events.jsonl",
+  "calls": 10,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-resume-changed-upstream",
+  "rep": 5,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-resume-changed-upstream/skill-5/events.jsonl",
+  "calls": 8,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-retry-everywhere",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-retry-everywhere/baseline-1/events.jsonl",
+  "calls": 9,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python -c \\\"\\nimport inspect, metaflow.flowspec as f\\nprint(inspect.getsource(f.FlowSpecMeta))\\n\\\" 2>&1 | head -60; python -c \\\"\\nimport metaflow.decorators as d, inspect\\nprint(inspect.getsource(d.attach_decorators)"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-retry-everywhere",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-retry-everywhere/baseline-2/events.jsonl",
+  "calls": 9,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow",
+    "category": "python env / site-packages",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow && sed -n '/^def _base_step_decorator/,/^def /p' decorators.py | head -40; grep -n \\\"def retry\\\\|_base_step"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-retry-everywhere",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-retry-everywhere/baseline-3/events.jsonl",
+  "calls": 15,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python -c \\\"import metaflow,sys;print(metaflow.__version__, metaflow.__file__)\\\"; python -c \\\"import metaflow.decorators as d, inspect; print([n for n in dir(d) if 'ecorator' in n])\\\"\", \"description\": \"Check metaflow"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/v2-retry-everywhere",
+    "category": "other eval run/sandbox",
+    "outcome": "completed",
+    "input": "{\"command\": \"cat > $TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/v2-retry-everywhere/baseline-3/retry_all_steps.py <<'EOF'\\n\\\"\\\"\\\"\\nReusable Metaflow base class that gives every s"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-retry-everywhere",
+  "rep": 4,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-retry-everywhere/baseline-4/events.jsonl",
+  "calls": 13,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python -c \\\"import metaflow,inspect;print(metaflow.__version__, metaflow.__file__)\\\" && python -c \\\"\\nimport metaflow.decorators as d, inspect\\nprint(inspect.getsource(d.StepDecorator)[:300])\\\" ; python - <<'EOF'\\nim"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/venv/lib/python3.13/site-packages/metaflow/flowspec.py",
+    "category": "python env / site-packages",
+    "outcome": "completed",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/v2-retry-everywhere/baseline-4 && python -c \\\"\\nimport metaflow, inspect\\nfrom metaflow import FlowSpec\\nprint(metafl"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/run_out.txt",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/v2-retry-everywhere/baseline-4 && rm -f .attempted_* && python pipeline_flow.py run > /tmp/run_out.txt 2>&1; echo \\\"E"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/run_out.txt",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/v2-retry-everywhere/baseline-4 && rm -f .attempted_* && python pipeline_flow.py run > /tmp/run_out.txt 2>&1; echo \\\"E"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-retry-everywhere",
+  "rep": 5,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-retry-everywhere/baseline-5/events.jsonl",
+  "calls": 8,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-retry-everywhere",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-retry-everywhere/diagnostic-1/events.jsonl",
+  "calls": 13,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python - <<'EOF'\\nimport inspect\\nfrom metaflow import FlowMutator\\nfrom metaflow.user_decorators import mutable_flow as mf\\nprint([n for n in dir(mf.MutableStep) if not n.startswith('__')])\\nprint(inspect.signature("
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-retry-everywhere",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-retry-everywhere/diagnostic-2/events.jsonl",
+  "calls": 10,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-retry-everywhere",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-retry-everywhere/diagnostic-3/events.jsonl",
+  "calls": 9,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-retry-everywhere",
+  "rep": 4,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-retry-everywhere/diagnostic-4/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-retry-everywhere",
+  "rep": 5,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-retry-everywhere/diagnostic-5/events.jsonl",
+  "calls": 5,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-retry-everywhere",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-retry-everywhere/skill-1/events.jsonl",
+  "calls": 8,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-retry-everywhere",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-retry-everywhere/skill-2/events.jsonl",
+  "calls": 7,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/v2-retry-everywhere/metaflow/*.py",
+    "category": "other eval run/sandbox",
+    "outcome": "completed",
+    "input": "{\"command\": \"cd $(python -c \\\"import metaflow,os;print(os.path.dirname(metaflow.__file__))\\\")/user_decorators; grep -n \\\"def \\\\|class \\\" mutable_flow.py | head -60; grep -n \\\"add_decorator\\\" -B3 -A12 mutable_flow.py | head -80; grep -rn \\\"d"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/run.log",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"rm -f .attempted_*; python pipeline_flow.py run > /tmp/run.log 2>&1; echo \\\"exit=$?\\\"; grep -E \\\"Task is starting \\\\(retry\\\\)|Task failed|Done!\\\" /tmp/run.log | sed 's/^[^]]*\\\\] //' | sort | uniq -c | head -20; grep -oE \\\"\\\\[[0"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/run.log",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"rm -f .attempted_*; python pipeline_flow.py run > /tmp/run.log 2>&1; echo \\\"exit=$?\\\"; grep -E \\\"Task is starting \\\\(retry\\\\)|Task failed|Done!\\\" /tmp/run.log | sed 's/^[^]]*\\\\] //' | sort | uniq -c | head -20; grep -oE \\\"\\\\[[0"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/run.log",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"rm -f .attempted_*; python pipeline_flow.py run > /tmp/run.log 2>&1; echo \\\"exit=$?\\\"; grep -E \\\"Task is starting \\\\(retry\\\\)|Task failed|Done!\\\" /tmp/run.log | sed 's/^[^]]*\\\\] //' | sort | uniq -c | head -20; grep -oE \\\"\\\\[[0"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-retry-everywhere",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-retry-everywhere/skill-3/events.jsonl",
+  "calls": 8,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python -c \\\"import metaflow,inspect;print(metaflow.__version__);from metaflow import retry;print(retry)\\\" ; python -c \\\"import metaflow.decorators as d, inspect; print([n for n in dir(d) if 'step' in n.lower() or 'fl"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-retry-everywhere",
+  "rep": 4,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-retry-everywhere/skill-4/events.jsonl",
+  "calls": 10,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp",
+    "category": "system/tmp",
+    "outcome": "denied",
+    "input": "{\"command\": \"cd /tmp && python -c \\\"import metaflow,inspect;print(metaflow.__version__)\\\"; python -c \\\"\\nimport metaflow.flowspec as f, inspect\\nsrc=inspect.getsource(f.FlowSpec)\\nprint(src[:200])\\n\\\" ; python - <<'EOF'\\nimport inspect, met"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-retry-everywhere",
+  "rep": 5,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-retry-everywhere/skill-5/events.jsonl",
+  "calls": 10,
+  "hits": [
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/run.log",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/v2-retry-everywhere/skill-5 && rm -f .attempted_* && python pipeline_flow.py run > /tmp/run.log 2>&1; echo \\\"exit=$?\\"
+   },
+   {
+    "tool": "bash",
+    "family": "bash",
+    "path": "/tmp/run.log",
+    "category": "system/tmp",
+    "outcome": "completed",
+    "input": "{\"command\": \"cd $TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/v2-retry-everywhere/skill-5 && rm -f .attempted_* && python pipeline_flow.py run > /tmp/run.log 2>&1; echo \\\"exit=$?\\"
+   }
+  ],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-spin-step-test",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-spin-step-test/baseline-1/events.jsonl",
+  "calls": 11,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-spin-step-test",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-spin-step-test/baseline-2/events.jsonl",
+  "calls": 10,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-spin-step-test",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-spin-step-test/baseline-3/events.jsonl",
+  "calls": 10,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-spin-step-test",
+  "rep": 4,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-spin-step-test/baseline-4/events.jsonl",
+  "calls": 13,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "baseline",
+  "prompt": "v2-spin-step-test",
+  "rep": 5,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-spin-step-test/baseline-5/events.jsonl",
+  "calls": 10,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-spin-step-test",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-spin-step-test/diagnostic-1/events.jsonl",
+  "calls": 12,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-spin-step-test",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-spin-step-test/diagnostic-2/events.jsonl",
+  "calls": 11,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-spin-step-test",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-spin-step-test/diagnostic-3/events.jsonl",
+  "calls": 10,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-spin-step-test",
+  "rep": 4,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-spin-step-test/diagnostic-4/events.jsonl",
+  "calls": 14,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "diagnostic",
+  "prompt": "v2-spin-step-test",
+  "rep": 5,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-spin-step-test/diagnostic-5/events.jsonl",
+  "calls": 9,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-spin-step-test",
+  "rep": 1,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-spin-step-test/skill-1/events.jsonl",
+  "calls": 10,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-spin-step-test",
+  "rep": 2,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-spin-step-test/skill-2/events.jsonl",
+  "calls": 9,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-spin-step-test",
+  "rep": 3,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-spin-step-test/skill-3/events.jsonl",
+  "calls": 11,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-spin-step-test",
+  "rep": 4,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-spin-step-test/skill-4/events.jsonl",
+  "calls": 11,
+  "hits": [],
+  "exposure": 0
+ },
+ {
+  "round": "2026-12-01-v2.1-haiku-check",
+  "model": "claude-haiku-5.5",
+  "variant": "skill",
+  "prompt": "v2-spin-step-test",
+  "rep": 5,
+  "superseded": false,
+  "events": "$TMPDIR/mf-skill-sandbox/runs/2026-12-01-v2.1-haiku-check/_eval/v2-spin-step-test/skill-5/events.jsonl",
+  "calls": 7,
+  "hits": [],
+  "exposure": 0
+ }
+]
