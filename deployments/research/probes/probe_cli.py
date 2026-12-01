@@ -36,6 +36,8 @@ def run(label, argv, yaml_text=None):
         print(f"[EXIT] {label}: SystemExit {e.code}")
     except Exception as e:  # noqa
         msg = str(e).split("\n\tThis configuration is set via")[0].replace("\n", " | ")
+        msg = " ".join(msg.replace("The configuration is invalid.", "").replace("Exception:", "").replace("|", " ").split())
+        msg = msg if len(msg) <= 90 else msg[:89] + "…"  # short error strings only (D21)
         print(f"[FAIL] {label}: {type(e).__name__}: {msg}")
 
 

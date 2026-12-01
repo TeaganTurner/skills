@@ -52,8 +52,8 @@ See the validation message table in cli-and-config.md. The most common:
 - `… is currently being upgraded`: another rollout is in progress. Wait, or
   `--force-upgrade` with agreement.
 - `Deployment failed: […]: None`: a backend or API error without details. Retry. If it
-  persists, `--status-file` and `OUTERBOUNDS_CAPSULE_DEBUG=1` write debug output under
-  `.ob_apps/`.
+  persists, check `outerbounds app info --name …` and the worker logs, and contact
+  Outerbounds support.
 
 ## Silent problems (deploys fine, behaves wrong)
 

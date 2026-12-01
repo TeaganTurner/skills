@@ -91,6 +91,6 @@ for label, rs in traps:
     caught = bool(rs) and all(not ok for _, ok, _, _ in rs)
     bad += not caught
     detail = rs[0][2].splitlines()[0] if rs else "no result"
-    print("%s  %-36s %s" % ("CAUGHT" if caught else "MISSED", label, detail[:150]))
+    print("%s  %-36s %s" % ("CAUGHT" if caught else "MISSED", label, detail[:110]))
 print("\n%d traps, %d missed" % (len(traps), bad))
 sys.exit(1 if bad else 0)

@@ -24,6 +24,8 @@ def run(label, yaml_text, cli=None):
         print(f"[OK]   {label}: " + json.dumps(d, default=str, sort_keys=True))
     except Exception as e:  # noqa
         msg = str(e).split("\n\tThis configuration is set via")[0].replace("\n", " | ")
+        msg = " ".join(msg.replace("The configuration is invalid.", "").replace("Exception:", "").replace("|", " ").split())
+        msg = msg if len(msg) <= 90 else msg[:89] + "…"  # short error strings only (D21)
         print(f"[FAIL] {label}: {type(e).__name__}: {msg}")
 
 

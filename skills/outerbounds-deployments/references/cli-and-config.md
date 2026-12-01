@@ -131,7 +131,7 @@ outerbounds app delete --name my-endpoint --project my-project --branch main
 | `Fixed replicas cannot be set when min or max replicas are set` | Use one style |
 | `If max replicas is set then min replicas must be set too.` | Add `min` |
 | `Tags must be a list of dictionaries with one key …` | `- team: ml` |
-| `Cannot set pypi or conda when from_requirements_file or from_pyproject_toml is set` | One dependency source |
+| `Cannot set pypi or conda when …` | One dependency source |
 | `CLI Overrides are not allowed for the following fields: commands` | The command goes either after `--` or in `commands:` |
 | `No command provided. Either specify a command after '--' …` | Add a command, or `--no-deps` to use the image's entrypoint |
 | ``Secret named `x` not found`` | Check the integration name in the UI |

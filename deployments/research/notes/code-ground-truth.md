@@ -88,16 +88,14 @@ copy it.
   - gpu: an integer count, `^\d+$` [V].
   - An invalid shared_memory reports the error as `memory` (UC:284) [V].
 - **auth.type** is an enum `Browser/API/BrowserAndApi`, case-sensitive.
-  - `BrowserAndAPI` (the docs spelling) gives `Configuration field type has invalid value
-    BrowserAndAPI. Value must be one of: Browser/API/BrowserAndApi` [V].
+  - `BrowserAndAPI` (the docs spelling) is rejected: `… invalid value BrowserAndAPI …` [V].
   - Lowercase `api` is rejected [V].
-  - On the CLI: `'BrowserAndAPI' is not one of 'Browser', 'API', 'BrowserAndApi'.` [V]
+  - On the CLI: `'BrowserAndAPI' is not one of …` [V]
 - **auth.public:** default true. Flags are `--public-access/--private-access`
   (UC:346-356) [R].
 - **persistence:** enum `none/postgres`, lowercase. `Postgres` is rejected [V].
 - **tags:** a list of single-key dicts in YAML (`- team: ml`) [V].
-  - Strings (`- team:ml`, the CLI docs' form) give `Tags must be a list of dictionaries
-    with one key and the value must be a string.` [V]
+  - Strings (`- team:ml`, the CLI docs' form) give `Tags must be a list of dictionaries …` [V]
   - The CLI form is `--tag team=ml`. `--tag team:ml` gives `'team:ml' is not a valid
     key=value pair` [V].
 - **package:**
@@ -109,7 +107,7 @@ copy it.
   `proxy.*` (UC:1385-1409, 395-437); `url_slug_prefix/suffix` (UC:1433-1479); `suspend`;
   `skip_code_package`; `models`/`data` (experimental) [R].
 
-## 3. Validation rules (exact messages) [V unless noted]
+## 3. Validation rules (short error strings) [V unless noted]
 
 | Rule | Message |
 | --- | --- |
@@ -118,17 +116,17 @@ copy it.
 | min > max | `Min replicas cannot be greater than max replicas` [R] |
 | negative counts | `Fixed/Min/Max replicas cannot be less than 0` [R] |
 | scale to zero | `min: 0, max: N` is **valid**. There is no rule against it, and `fixed: 0` passes too [V for min 0] |
-| requirements + pyproject | `Cannot set from_requirements_file and from_pyproject_toml at the same time` [R] |
-| file deps + pypi/conda | `Cannot set pypi or conda when from_requirements_file or from_pyproject_toml is set` |
-| pypi + conda | `Cannot add dependencies from pypi and conda at the same time. Please use only one.` |
+| requirements + pyproject | `Cannot set from_requirements_file and from_pyproject_toml …` [R] |
+| file deps + pypi/conda | `Cannot set pypi or conda when …` |
+| pypi + conda | `Cannot add dependencies from pypi and conda …` |
 | `no_deps` without `image` | **Allowed.** The CLI docs say "Must be used with `--image`". Without an image, the platform default image is used (DEP:52) [V allowed] |
-| url_slug + generate_static_url | `url_slug and generate_static_url cannot both be set, since they are two ways of deciding the same URL. …` |
-| url_slug `c-…` | ``url_slug cannot start with `c-`, that prefix is reserved for generated URLs.`` |
+| url_slug + generate_static_url | `url_slug and generate_static_url cannot both be set …` |
+| url_slug `c-…` | ``url_slug cannot start with `c-` …`` |
 | url_slug format | ≤59 characters, `^[a-z0-9]([-a-z0-9]*[a-z0-9])?$` (UC:891-919) [R] |
 | secrets | Validated **over the network** at commit: each secret is fetched and decoded on the deploying machine. ``Secret named `x` not found`` → `Secrets validation failed, …` (UC:983-1006, validations.py:7-13) [R] |
 | src_paths | ``Path does not exist : `p` `` / ``Path is not a directory : `p` ``. Relative to the **cwd**, not the config file (UC:859-879) [R] |
-| CLI-only check | `--skip-code-package` without `--no-deps`: `Cannot use --skip-code-package without --no-deps. …` (CLI:475-480) [R] |
-| CLI-only check | No command and no `--no-deps`: `No command provided. Either specify a command after '--' (e.g., outerbounds app deploy --name myapp -- python app.py) or use --no-deps to rely on the container's entrypoint.` (CLI:482-488). This isn't checked inside `commit()` [V that commit passes with no command]. |
+| CLI-only check | `--skip-code-package` without `--no-deps`: `Cannot use --skip-code-package without --no-deps …` (CLI:475-480) [R] |
+| CLI-only check | No command and no `--no-deps`: `No command provided …` (CLI:482-488). This isn't checked inside `commit()` [V that commit passes with no command]. |
 | CLI-only check | project/branch must be set together, checked **after** the image bake and upload (CLI:651-660) [R] |
 
 **Error wrapping:**
@@ -271,9 +269,8 @@ So configuration.md is wrong to say deps have "no CLI override". The `--dep-*` a
 8. **Wait for readiness** (CLI:436-822, CAP:493-611, 1032-1215).
 
 **Redeploy and `--force-upgrade`:**
-- **Update in progress:** without `--force-upgrade`, the CLI raises `{App|Endpoint} is
-  currently being upgraded. Upgrade was launched by X. If you wish to force upgrade, you
-  can do so by providing the `--force-upgrade` flag.` (CLI:681-697).
+- **Update in progress:** without `--force-upgrade`, the CLI fails with `… is currently being
+  upgraded …`, naming who launched it and suggesting `--force-upgrade` (CLI:681-697).
 - `--force-upgrade` skips that check and sends `forceUpdate: true` (CAP:435).
 
 **Readiness:**
@@ -281,10 +278,8 @@ So configuration.md is wrong to say deps have "no CLI override". The `--dep-*` a
   report `readyToServeTraffic` (SM:285-305).
 - A worker in CrashLoopBackOff or Failed means failure. The CLI fetches the previous
   container's logs: `💥 Worker ID (…) is crashlooping.` (CAP:1121-1143).
-- Workers running but never ready (a port or bind mismatch [I]) logs `💊 Workers are
-  running. Waiting for … to be ready to serve traffic...`, then fails with
-  `AppReadinessException` and lines like `❌ Timed out after 600s waiting for readiness
-  condition …` (SM:513-558).
+- Workers running but never ready (a port or bind mismatch [I]) logs `Workers are running. Waiting for …`, then fails with
+  `AppReadinessException` and lines like `Timed out after 600s …` (SM:513-558).
 - `--deployment-timeout` counts poll iterations, so wall time runs longer than the number
   given (CAP:1062-1066).
 - With `min_replicas: 0`, the traffic-readiness check is skipped (CAP:1186-1205).

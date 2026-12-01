@@ -151,8 +151,11 @@ class _chdir:
         os.chdir(self.old)
 
 
-def _short(e):
-    return str(e).split("\n\tThis configuration is set via")[0].replace("\n", " ").strip()
+def _short(e, limit=90):
+    """Short form of a package error: first part only, wrapper text dropped (deployments D21)."""
+    msg = str(e).split("\n\tThis configuration is set via")[0]
+    msg = " ".join(msg.replace("The configuration is invalid.", "").replace("Exception:", "").split())
+    return msg if len(msg) <= limit else msg[:limit - 1] + "…"
 
 
 # --------------------------------------------------------------------------- config
